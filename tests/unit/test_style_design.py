@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from itertools import combinations
+from unittest.mock import patch
 
 from PIL import Image, ImageChops, ImageStat
 from _support import ENV, FIXTURES
@@ -155,10 +156,80 @@ class StyleDesign(unittest.TestCase):
             )
         )
 
+    def reference(self, name):
+        draft = self.tmp / (name + ".json")
+        draft.write_text(json.dumps({"name": name, "tracks": [], "materials": {}}))
+        return draft
+
+    def test_reference_drafts_from_spec_and_cli(self):
+        self.select()
+        first, second = self.reference("first"), self.reference("second")
+        spec = json.loads(self.spec.read_text())
+        self.spec.write_text(json.dumps(dict(spec, reference_drafts=first.name)))
+        result = self.init("--reference-draft", first, "--reference-draft", second)
+        target = Path(result["output"])
+        kb = target / "metadata-kb"
+        self.assertEqual(result["harvest"]["kb_dir"], str(kb.resolve()))
+        self.assertEqual(result["harvest"]["draft_count"], 2)
+        self.assertEqual(result["harvest"]["stats"]["drafts"], 2)
+        self.assertEqual({p.name for p in kb.iterdir()}, {
+            "animations.json", "transitions.json", "effects.json", "text_styles.json",
+            "keyframes_and_curves.json", "audio_fades_and_mix.json", "draft_fingerprints.json",
+        })
+        rows = json.loads((kb / "draft_fingerprints.json").read_text())
+        self.assertEqual({row["source_label"] for row in rows.values()}, {"tea-class"})
+        self.assertEqual({row["status"] for row in rows.values()}, {"plaintext"})
+        self.cli("profile-check", target)
+
+    def test_external_kb_increment_and_batch_failure(self):
+        self.select()
+        kb = self.tmp / "library"
+        first, second = self.reference("first"), self.reference("second")
+        result = self.init("--reference-draft", first, "--kb-dir", kb)
+        target = Path(result["output"])
+        self.assertFalse((target / "metadata-kb").exists())
+        self.assertEqual(result["harvest"]["kb_dir"], str(kb.resolve()))
+        self.select("leaf-lab")
+        spec = json.loads(self.spec.read_text())
+        self.spec.write_text(json.dumps(dict(spec, reference_drafts=[second.name])))
+        bad = self.reference("bad")
+        snapshot = {p.name: p.read_bytes() for p in kb.iterdir()}
+        self.init("--reference-draft", self.tmp / "absent", "--kb-dir", kb, "--force", code=1)
+        from editing_kit.editorial import style_design
+
+        real_harvest = style_design.harvest_path
+
+        def harvest(draft, **kwargs):
+            if draft == bad.resolve():
+                return {"ok": False, "errors": ["读取失败"]}
+            return real_harvest(draft, **kwargs)
+
+        with patch.object(style_design, "harvest_path", side_effect=harvest) as mocked:
+            failure = style_design.profile_init(self.spec, self.profiles, True, [bad], kb)
+            self.assertFalse(failure["ok"])
+            self.assertEqual(mocked.call_count, 2)
+        self.assertEqual(snapshot, {p.name: p.read_bytes() for p in kb.iterdir()})
+        self.assertEqual(json.loads((target / "profile.json").read_text())["client_style"], "field-notes")
+        with patch.object(style_design, "_publish_kb", side_effect=OSError("写入失败")):
+            failure = style_design.profile_init(self.spec, self.profiles, True, kb_dir=kb)
+            self.assertFalse(failure["ok"])
+        self.assertEqual(snapshot, {p.name: p.read_bytes() for p in kb.iterdir()})
+        self.assertEqual(json.loads((target / "profile.json").read_text())["client_style"], "field-notes")
+        result = self.init("--kb-dir", kb, "--force")
+        self.assertEqual(result["harvest"]["stats"]["drafts"], 2)
+        self.cli("profile-check", target)
+
+    def test_missing_reference_does_not_publish(self):
+        self.select()
+        self.init("--reference-draft", self.tmp / "absent", code=1)
+        self.assertEqual(list(self.profiles.iterdir()), [])
+
     def test_strategies_and_exclusive_publication(self):
         self.select()
-        self.init()
+        result = self.init()
         target = self.profiles / "tea-class"
+        self.assertNotIn("harvest", result)
+        self.assertFalse((target / "metadata-kb").exists())
         self.cli("profile-check", target)
         self.assertTrue((target / "cases/examples.md").is_file())
         self.init(code=1)

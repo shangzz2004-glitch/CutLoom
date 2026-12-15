@@ -1,0 +1,434 @@
+{
+  "[\"6724916044072227332\",\"in\"]": {
+    "aliases": [
+      "fade_in",
+      "渐显"
+    ],
+    "category_id": "ruchang_fav",
+    "category_name": "收藏",
+    "id": "1644304",
+    "material_type": "sticker",
+    "name": "渐显",
+    "observed_durations_us": [],
+    "resource_id": "6724916044072227332",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": "",
+    "type": "in"
+  },
+  "[\"6724919284893487619\",\"out\"]": {
+    "aliases": [
+      "slide_down_out",
+      "向下滑动"
+    ],
+    "category_id": "chuchang",
+    "category_name": "出场",
+    "id": null,
+    "material_type": null,
+    "name": "向下滑动",
+    "observed_durations_us": [],
+    "resource_id": "6724919284893487619",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": null,
+    "type": "out"
+  },
+  "[\"6724919382104871427\",\"out\"]": {
+    "aliases": [
+      "fade_out",
+      "渐隐"
+    ],
+    "category_id": "chuchang",
+    "category_name": "出场",
+    "id": "6724919382104871427",
+    "material_type": "sticker",
+    "name": "渐隐",
+    "observed_durations_us": [],
+    "resource_id": "6724919382104871427",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": "6724919382104871427",
+    "type": "out"
+  },
+  "[\"6724919499042066958\",\"in\"]": {
+    "aliases": [
+      "zoom_in",
+      "放大"
+    ],
+    "category_id": "ruchang_fav",
+    "category_name": "收藏",
+    "id": "1644264",
+    "material_type": "sticker",
+    "name": "放大",
+    "observed_durations_us": [],
+    "resource_id": "6724919499042066958",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": "0",
+    "type": "in"
+  },
+  "[\"6724920136056181256\",\"in\"]": {
+    "aliases": [
+      "slide_right_in",
+      "向右滑动"
+    ],
+    "category_id": "ruchang",
+    "category_name": "入场",
+    "id": null,
+    "material_type": null,
+    "name": "向右滑动",
+    "observed_durations_us": [],
+    "resource_id": "6724920136056181256",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": null,
+    "type": "in"
+  },
+  "[\"6724920249654710791\",\"in\"]": {
+    "aliases": [
+      "typewriter",
+      "打字机 I"
+    ],
+    "category_id": "ruchang",
+    "category_name": "入场",
+    "id": null,
+    "material_type": null,
+    "name": "打字机 I",
+    "observed_durations_us": [],
+    "resource_id": "6724920249654710791",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": null,
+    "type": "in"
+  },
+  "[\"6724921217721045515\",\"in\"]": {
+    "aliases": [
+      "shrink_in",
+      "缩小"
+    ],
+    "category_id": "ruchang",
+    "category_name": "ruchang",
+    "id": "6724921217721045515",
+    "material_type": "sticker",
+    "name": "缩小",
+    "observed_durations_us": [],
+    "resource_id": "6724921217721045515",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": "6724921217721045515",
+    "type": "in"
+  },
+  "[\"6724921351385125387\",\"out\"]": {
+    "aliases": [
+      "out_6724921351385125387",
+      "缩小"
+    ],
+    "category_id": "chuchang",
+    "category_name": "出场",
+    "id": "1644602",
+    "material_type": "sticker",
+    "name": "缩小",
+    "observed_durations_us": [],
+    "resource_id": "6724921351385125387",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": "",
+    "type": "out"
+  },
+  "[\"6724921985282871816\",\"in\"]": {
+    "aliases": [
+      "slide_down_in",
+      "向下滑动"
+    ],
+    "category_id": "ruchang_fav",
+    "category_name": "收藏",
+    "id": "1644268",
+    "material_type": "sticker",
+    "name": "向下滑动",
+    "observed_durations_us": [],
+    "resource_id": "6724921985282871816",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": "",
+    "type": "in"
+  },
+  "[\"6763469998330483213\",\"in\"]": {
+    "aliases": [
+      "gentle_zoom",
+      "轻微放大"
+    ],
+    "category_id": "ruchang",
+    "category_name": "入场",
+    "id": null,
+    "material_type": null,
+    "name": "轻微放大",
+    "observed_durations_us": [],
+    "resource_id": "6763469998330483213",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": null,
+    "type": "in"
+  },
+  "[\"6763470111253729803\",\"in\"]": {
+    "aliases": [
+      "slide_up_in",
+      "向上滑动"
+    ],
+    "category_id": "ruchang_fav",
+    "category_name": "收藏",
+    "id": "1644267",
+    "material_type": "sticker",
+    "name": "向上滑动",
+    "observed_durations_us": [],
+    "resource_id": "6763470111253729803",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": "0",
+    "type": "in"
+  },
+  "[\"6763470195894784525\",\"in\"]": {
+    "aliases": [
+      "slide_left_in",
+      "向左滑动"
+    ],
+    "category_id": "ruchang",
+    "category_name": "入场",
+    "id": null,
+    "material_type": null,
+    "name": "向左滑动",
+    "observed_durations_us": [],
+    "resource_id": "6763470195894784525",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": null,
+    "type": "in"
+  },
+  "[\"6763873533115240968\",\"out\"]": {
+    "aliases": [
+      "slide_up_out",
+      "向上滑动"
+    ],
+    "category_id": "chuchang",
+    "category_name": "出场",
+    "id": null,
+    "material_type": null,
+    "name": "向上滑动",
+    "observed_durations_us": [],
+    "resource_id": "6763873533115240968",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": null,
+    "type": "out"
+  },
+  "[\"6771288500240126478\",\"in\"]": {
+    "aliases": [
+      "wipe_right",
+      "向右擦除"
+    ],
+    "category_id": "ruchang",
+    "category_name": "入场",
+    "id": null,
+    "material_type": null,
+    "name": "向右擦除",
+    "observed_durations_us": [],
+    "resource_id": "6771288500240126478",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": null,
+    "type": "in"
+  },
+  "[\"6835571502050447879\",\"in\"]": {
+    "aliases": [
+      "curtain",
+      "开幕"
+    ],
+    "category_id": "ruchang",
+    "category_name": "入场",
+    "id": null,
+    "material_type": null,
+    "name": "开幕",
+    "observed_durations_us": [],
+    "resource_id": "6835571502050447879",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": null,
+    "type": "in"
+  },
+  "[\"7125298122011447816\",\"in\"]": {
+    "aliases": [
+      "in_7125298122011447816",
+      "折叠"
+    ],
+    "category_id": "ruchang_fav",
+    "category_name": "收藏",
+    "id": "3779439",
+    "material_type": "sticker",
+    "name": "折叠",
+    "observed_durations_us": [],
+    "resource_id": "7125298122011447816",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": "",
+    "type": "in"
+  },
+  "[\"7163514358935327268\",\"in\"]": {
+    "aliases": [
+      "reveal_up",
+      "向上露出"
+    ],
+    "category_id": "ruchang_fav",
+    "category_name": "收藏",
+    "id": "7163514358935327268",
+    "material_type": "sticker",
+    "name": "向上露出",
+    "observed_durations_us": [],
+    "resource_id": "7163514358935327268",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": "7163514358935327268",
+    "type": "in"
+  },
+  "[\"7163514502128865823\",\"in\"]": {
+    "aliases": [
+      "reveal_down",
+      "向下露出"
+    ],
+    "category_id": "ruchang",
+    "category_name": "入场",
+    "id": null,
+    "material_type": null,
+    "name": "向下露出",
+    "observed_durations_us": [],
+    "resource_id": "7163514502128865823",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": null,
+    "type": "in"
+  },
+  "[\"7163514612690719269\",\"in\"]": {
+    "aliases": [
+      "reveal_left",
+      "向左露出"
+    ],
+    "category_id": "ruchang",
+    "category_name": "入场",
+    "id": null,
+    "material_type": null,
+    "name": "向左露出",
+    "observed_durations_us": [],
+    "resource_id": "7163514612690719269",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": null,
+    "type": "in"
+  },
+  "[\"7163514730525495839\",\"in\"]": {
+    "aliases": [
+      "reveal_right",
+      "向右露出"
+    ],
+    "category_id": "ruchang_fav",
+    "category_name": "收藏",
+    "id": "7163514730525495839",
+    "material_type": "sticker",
+    "name": "向右露出",
+    "observed_durations_us": [],
+    "resource_id": "7163514730525495839",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": "7163514730525495839",
+    "type": "in"
+  },
+  "[\"7210312869282320933\",\"in\"]": {
+    "aliases": [
+      "in_7210312869282320933",
+      "生长 II"
+    ],
+    "category_id": "ruchang",
+    "category_name": "入场",
+    "id": "10659499",
+    "material_type": "sticker",
+    "name": "生长 II",
+    "observed_durations_us": [],
+    "resource_id": "7210312869282320933",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": "",
+    "type": "in"
+  },
+  "[\"7244102612700631589\",\"in\"]": {
+    "aliases": [
+      "in_7244102612700631589",
+      "激光雕刻"
+    ],
+    "category_id": "ruchang",
+    "category_name": "ruchang",
+    "id": "7244102612700631589",
+    "material_type": "sticker",
+    "name": "激光雕刻",
+    "observed_durations_us": [],
+    "resource_id": "7244102612700631589",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": "7244102612700631589",
+    "type": "in"
+  },
+  "[\"7253888335163167291\",\"in\"]": {
+    "aliases": [
+      "retro_typewriter",
+      "复古打字机"
+    ],
+    "category_id": "ruchang",
+    "category_name": "ruchang",
+    "id": "7253888335163167291",
+    "material_type": "sticker",
+    "name": "复古打字机",
+    "observed_durations_us": [],
+    "resource_id": "7253888335163167291",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": "7253888335163167291",
+    "type": "in"
+  },
+  "[\"7317536986691015218\",\"in\"]": {
+    "aliases": [
+      "in_7317536986691015218",
+      "波浪弹跳"
+    ],
+    "category_id": "ruchang",
+    "category_name": "入场",
+    "id": "7317536986691015218",
+    "material_type": "sticker",
+    "name": "波浪弹跳",
+    "observed_durations_us": [],
+    "resource_id": "7317536986691015218",
+    "sources": [
+      "builtin:animations-registry"
+    ],
+    "third_resource_id": "7317536986691015218",
+    "type": "in"
+  }
+}

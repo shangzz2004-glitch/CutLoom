@@ -80,6 +80,10 @@ CutLoom rendered these examples from code using its CLI. Graphics and native Jia
 
 ---
 
+## Reuse settings from a reference draft
+
+Run `harvest` to collect animations, transitions, effects, text styles, keyframe curves and audio mix settings. Search them with `kb-query`. Pass one or more `--reference-draft` arguments to `profile-init`, or list files in the spec’s `reference_drafts`. The catalogue is stored with the profile by default. Use `--kb-dir` for a shared catalogue. A failed batch rolls back. Draft verification rejects dense or repeated small gain changes on audio `KFTypeVolume` curves.
+
 ## Quick health check
 
 Requires **Jianying Pro 11.x (macOS)**, **Python 3.10+**, **Pillow**, and **FFmpeg / FFprobe**.

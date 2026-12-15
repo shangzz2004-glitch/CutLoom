@@ -12,3 +12,5 @@ description: CutLoom AI剪辑交付底座总控入口：按内容定风格、词
 1. [交付总控流程（skills/editing-delivery/SKILL.md）](skills/editing-delivery/SKILL.md)
 2. [通用剪辑审美母版（aesthetics/README.md）](aesthetics/README.md)
 3. [技术规格与 CLI 协议（docs/TECHNICAL.md）](docs/TECHNICAL.md)
+
+用 `harvest` 从参考草稿提取动画、转场、特效、文字样式、关键帧曲线与音频混合参数，用 `kb-query` 检索。创建 Profile 时可重复传入 `--reference-draft`，也可在规格中填写 `reference_drafts`。知识库默认随 Profile 保存，`--kb-dir` 可指定共享目录；批量收割失败会回滚。草稿质检会拦截音轨上连续小幅或过密的 `KFTypeVolume` 关键帧。

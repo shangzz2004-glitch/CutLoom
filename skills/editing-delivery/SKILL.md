@@ -37,6 +37,15 @@ PYTHONPATH=src python -B -m editing_kit.cli plan-check tests/fixtures/plan-valid
 
 原生草稿编译使用同目录的方案与资产清单。运行 `editing-kit build plan.json --policy profile --out ./新草稿 --dry-run --json` 可先做完整验收，去掉 `--dry-run` 后排他安装。运行 `editing-kit verify ./新草稿 --policy profile --json` 可复验已安装草稿。清单字段、导演确认与退出码见 [原生协议字典](../../src/editing_kit/jianying/protocols/macos-11x/protocol-dictionary.md)。
 
+参考草稿可随 Profile 一起归档参数。例如：
+
+```bash
+editing-kit profile-init selected.json --out-dir profiles --reference-draft draft_info.json --kb-dir metadata-kb
+editing-kit kb-query --kb-dir metadata-kb --kind audio --json
+```
+
+用 `harvest` 从参考草稿提取动画、转场、特效、文字样式、关键帧曲线与音频混合参数，用 `kb-query` 检索。创建 Profile 时可重复传入 `--reference-draft`，也可在规格中填写 `reference_drafts`。知识库默认随 Profile 保存，`--kb-dir` 可指定共享目录；批量收割失败会回滚。草稿质检会拦截音轨上连续小幅或过密的 `KFTypeVolume` 关键帧。
+
 ## 动效交付
 
 装配前运行 `editing-kit select-framework --plan plan.json`，逐条查看理想框架、Profile 降级和图解母版。[按内容选择框架](../../aesthetics/framework-selection.md)

@@ -7,6 +7,7 @@ import re
 import struct
 from bisect import bisect_right
 from dataclasses import replace
+from decimal import Decimal
 from itertools import groupby
 from statistics import median
 from pathlib import Path
@@ -80,6 +81,25 @@ def _dense_camera_window(keys, prop, duration):
                 and all(length <= 2 for _, length in holds)):
             return False
     return True
+
+
+def _stepwise_or_dense_volume(keys):
+    if len(keys) > 6 or any(
+        last["time_offset"] - first["time_offset"] < 1_500_000
+        for first, last in zip(keys, keys[3:])
+    ):
+        return True
+
+    # Compare decimal gains so a written 0.08 step stays on the inclusive boundary.
+    limit = Decimal("0.08")
+    gains = [Decimal(str(float(key["values"][0]))) for key in keys]
+    previous_small = False
+    for left, right in zip(gains, gains[1:]):
+        small = 0 < abs(right - left) <= limit
+        if previous_small and small:
+            return True
+        previous_small = small
+    return False
 
 
 def _read(p):
@@ -810,6 +830,11 @@ def _verify(root, data, final_draft_dir, policy, use_profile):
                         else:
                             short_intervals = 0
                         prev = tm
+                if (t.get("type") == "audio" and prop == "KFTypeVolume"
+                        and valid_points and _stepwise_or_dense_volume(ks)):
+                    err(3, f"{sid} {prop}: 禁止对声音做一点点碎步微调或密集音量打点；"
+                           "请改为分段固定音量，或仅在明确淡入淡出/避让处使用 2–4 个稀疏端点")
+                    good = False
                 if t is first_video and prop in CAMERA_PROPERTIES and (
                     len(ks) > 6 or (valid_points and _dense_camera_window(ks, prop, dur))
                 ):

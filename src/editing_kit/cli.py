@@ -183,6 +183,17 @@ def _select_framework(args, parser):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="editing-kit")
     commands = parser.add_subparsers(dest="command", required=True)
+    from .jianying.harvest import FILES, harvest_path, query_kb
+    harvest = commands.add_parser("harvest", help="收割参考草稿元数据")
+    harvest.add_argument("path", type=Path)
+    harvest.add_argument("--label")
+    harvest.add_argument("--dry-run", action="store_true")
+    query = commands.add_parser("kb-query", help="检索剪映元数据")
+    query.add_argument("--kind", choices=["all", *FILES], default="all")
+    query.add_argument("--q")
+    for command in (harvest, query):
+        command.add_argument("--kb-dir", type=Path)
+        command.add_argument("--json", action="store_true")
     diag = commands.add_parser("doctor", help="检查本机工具与资产指纹")
     plan = commands.add_parser("plan-check", help="校验剪辑方案")
     plan.add_argument("plan", type=Path)
@@ -216,6 +227,10 @@ def main(argv=None):
     init.add_argument("spec", type=Path)
     init.add_argument("--out-dir", required=True, type=Path)
     init.add_argument("--force", action="store_true")
+    init.add_argument("--reference-draft", action="append", type=Path, default=None,
+                      help="参考剪映草稿路径，可重复传入以同步收割 6 类元数据")
+    init.add_argument("--kb-dir", type=Path, default=None,
+                      help="可选，指定元数据知识库目录；默认写入新建 Profile 下的 metadata-kb")
     check = commands.add_parser("profile-check", help="校验 Profile 目录")
     check.add_argument("directory", type=Path)
     qa = commands.add_parser("qa-check", help="检查剪辑节奏与音频遮蔽")
@@ -241,6 +256,20 @@ def main(argv=None):
         cmd.add_argument("--json", action="store_true")
     _framework_command(commands)
     args = parser.parse_args(argv)
+    if args.command in ("harvest", "kb-query"):
+        try:
+            if args.command == "harvest":
+                result = harvest_path(args.path, args.label, args.kb_dir, args.dry_run)
+            else:
+                result = query_kb(args.kind, args.q, args.kb_dir)
+        except (OSError, ValueError) as exc:
+            result = {"ok": False, "error": str(exc)}
+        if args.json:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        else:
+            for key, value in result.items():
+                print(key, json.dumps(value, ensure_ascii=False))
+        return 0 if result["ok"] else 1
     if args.command == "select-framework":
         return _select_framework(args, parser)
     exit_code = 1
@@ -291,7 +320,10 @@ def main(argv=None):
                     args.candidates, args.out, args.frame, float(args.time)
                 )
             elif args.command == "profile-init":
-                result = profile_init(args.spec, args.out_dir, args.force)
+                result = profile_init(
+                    args.spec, args.out_dir, args.force,
+                    reference_drafts=args.reference_draft, kb_dir=args.kb_dir,
+                )
             else:
                 result = profile_check(args.directory)
         except (

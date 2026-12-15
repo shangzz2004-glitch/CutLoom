@@ -93,6 +93,10 @@ ln -s "$(pwd)/skills/editing-delivery" ~/.claude/skills/editing-delivery    # Cl
 
 ---
 
+### 从参考草稿复用参数
+
+用 `harvest` 从参考草稿提取动画、转场、特效、文字样式、关键帧曲线与音频混合参数，用 `kb-query` 检索。创建 Profile 时可重复传入 `--reference-draft`，也可在规格中填写 `reference_drafts`。知识库默认随 Profile 保存，`--kb-dir` 可指定共享目录；批量收割失败会回滚。草稿质检会拦截音轨上连续小幅或过密的 `KFTypeVolume` 关键帧。
+
 ## 3 分钟本地环境体检
 
 运行环境要求：**macOS 版剪映 Pro 11.x**、**Python 3.10+**、**Pillow**、**FFmpeg / FFprobe**。

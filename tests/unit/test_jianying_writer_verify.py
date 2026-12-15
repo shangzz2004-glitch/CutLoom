@@ -115,6 +115,51 @@ class Writer(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assertIn("禁止逐帧采样写密集关键帧，请改用稀疏端点关键帧交由剪映原生插值", str(result["errors"]))
 
+    def test_volume_step_and_density_limits(self):
+        from editing_kit.jianying.verify import _stepwise_or_dense_volume
+
+        # Space the points widely enough to isolate the count and gain rules.
+        for gains, blocked in (
+            ([0, 1] * 3, False),
+            ([0, 1] * 3 + [0], True),
+            ([0.80, 0.88, 0.80], True),
+            ([0.80, 0.880001, 0.80], False),
+            ([0.80, 0.84, 0.84, 0.88], False),
+        ):
+            with self.subTest(gains=gains):
+                keys = [
+                    {"time_offset": i * 1_000_000, "values": [gain]}
+                    for i, gain in enumerate(gains)
+                ]
+                self.assertEqual(_stepwise_or_dense_volume(keys), blocked)
+
+    def test_verify_audio_volume_curves(self):
+        audio = next(t for t in self.data["tracks"] if t["type"] == "audio")
+        segment = audio["segments"][0]
+        channel = segment["common_keyframes"][0]
+        key = channel["keyframe_list"][0]
+        message = (f"{segment['id']} KFTypeVolume: 禁止对声音做一点点碎步微调或密集音量打点；"
+                   "请改为分段固定音量，或仅在明确淡入淡出/避让处使用 2–4 个稀疏端点")
+        for label, times, gains, blocked in (
+            ("fixed", [], [], False),
+            ("fade in", [0, 500_000], [0, 1], False),
+            ("fade out", [0, 500_000], [1, 0], False),
+            ("duck", [0, 500_000, 1_000_000, 1_500_000], [1, .3, .3, 1], False),
+            ("small steps", [0, 500_000, 1_000_000, 1_500_000], [.80, .84, .88, .92], True),
+            ("seven points", range(0, 1_800_001, 300_000), [0, 1, 0, 1, 0, 1, 0], True),
+            ("late burst", [0, 500_000, 1_000_000, 1_500_000, 1_999_999], [1, .3, 1, .3, 1], True),
+        ):
+            with self.subTest(curve=label):
+                segment["common_keyframes"] = [channel] if times else []
+                channel["keyframe_list"] = [
+                    dict(key, time_offset=time, values=[gain]) for time, gain in zip(times, gains)
+                ]
+                for name in ("draft_info.json", "draft_content.json"):
+                    (self.stage / name).write_text(json.dumps(self.data))
+                result = verify_draft(self.stage, "strict", self.final)
+                self.assertEqual(result["ok"], not blocked, result["errors"])
+                self.assertEqual(result["checks"][2]["errors"], [message] if blocked else [])
+
     def test_four_export_rules_on_compiled_draft(self):
         results = mutation_cases(
             self.stage, self.root / "faults", verify_draft, final_draft_dir=self.final
