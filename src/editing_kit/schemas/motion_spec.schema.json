@@ -106,7 +106,10 @@
             "chapter_bumper",
             "evidence_cutaway",
             "kinetic_subtitle",
-            "insight_takeaway"
+            "insight_takeaway",
+            "iso_glass_stack",
+            "spatial_metric_pillars",
+            "spatial_hub_compass"
           ]
         },
         "template_props": {
@@ -439,6 +442,60 @@
               "properties": {
                 "template_props": {
                   "$ref": "diagram_template.schema.json#/definitions/insight_takeaway/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "iso_glass_stack"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/iso_glass_stack/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "spatial_metric_pillars"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/spatial_metric_pillars/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "spatial_hub_compass"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/spatial_hub_compass/properties/template_props"
                 }
               }
             }

@@ -20,6 +20,7 @@ from .media.safety import file_sha256
 from .paths import local_path
 from .roughcut.core import PROTOCOL
 from .motion.router import ADAPTERS
+from .templates.studio import DEFAULT_THEME, THEMES
 
 ASSET_HASHES = {
     "asr-model.json": "a94bf5d14508e4f5951cf410a70a35c19b0990e17ccb326ec9009350888132e6",
@@ -231,6 +232,7 @@ def main(argv=None):
     studio.add_argument("--out", required=True, type=Path)
     studio.add_argument("--props", type=Path)
     studio.add_argument("--cues", type=Path)
+    studio.add_argument("--theme", choices=THEMES, default=DEFAULT_THEME, help="图解美学皮肤")
     regress = commands.add_parser("template-regress", help="检查母版极端文案与词级绑定")
     regress.add_argument("--profile", default="all")
     regress.add_argument("--template", default="all")
@@ -270,7 +272,8 @@ def main(argv=None):
 
         try:
             if args.command == "template-studio":
-                result = write_studio(args.template_id, args.profile, args.out, args.props, args.cues)
+                result = write_studio(args.template_id, args.profile, args.out, args.props, args.cues,
+                                      theme=args.theme)
             else:
                 result = run_regression(args.profile, args.template, args.out)
         except (OSError, ValueError) as exc:

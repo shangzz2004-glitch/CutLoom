@@ -12,8 +12,17 @@ from ..motion.cue_driver import bind_cues, frame_schedule, reading_frames
 from ..motion.tokens import spring_javascript
 from .cases import CASES, EXAMPLES, stress_props
 from .layout import build_plan
+from .spatial import SPATIAL
 
 HERE = Path(__file__).parent
+DEFAULT_THEME = "cinema-enterprise"
+THEMES = {
+    DEFAULT_THEME: "影视暗黑玻璃",
+    "editorial-terracotta": "暖陶杂志",
+    "poster-impeccable": "高张力海报",
+    "bento-modern": "现代科技 Bento",
+    "classic": "经典",
+}
 
 
 def read_profile(identifier):
@@ -27,7 +36,9 @@ def read_profile(identifier):
     return profile
 
 
-def remotion_props(template_id, props, profile, cues=None):
+def remotion_props(template_id, props, profile, cues=None, *, theme=DEFAULT_THEME):
+    if theme not in THEMES:
+        raise ValueError(f"未知主题 {theme}，可选主题为 {', '.join(THEMES)}。")
     plan = build_plan(template_id, props, profile)
     tokens = plan["motion_tokens"]
     if cues is None:
@@ -62,6 +73,7 @@ def remotion_props(template_id, props, profile, cues=None):
     return {
         **plan,
         **schedule,
+        "theme": theme,
         "word_cues": bindings,
         "width": plan["canvas"]["width"],
         "height": plan["canvas"]["height"],
@@ -69,13 +81,13 @@ def remotion_props(template_id, props, profile, cues=None):
     }
 
 
-def studio_html(template_id, props, profile, cues=None):
-    initial = remotion_props(template_id, props, profile, cues)
+def studio_html(template_id, props, profile, cues=None, *, theme=DEFAULT_THEME):
+    initial = remotion_props(template_id, props, profile, cues, theme=theme)
     variants = {}
     for name in CASES:
         try:
             variants[name] = remotion_props(
-                template_id, stress_props(template_id, name, props), profile, cues
+                template_id, stress_props(template_id, name, props), profile, cues, theme=theme
             )
         except ValueError as exc:
             variants[name] = {"error": str(exc)}
@@ -86,11 +98,15 @@ def studio_html(template_id, props, profile, cues=None):
         separators=(",", ":"),
     ).replace("<", "\\u003c")
     page = (HERE / "studio.html").read_text(encoding="utf-8")
+    spatial_script = (HERE / "spatial.js").read_text() if template_id in SPATIAL else ""
     script = (
-        spring_javascript() + "\n" + (HERE / "studio.js").read_text(encoding="utf-8")
+        spring_javascript() + "\n" + spatial_script + "\n" + (HERE / "studio.js").read_text(encoding="utf-8")
     )
     return (
         page.replace("{{TITLE}}", html.escape(template_id))
+        .replace("{{THEMES}}", "".join(
+            f'<option value="{key}">{label} · {key}</option>' for key, label in THEMES.items()
+        ))
         .replace("{{SCRIPT}}", script)
         .replace("{{PLANS}}", payload)
     )
@@ -116,12 +132,12 @@ def publish_files(directory, files):
             raise
 
 
-def write_studio(template_id, identifier, out, props_file=None, cues_file=None):
+def write_studio(template_id, identifier, out, props_file=None, cues_file=None, *, theme=DEFAULT_THEME):
     props = (
         load_json(props_file) if props_file is not None else EXAMPLES.get(template_id)
     )
     cues = load_json(cues_file) if cues_file is not None else None
-    page = studio_html(template_id, props, read_profile(identifier), cues)
+    page = studio_html(template_id, props, read_profile(identifier), cues, theme=theme)
     out = Path(out)
     publish_files(out.parent, {out.name: page})
     return {"ok": True, "template_id": template_id, "output": str(out.resolve())}

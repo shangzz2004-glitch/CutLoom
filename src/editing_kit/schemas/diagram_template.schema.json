@@ -632,6 +632,261 @@
           }
         }
       }
+    },
+    "iso_glass_stack": {
+      "title": "3D 光学玻璃架构栈",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "iso_glass_stack"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "subtitle",
+            "kicker",
+            "layers"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "subtitle": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "kicker": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "layers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "number",
+                  "title",
+                  "description"
+                ],
+                "properties": {
+                  "number": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "title": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "description": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              "minItems": 3,
+              "maxItems": 5
+            }
+          }
+        }
+      }
+    },
+    "spatial_metric_pillars": {
+      "title": "3D 光影跃升柱阵",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "spatial_metric_pillars"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "subtitle",
+            "kicker",
+            "pillars",
+            "kpi"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "subtitle": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "kicker": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "pillars": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "label",
+                  "value"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "value": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1.7976931348623157e308
+                  },
+                  "highlight": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "minItems": 3,
+              "maxItems": 7
+            },
+            "unit": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "kpi": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "value",
+                "secondary"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "value": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "secondary": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "label",
+                      "value"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      },
+                      "value": {
+                        "type": "string",
+                        "pattern": "\\S"
+                      }
+                    }
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "spatial_hub_compass": {
+      "title": "3D 空间核心罗盘",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "spatial_hub_compass"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "subtitle",
+            "kicker",
+            "core",
+            "nodes"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "subtitle": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "kicker": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "core": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "number",
+                  "title",
+                  "description"
+                ],
+                "properties": {
+                  "number": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "title": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "description": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          }
+        }
+      }
     }
   },
   "oneOf": [
@@ -679,6 +934,15 @@
     },
     {
       "$ref": "#/definitions/insight_takeaway"
+    },
+    {
+      "$ref": "#/definitions/iso_glass_stack"
+    },
+    {
+      "$ref": "#/definitions/spatial_metric_pillars"
+    },
+    {
+      "$ref": "#/definitions/spatial_hub_compass"
     }
   ]
 }

@@ -28,6 +28,8 @@ Hand your talking-head footage and transcript to an AI agent (Claude Code or Cod
 - **Native first, code engines where they shine**: Standard captions and transitions compile to native Jianying tracks; complex charts, layouts, and intros route automatically to **HyperFrames / Remotion / OpenFilm** as transparent overlays and assemble back into the same draft.
 - **Guardrails in code, not fragile prompts**: Built-in checks catch export-crashing draft structures, unsafe UI/face overlaps, insufficient reading time, and BGM masking before you ever open the editor.
 
+![CutLoom workflow and native Jianying editing tracks](assets/readme/workflow-and-tracks.png)
+
 ---
 
 ## Install
@@ -62,6 +64,22 @@ Just describe what you need in plain language:
 
 ---
 
+## Diagram templates
+
+The offline Studio includes **18 templates and 4 aesthetic themes**. The three spatial templates use a glass stack for architecture, a pillar chart with a floating KPI card for metrics, and a hub with four nodes for system capabilities.
+
+CutLoom rendered these examples from code using its CLI. Graphics and native Jianying text slots are separate, so editors can change the copy and time each entrance to a spoken word.
+
+<table>
+  <tr><td colspan="2"><img src="assets/readme/template-iso-glass-stack.png" alt="Four layers of business architecture in optical glass" width="100%"></td></tr>
+  <tr>
+    <td width="50%"><img src="assets/readme/template-spatial-pillars.png" alt="Five stages of team productivity and a floating KPI card" width="100%"></td>
+    <td width="50%"><img src="assets/readme/template-spatial-compass.png" alt="A growth engine connected to four capabilities" width="100%"></td>
+  </tr>
+</table>
+
+---
+
 ## Quick health check
 
 Requires **Jianying Pro 11.x (macOS)**, **Python 3.10+**, **Pillow**, and **FFmpeg / FFprobe**.
@@ -78,5 +96,6 @@ Both commands returning `"ok": true` confirms your environment is ready.
 ## Documentation & License
 
 - Full CLI commands, microsecond timeline contract, font/cache manifest bindings, external engine adapters, and custom profile guide: **[docs/TECHNICAL.md](docs/TECHNICAL.md)**
+- [3D diagram design specification](docs/3D_DESIGN_SPEC.md)
 - Roadmap: **[ROADMAP.md](ROADMAP.md)**
 - License: **[MIT](LICENSE)**

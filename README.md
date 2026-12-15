@@ -28,16 +28,7 @@
 - **原生做不了的，自动调外部引擎补位**：常规字幕与动效直接走剪映原生；遇到原生不好做的复杂图表、排版和片头，自动按内容路由给 **HyperFrames / Remotion / OpenFilm** 渲染透明贴层，再严丝合缝回贴进同一个剪映工程。
 - **踩过的坑写死成自动拦截**：不用靠提示词反复提醒 AI“别挡住人脸”“别把字烤死在图里”“别连讲十几秒没画面”——底座内置词级时间对齐、导出防崩校验、安全区与听觉遮蔽质检，问题在打开剪映前就会被拦住。
 
-```text
-口播原片 + 词稿
-   │
-   ├─ 1. 定风格 / 复用账号 Profile（字体、配色、安全区、动效手感）
-   ├─ 2. 词级精剪 & 声学校准（保气口、精确定位每个关键词起音帧）
-   ├─ 3. 多引擎模块化包装（原生字幕 + 代码图解母版，图形与可改文字彻底分离）
-   ├─ 4. 自动质检（防导出闪退、防挡脸、防平台按钮遮挡、防伴奏压人声）
-   ▼
-剪映 Pro 原生可编辑草稿（80%–90% 完成度，剪辑师 2 分钟收尾交付）
-```
+![CutLoom 工作流与剪映多轨原生工程示意](assets/readme/workflow-and-tracks.png)
 
 ---
 
@@ -81,10 +72,19 @@ ln -s "$(pwd)/skills/editing-delivery" ~/.claude/skills/editing-delivery    # Cl
 - **`editorial-landscape`**：16:9 横屏深度口播 / 策展解说（适合 B 站 / YouTube，保留更从容的阅读余量与卡片布局）
 - **`commercial-montage`**：商业混剪与宣传节奏模板
 
-### 2. 15 类口播图解母版与离线 Studio
-内置概念卡、双栏对照、并列累积、步骤连线、前提与结论、数值变化、引用原文、关键行动总结等图解母版：
-- 在浏览器里直接打开离线预览页即可调弹簧手感、错峰延迟、安全区与文案溢出检查；
-- 图形层与文字层天然分离，导出回贴剪映后所有文案依然可以在剪映里双击修改。
+### 2. 18 类口播图解母版与离线 Studio
+
+18 类口播图解母版包含 3 套 3D 立体空间信息图，支持 4 套美学皮肤。用玻璃架构栈讲清业务层级，用柱阵比较各阶段的产能，用核心罗盘拆解系统能力。
+
+以下三张均由 CutLoom CLI 生成，全由纯代码渲染，图形层与剪映原生文字层彻底分离。离线 Studio 可以逐帧查看词级入场，调整弹簧、错峰与阅读时间。
+
+<table>
+  <tr><td colspan="2"><img src="assets/readme/template-iso-glass-stack.png" alt="四层业务架构的悬浮光学玻璃栈" width="100%"></td></tr>
+  <tr>
+    <td width="50%"><img src="assets/readme/template-spatial-pillars.png" alt="五个产能阶段与悬浮 KPI 卡片" width="100%"></td>
+    <td width="50%"><img src="assets/readme/template-spatial-compass.png" alt="增长引擎与四个能力节点" width="100%"></td>
+  </tr>
+</table>
 
 ### 3. 交付前自动质检
 - **草稿防崩拦截**：拦截时间戳错位、关键帧过密、素材引用缺失、透明贴层编码异常等剪映导出 99% 闪退雷区；
@@ -123,5 +123,6 @@ PYTHONPATH=src python3 -B -m editing_kit.cli plan-check tests/fixtures/plan-vali
 ## 深入阅读与开源协议
 
 - 完整命令参数、资产清单格式、外部引擎回贴规范与 10 分钟新增客户 Profile 教程，见 **[技术规格与协议文档（docs/TECHNICAL.md）](docs/TECHNICAL.md)**。
+- [3D 图解设计规格（docs/3D_DESIGN_SPEC.md）](docs/3D_DESIGN_SPEC.md)
 - 后续演进计划见 **[ROADMAP.md](ROADMAP.md)**。
 - 本项目基于 **[MIT License](LICENSE)** 开源。

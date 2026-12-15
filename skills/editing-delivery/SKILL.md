@@ -51,9 +51,9 @@ PYTHONPATH=src python -B -m editing_kit.cli plan-check tests/fixtures/plan-valid
 
 ## 口播图解
 
-按原句关系用 `editing-kit template-list --json` 选择十五类母版并查看必填字段。Profile 的 Motion Tokens 确定弹簧、错峰、退暗和稳定阅读时间。引用原文用 evidence_cutaway，强调重读词用 kinetic_subtitle，归纳结论与行动用 insight_takeaway。短句放入原生可改槽，保留图形与文字的独立分层。
+按原句关系用 `editing-kit template-list --json` 选择十八类母版（含 3 套 3D 空间信息图解）并查看必填字段。Profile 的 Motion Tokens 确定弹簧、错峰、退暗和稳定阅读时间。引用原文用 evidence_cutaway，强调重读词用 kinetic_subtitle，归纳结论与行动用 insight_takeaway。短句放入原生可改槽，保留图形与文字的独立分层。
 
-使用 `editing-kit template-studio <template_id> --profile <id或路径> --props props.json --cues cues.json --out review/film.html` 审片。绑定精剪后的词下标或关键词出现次数，核对入场、退暗和末项阅读余量。紧凑竖屏口播按句复查连续直视镜头的句数，对照触发词检查人物让位与回场的交接帧。预览页支持逐帧、安全区和极端文案切换。OpenFilm 按秒跳时，Remotion 接收同一计划的 JSON 参数。参数文件格式与原生槽装配方法见 [使用指南](../../docs/TECHNICAL.md#口播图解母版与词级调试)。
+使用 `editing-kit template-studio <template_id> --profile <id或路径> --props props.json --cues cues.json --out review/film.html` 审片。可用 `--theme` 选择默认的 `cinema-enterprise`、`editorial-terracotta`、`poster-impeccable` 或 `bento-modern`。架构层级、产能对比、核心能力分别对应玻璃栈、柱阵和罗盘，见[3D 图解设计规格](../../docs/3D_DESIGN_SPEC.md)。绑定精剪后的词下标或关键词出现次数，核对入场、退暗和末项阅读余量。紧凑竖屏口播按句复查连续直视镜头的句数，对照触发词检查人物让位与回场的交接帧。预览页支持逐帧、安全区和极端文案切换。OpenFilm 按秒跳时，Remotion 接收同一计划的 JSON 参数。参数文件格式与原生槽装配方法见 [使用指南](../../docs/TECHNICAL.md#口播图解母版与词级调试)。
 
 交付前运行 `editing-kit template-regress --out review-regress --json`，打开总览页检查本次账号的长句和数字混排，并在目标字体环境复核样帧。
 

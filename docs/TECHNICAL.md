@@ -35,7 +35,7 @@ CutLoom 属于**配置与反馈驱动型底座（Profile-driven & Calibrated）*
 flowchart TB
     A["上层：统一方案与规范<br/>Profile 账号配置 + EditPlan 词级时间轴与包装计划 + 审美母版"]
     B["中层：按内容自动路由（select-framework）<br/>Native 常规字幕与动效 | HyperFrames 精细排版 | Remotion 数据图解 | OpenFilm 代码片头"]
-    C["下层：离线质检与原生落盘<br/>词级起音绑定 + 135 项极端文案回归 + qa-check + 透明通道核验 → 剪映原生分轨草稿"]
+    C["下层：离线质检与原生落盘<br/>词级起音绑定 + 162 项极端文案回归 + qa-check + 透明通道核验 → 剪映原生分轨草稿"]
     A --> B --> C
 ```
 
@@ -151,19 +151,30 @@ PYTHONPATH=src python3 -B -c 'from editing_kit.editorial.profiles import load_pr
 
 ## 口播图解母版与词级调试
 
-内置 **15 类口播与片头图解母版**（概念卡、双栏对照、并列累积、步骤连线、前提退暗→结论突出、定量数值、结构标注、时间轴演进、金句聚焦、四象限矩阵、避坑判定清单、全屏章节转场、证据摘录卡、动态重点词大字卡、结论行动卡），均自带防字多爆版、反 PPT 呼吸相机与安全区保护。
+内置 **18 类口播与片头图解母版**（概念卡、双栏对照、并列累积、步骤连线、前提退暗→结论突出、定量数值、结构标注、时间轴演进、金句聚焦、四象限矩阵、避坑判定清单、全屏章节转场、证据摘录卡、动态重点词大字卡、结论行动卡，以及玻璃架构栈、光影柱阵和核心罗盘三套 3D 空间信息图解），均自带防字多爆版、反 PPT 呼吸相机与安全区保护。
 
 ```sh
 editing-kit template-list --json
 editing-kit template-studio parallel_stack --profile talking-head-vertical --out review/film.html
 editing-kit template-studio premise_conclusion --profile editorial-landscape --props props.json --cues cues.json --out review-cues/film.html
+editing-kit template-studio iso_glass_stack --profile editorial-landscape --theme cinema-enterprise --out glass/film.html
 editing-kit template-regress --profile all --template all --out review-regress --json
 ```
 
+四套皮肤可用 `--theme`、Studio 主题菜单或 URL 的 `theme` 参数选择。默认 `cinema-enterprise` 使用冰蓝暗色玻璃。其余为 `editorial-terracotta`、`poster-impeccable`、`bento-modern`，另有 `classic` 兼容外观。空间母版沿用定案材质与相机，皮肤作用于排印和标注。
+
+| 空间母版 | 输入 |
+| --- | --- |
+| `iso_glass_stack` | `layers` 从底到顶排列 3–5 层，每层含 `number`、`title`、`description`。 |
+| `spatial_metric_pillars` | `pillars` 含 3–7 组 `label` 与正数 `value`，恰好一组设置 `highlight: true`。可设 `unit`。左侧 `kpi` 含 `label`、`value` 与两组 `secondary` 标签值。 |
+| `spatial_hub_compass` | `core` 指定中心名。`nodes` 按左后、右后、右前、左前排列 4 个节点，每个含 `number`、`title`、`description`。 |
+
+三套母版均使用 `kicker`、`title` 和 `subtitle`。省略 `--props` 会采用[内置示例](../src/editing_kit/templates/cases.py)。空间舞台按 1920×1080 设计，其他画幅等比居中。完整材质与投影参数见[3D 图解设计规格](3D_DESIGN_SPEC.md)。
+
 - **按词起音绑定**：在 `cues.json` 中使用精剪后时间轴的微秒（`start_us`/`end_us`）或秒（`start`/`end`）将图解元素精确绑定到词下标或关键词出现次数。
-- **浏览器实时调试**：直接打开生成的 `film.html` 可逐帧拖拽、切换抖音/小红书安全区遮挡层、调整弹簧手感与极端文案；加 `?render=1` 或调用 `window.film.frame(seconds)` 可输出透明背景干净帧。
+- **浏览器实时调试**：直接打开生成的 `film.html` 可逐帧拖拽、切换抖音/小红书安全区遮挡层、调整弹簧手感与极端文案；加 `?render=1` 或调用 `window.film.frame(seconds)` 可输出无控件干净帧。空间母版保留电影背景板。加 `&view=graphics` 可仅渲图形，`&view=text` 可单看文字。
 - **图形与文字分离**：SVG 中图形与文字分属 `data-layer="graphics"` 与 `data-layer="text"`，回贴原生工程时图形独立渲染、文字进入剪映原生可改槽。
-- **离线批量回归**：`template-regress` 自动执行 3 套示例配置 × 15 类母版 × 3 组极端文案的 **135 项检查**，输出可点击总览页 `index.html` 与 `regression-report.json`。
+- **离线批量回归**：`template-regress` 自动执行 3 套示例配置 × 18 类母版 × 3 组极端文案的 **162 项检查**，其中 3D 回归使用本地 Node.js 执行相机投影并检查图形层与文字边界。命令输出可点击总览页 `index.html` 与 `regression-report.json`。
 
 Python 可直接调用 `editing_kit.templates.remotion_props(template_id, props, profile, cues=None)` 输出可 JSON 序列化的 Remotion `inputProps`。
 

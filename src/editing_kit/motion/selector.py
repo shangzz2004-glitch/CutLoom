@@ -10,7 +10,8 @@ RELATIONS = {"因果": "causal_flow", "对比": "dual_compare", "并列": "paral
              "递进": "parallel_stack", "转折": "premise_conclusion", "总分": "vector_callout"}
 STRUCTURAL = set(RELATIONS.values()) | {"metric_callout", "structure_annotation",
                                        "timeline_strip", "quadrant_matrix", "checklist_verdict",
-                                       "evidence_cutaway", "insight_takeaway"}
+                                       "evidence_cutaway", "insight_takeaway", "iso_glass_stack",
+                                       "spatial_metric_pillars", "spatial_hub_compass"}
 FILMS = {"mg_intro", "concept_film", "MG片头", "概念短片"}
 NATIVE = {"subtitle", "flower", "push_in", "volume_fade", "字幕", "花字", "推近", "淡化"}
 LEGACY_LAYOUTS = {

@@ -19,6 +19,7 @@ from editing_kit.templates import build_plan, remotion_props, studio_html, templ
 from editing_kit.templates.cases import EXAMPLES
 from editing_kit.templates.regression import PROFILES, FilmCheck, run_regression
 from editing_kit.templates.studio import read_profile
+from editing_kit.templates.spatial import SPATIAL
 
 
 class DiagramTemplates(unittest.TestCase):
@@ -310,7 +311,8 @@ class DiagramTemplates(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
         report = json.loads(result.stdout)
         self.assertEqual(report["errors"], [])
-        self.assertEqual(report["passed"], 135)
+        self.assertEqual(sum(row["ok"] for row in report["cases"] if row["template"] not in SPATIAL), 135)
+        self.assertEqual(report["passed"], 162)
 
     def test_regression_reports_offending_case_and_preserves_existing_files(self):
         from editing_kit.templates.cases import CASES
@@ -348,7 +350,12 @@ class DiagramTemplates(unittest.TestCase):
             )
             return result.returncode, json.loads(result.stdout)
 
-        self.assertEqual(len(invoke("template-list")[1]["templates"]), 15)
+        code, listing = invoke("template-list")
+        self.assertEqual(code, 0)
+        ids = [row["template_id"] for row in listing["templates"]]
+        self.assertEqual(len(set(ids) - set(SPATIAL)), 15)
+        self.assertEqual(len(ids), 18)
+        self.assertTrue(set(SPATIAL).issubset(ids))
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             props, cues, film = (
@@ -396,6 +403,174 @@ class DiagramTemplates(unittest.TestCase):
             for r in load_json(root / "regression-report.json")["cases"]:
                 self.assertTrue((root / r["film"]).exists())
             self.assertEqual(invoke("template-regress", "--template", "wrong")[0], 1)
+
+    def test_cli_studio_themes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in (None, "cinema-enterprise", "editorial-terracotta", "poster-impeccable",
+                         "bento-modern", "classic", "unknown"):
+                with self.subTest(theme=name):
+                    out = Path(tmp) / f"{name}.html"
+                    command = [sys.executable, "-B", "-m", "editing_kit.cli", "template-studio",
+                               "concept_card", "--profile", PROFILES[0], "--out", str(out)]
+                    if name:
+                        command += ["--theme", name]
+                    result = subprocess.run(command, env=ENV, capture_output=True, text=True)
+                    if name == "unknown":
+                        self.assertEqual(result.returncode, 2)
+                        self.assertFalse(out.exists())
+                        continue
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    parser = FilmCheck()
+                    parser.feed(out.read_text())
+                    for plan in json.loads(parser.payload).values():
+                        self.assertEqual(plan["theme"], name or "cinema-enterprise")
+
+    @unittest.skipUnless(shutil.which("node"), "需要本机 JS 引擎")
+    def test_live_themes_preserve_layers_slots_and_frame(self):
+        cards = set(EXAMPLES) - set(SPATIAL)
+        self.assertEqual(len(cards), 15)
+        for kind in sorted(cards):
+            props = EXAMPLES[kind]
+            with self.subTest(template=kind):
+                parser = FilmCheck()
+                parser.feed(studio_html(kind, props, self.profile))
+                script = self.studio_dom("?render=1&theme=poster-impeccable") + """
+document.createElementNS = (_, tag) => Object.assign(new Element(), {tag});
+Element.prototype.getStartPositionOfChar = i => ({x: i * 20});
+Element.prototype.getEndPositionOfChar = i => ({x: (i + 1) * 20});
+"""
+                script += "document.getElementById('plans').textContent=" + json.dumps(parser.payload)
+                script += ";\n" + parser.program + """
+assert.equal(stage.attrs['data-theme'], 'poster-impeccable');
+window.film.renderFrame(33);
+const poses = groups.map(g => ({...g.attrs}));
+function flat(node){return [node, ...node.children.flatMap(flat)];}
+const variants = {
+  'cinema-enterprise':[16,'#38BDF8','#E2E8F0'], 'editorial-terracotta':[10,'#9A431E','#1F2937'],
+  'poster-impeccable':[8,'#FFFFFF','#111827'], 'bento-modern':[18,'#0F172A','#334155'],
+  classic:[12,plan.palette.at(-1),plan.palette[0]]
+};
+for (const [name,[radius,head,body]] of Object.entries(variants)) {
+  byId('theme').onchange({target:{value:name}});
+  assert.equal(stage.attrs['data-theme'], name);
+  assert.equal(current, 33);
+  assert.deepEqual(groups.map(g=>g.attrs), poses);
+  assert.deepEqual(window.film.text_slots, plans.initial.text_slots);
+  for (const [i, g] of groups.entries()) {
+    const e = plan.elements[i];
+    const [graphics, text] = g.children;
+    assert.equal(graphics.attrs['data-layer'], 'graphics');
+    assert.ok(flat(graphics).every(n=>n.tag!=='text' && n.tag!=='tspan'));
+    assert.equal(g.children.length, e.arrow ? 1 : 2);
+    if (e.arrow) continue;
+    assert.equal(text.attrs['data-layer'], 'text');
+    assert.equal(text.attrs['data-slot-id'], e.id);
+    assert.deepEqual(text.children.map(n=>[n.tag,n.textContent]), e.lines.map(s=>['text',s]));
+    assert.equal(text.attrs.fill, e.role !== 'body' || (name !== 'classic' && e.focused) ? head : body);
+    const card = graphics.children.find(n=>n.tag==='rect' && n.attrs.x===String(e.x)
+      && n.attrs.width===String(e.w) && 'stroke' in n.attrs);
+    assert.equal(+card.attrs.rx, name==='classic' && e.chapter_bar ? e.h/2 : radius);
+    if (name==='cinema-enterprise') assert.ok(card.attrs.fill.startsWith('url(#surface-'));
+    if (name==='poster-impeccable') {
+      const shadow = graphics.children[graphics.children.indexOf(card)-1].attrs;
+      assert.deepEqual([+shadow.x,+shadow.y,shadow.fill], [e.x+6,e.y+6,'#111827']);
+    }
+  }
+}
+"""
+                result = subprocess.run(["node"], input=script, text=True, capture_output=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_spatial_cli_props_and_schema(self):
+        profile = read_profile("editorial-landscape")
+        with tempfile.TemporaryDirectory() as directory:
+            for kind in SPATIAL:
+                props = deepcopy(EXAMPLES[kind])
+                props["title"] = "用户自己的标题 <&>"
+                source = Path(directory) / "props.json"
+                source.write_text(json.dumps(props))
+                out = Path(directory) / (kind + ".html")
+                result = subprocess.run([sys.executable, "-B", "-m", "editing_kit.cli",
+                    "template-studio", kind, "--profile", "editorial-landscape", "--props",
+                    str(source), "--out", str(out)], env=ENV, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                parser = FilmCheck()
+                parser.feed(out.read_text())
+                self.assertEqual(json.loads(parser.payload)["initial"]["template_props"], props)
+                self.assertNotIn(props["title"], out.read_text())
+        for kind, field, value in (
+            (SPATIAL[0], "layers", EXAMPLES[SPATIAL[0]]["layers"][:2]),
+            (SPATIAL[0], "layers", [dict(number="01", title="文", description=" ")] * 3),
+            (SPATIAL[1], "pillars", [dict(label="量", value=-1, highlight=True)] * 4),
+            (SPATIAL[1], "pillars", [dict(label="量", value=1, highlight=True)] * 4),
+            (SPATIAL[1], "pillars", [dict(label="量", value=1)] * 4),
+            (SPATIAL[1], "kpi", dict(label="量", value="1", secondary=[])),
+            (SPATIAL[2], "nodes", EXAMPLES[SPATIAL[2]]["nodes"][:3]),
+            (SPATIAL[2], "core", " "),
+        ):
+            with self.subTest(kind=kind, field=field), self.assertRaisesRegex(ValueError, field):
+                build_plan(kind, dict(EXAMPLES[kind], **{field: value}), profile)
+
+    @unittest.skipUnless(shutil.which("node"), "需要本机 JS 引擎")
+    def test_spatial_graphics_slots_and_word_onsets(self):
+        import xml.etree.ElementTree as ET
+        for kind in SPATIAL:
+            props = deepcopy(EXAMPLES[kind])
+            props["subtitle"] = "指标 <&> 原文"
+            profile = read_profile("editorial-landscape")
+            ids = build_plan(kind, props, profile)["element_ids"]
+            bindings = [dict(element_id=key, word_index=i) for i, key in enumerate(ids)]
+            words = [dict(word="词", start=i*.25, end=i*.25+.1) for i in range(len(ids))]
+            cues = dict(fps=24, clip_start_us=0, clip_end_us=12_000_000, words=words, bindings=bindings)
+            parser = FilmCheck()
+            parser.feed(studio_html(kind, props, profile, cues))
+            script = self.studio_dom("?render=1") + """
+Element.prototype.querySelectorAll = function(){return []};
+document.createElementNS = (_, tag) => Object.assign(new Element(), {tag});
+"""
+            script += "document.getElementById('plans').textContent=" + json.dumps(parser.payload)
+            script += ";\n" + parser.program + """
+for(const theme of Object.keys(skins)) {
+  byId("theme").onchange({target:{value:theme}});
+  assert.equal(stage.attrs["data-theme"],theme);
+  const [graphics,text]=byId("camera-layer").children;
+  assert.equal(graphics.attrs["data-layer"],"graphics");
+  assert.equal(text.attrs["data-layer"],"text");
+  assert.deepEqual(text.children.map(g=>[g.attrs["data-slot-id"],g.children[0].textContent]),
+    plan.text_slots.map(s=>[s.slot_id,s.text]));
+  for(const [i,g] of groups.entries()){
+    const at = i*6;
+    if(at){window.film.seek((at-1)/24); assert.equal(+g.attrs.opacity,0);}
+    window.film.seek(at/24); assert.ok(+g.attrs.opacity>0);
+  }
+}
+console.log(byId("camera-layer").children[0].innerHTML);
+"""
+            run = subprocess.run(["node"], input=script, capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            graphics = ET.fromstring("<svg>" + run.stdout + "</svg>")
+            self.assertFalse(any(t.strip() for t in graphics.itertext()))
+            self.assertFalse({"text", "foreignObject", "tspan"} & {e.tag for e in graphics.iter()})
+            self.assertGreater(len(list(graphics.iter("path"))), 80)
+            self.assertIsNotNone(graphics.find(".//feGaussianBlur"))
+            self.assertIsNotNone(graphics.find(".//clipPath"))
+            bound = {e.get("data-scene-element") for e in graphics.iter("g")} - {None}
+            self.assertTrue(bound and bound <= set(ids))
+
+    @unittest.skipUnless(shutil.which("node"), "需要本机 JS 引擎")
+    def test_left_hero_wraps_long_subtitle_before_the_chart(self):
+        from editing_kit.templates.regression import _projected_boxes
+
+        props = deepcopy(EXAMPLES["spatial_metric_pillars"])
+        props["subtitle"] = "每个阶段均采用相同的指标和统计周期，比较同一组团队持续交付的变化趋势"
+        props["pillars"].reverse()
+        plan = remotion_props("spatial_metric_pillars", props, read_profile("editorial-landscape"))
+        boxes = _projected_boxes(plan)
+        subtitle = boxes["subtitle"]
+        self.assertGreater(len(subtitle["lines"]), 1)
+        self.assertEqual("".join(subtitle["lines"]), props["subtitle"])
+        self.assertLess(subtitle["x"] + subtitle["w"], boxes["pillar-0-value"]["x"])
+        self.assertLess(subtitle["y"] + subtitle["h"], boxes["kpi-label"]["y"])
 
     @staticmethod
     def studio_dom(query):

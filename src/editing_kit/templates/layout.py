@@ -6,6 +6,7 @@ from functools import lru_cache
 
 from ..editorial.validation import load_schema, schema_errors
 from ..motion.tokens import motion_tokens
+from .spatial import SPATIAL, spatial_elements
 
 
 def _curve_bound(progress, controls, upper):
@@ -310,6 +311,16 @@ def build_plan(template_id, props, profile):
         "w": round(w * 0.88),
         "h": round(h * (0.74 if wide else 0.67)),
     }
+    if template_id in SPATIAL:
+        elements = spatial_elements(template_id, props)
+        scale = min(w / 1920, h / 1080)
+        safe = dict(x=(w-1920*scale)/2 + 96*scale, y=(h-1080*scale)/2 + 54*scale,
+                    w=1728*scale, h=972*scale)
+        return dict(template_id=template_id, template_props=props, canvas=canvas,
+                    safe_area=safe, motion_tokens=tokens, font_roles=profile["font_roles"],
+                    shadow=profile["shadow"], palette=profile["palette"], elements=elements,
+                    element_ids=[e["id"] for e in elements],
+                    text_slots=[dict(slot_id=e["id"], text=e["text"]) for e in elements])
     gap, pad = 28, 18
     # Reserve motion travel, strokes and the shadow before any line is measured.
     margin = math.ceil(18 + profile["shadow"]["distance_px"])

@@ -2,12 +2,16 @@
 
 import html
 import json
+import shutil
+import subprocess
+from xml.etree import ElementTree
 from html.parser import HTMLParser
 from pathlib import Path
 
 from ..motion.contracts import contract_errors
 from .cases import CASES, stress_props
 from .layout import build_plan, template_list
+from .spatial import SPATIAL
 from .studio import publish_files, read_profile, studio_html
 
 PROFILES = ("talking-head-vertical", "editorial-landscape", "commercial-montage")
@@ -36,6 +40,40 @@ class FilmCheck(HTMLParser):
             self.payload += data
         elif self.script == "program":
             self.program += data
+
+
+def _projected_boxes(plan):
+    """Run the shipped camera code and inspect the actual vector scene offline."""
+    node = shutil.which("node")
+    if not node:
+        raise ValueError("3D 投影回归需要 Node.js。")
+    program = Path(__file__).with_name("spatial.js").read_text() + """
+const p = JSON.parse(require("node:fs").readFileSync(0,"utf8"));
+process.stdout.write(JSON.stringify(spatialLayout(p)));
+"""
+    run = subprocess.run([node, "-e", program], input=json.dumps(plan), capture_output=True,
+                         text=True, timeout=30)
+    if run.returncode:
+        raise ValueError("3D 投影失败：" + run.stderr)
+    scene = json.loads(run.stdout)
+    graphics = ElementTree.fromstring("<svg>" + scene["markup"] + "</svg>")
+    if any(t.strip() for t in graphics.itertext()) or any(
+        el.tag in {"text", "tspan", "foreignObject"} for el in graphics.iter()
+    ):
+        raise ValueError("3D 图形层含文字。")
+    for group in graphics.iter("g"):
+        if "data-scene-element" in group.attrib and group.attrib["data-scene-element"] not in plan["timing"]:
+            raise ValueError("3D 图元缺少入场时刻。")
+    boxes = dict(zip(plan["element_ids"], scene["boxes"], strict=True))
+    if plan["template_id"] == "spatial_metric_pillars":
+        subtitle = boxes["subtitle"]
+        for key, box in boxes.items():
+            if not key.startswith("pillar-") or not key.endswith("-value"):
+                continue
+            if (subtitle["x"] < box["x"] + box["w"] and box["x"] < subtitle["x"] + subtitle["w"]
+                    and subtitle["y"] < box["y"] + box["h"] and box["y"] < subtitle["y"] + subtitle["h"]):
+                raise ValueError(f"subtitle 与 {key} 重叠。")
+    return boxes
 
 
 def verify_page(page, plan, words):
@@ -74,6 +112,7 @@ def verify_page(page, plan, words):
             and safe["y"] <= y <= safe["y"] + safe["h"]
         )
 
+    projected = _projected_boxes(actual) if actual["template_id"] in SPATIAL else {}
     for e, word in zip(actual["elements"], words, strict=True):
         element = e["id"]
         if (
@@ -92,7 +131,12 @@ def verify_page(page, plan, words):
         if "structure" in e:
             x, y, r = e["structure"]
             points += [(x - r, y - r), (x + r, y + r)]
-        if "text" in e:
+        if element in projected:
+            box = projected[element]
+            if "lines" in box and "".join(box["lines"]) != e["text"]:
+                raise ValueError(f"{element} 换行后文案不完整。")
+            points += [(box["x"], box["y"]), (box["x"] + box["w"], box["y"] + box["h"])]
+        elif "text" in e:
             points += [(e["x"], e["y"]), (e["x"] + e["w"], e["y"] + e["h"])]
             if (
                 "".join(e["lines"]) != e["text"]
