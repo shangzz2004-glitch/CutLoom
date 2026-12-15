@@ -1,0 +1,213 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Motion Tokens",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "token_set_id",
+    "spring",
+    "easing",
+    "stagger_frames",
+    "enter_frames",
+    "exit_frames",
+    "dim_transition",
+    "min_read_sec"
+  ],
+  "properties": {
+    "token_set_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "spring": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mass",
+        "damping",
+        "stiffness",
+        "overshoot_clamping"
+      ],
+      "properties": {
+        "mass": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 100
+        },
+        "damping": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "stiffness": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 10000
+        },
+        "overshoot_clamping": {
+          "type": "boolean"
+        }
+      }
+    },
+    "easing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enter",
+        "exit",
+        "emphasis"
+      ],
+      "properties": {
+        "enter": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "exit": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "emphasis": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "number"
+            }
+          ]
+        }
+      }
+    },
+    "stagger_frames": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "enter_frames": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "exit_frames": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "dim_transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "opacity",
+        "scale",
+        "shift_y_px",
+        "duration_frames"
+      ],
+      "properties": {
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1
+        },
+        "shift_y_px": {
+          "type": "number"
+        },
+        "duration_frames": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "min_read_sec": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "camera_rig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "drift_scale",
+        "idle_float_px",
+        "idle_period_sec",
+        "parallax_depth"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "drift_scale": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.08
+        },
+        "idle_float_px": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "idle_period_sec": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 30
+        },
+        "parallax_depth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}

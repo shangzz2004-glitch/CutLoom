@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "id": "masterclass-promo",
+  "body_font": "6807742980271641102/e4387517f584be39bb2e1ca4ede6cbe3/SourceHanSerifCN-Heavy.otf",
+  "headline_font": "6807742980271641102/e4387517f584be39bb2e1ca4ede6cbe3/SourceHanSerifCN-Heavy.otf",
+  "body_color": "#FFFFFF",
+  "accent_color": "#FFF16B",
+  "shadow_alpha": 0.8,
+  "stroke_width": 0,
+  "formats": {
+    "1080x1920": {
+      "body_px": 56,
+      "body_px_range": [
+        54,
+        58
+      ],
+      "body_y": -0.58,
+      "max_chars": 14,
+      "headline_px": 80,
+      "headline_px_range": [
+        52,
+        116
+      ],
+      "headline_y": -0.12,
+      "headline_y_range": [
+        -0.1,
+        0.08
+      ],
+      "safe_x_px": 84,
+      "safe_y_px": 80,
+      "x_left_px": 96,
+      "font_px_per_jy_unit": 5.04
+    },
+    "1920x1080": {
+      "body_px": 50,
+      "body_px_range": [
+        48,
+        52
+      ],
+      "body_y": -0.74,
+      "max_chars": 16,
+      "headline_px": 86,
+      "headline_px_range": [
+        76,
+        96
+      ],
+      "headline_y": -0.2,
+      "safe_x_px": 110,
+      "safe_y_px": 50,
+      "font_px_per_jy_unit": 11.5
+    }
+  },
+  "animations": {
+    "ordinary": {
+      "in": "fade_in",
+      "in_s": 0.12,
+      "out": "fade_out",
+      "out_s": 0.12
+    },
+    "flower": {
+      "in": "gentle_zoom",
+      "alternatives": [
+        "reveal_up",
+        "reveal_right",
+        "retro_typewriter",
+        "fade_in"
+      ],
+      "in_s": 0.2,
+      "out": "fade_out",
+      "out_s": 0.22
+    }
+  },
+  "audio": {
+    "target_lufs": -14,
+    "true_peak_db": -1.5,
+    "bgm_volume": 0.65,
+    "duck_volume": 0.22,
+    "attack_s": 0.08,
+    "release_s": 0.22
+  },
+  "preview": {
+    "pillow_visible_em_ratio": 0.84,
+    "native_shader_equivalence": "approximate; optical/GUI review required"
+  },
+  "display_font": "1464398/162b2fc5a67b2f7b664001030b16828a/WenYue-HuiMoShouShu-J.otf",
+  "sub_font": "6740499188347310605/8d34d3abe70f2c3c61f9a93b1f85c76b/综艺体.TTF",
+  "red_color": "#E82A2A",
+  "reference": {
+    "basis": "竖屏课程海报排版示例。参考素材由使用者在自己的项目中提供。"
+  },
+  "strategy": "montage_canvas"
+}

@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "id": "default-commercial",
+  "body_font": "15332487/1a9c90e65d4ac34436d90a1b19d94d5a/DouyinSansBold.otf",
+  "headline_font": "7068207165277737502/d9f1238f50005595eff5f545aa54776c/优设标题黑.ttf",
+  "body_color": "#FFFFFF",
+  "accent_color": "#FFD452",
+  "shadow_alpha": 0.45,
+  "stroke_width": 0,
+  "formats": {
+    "1080x1920": {
+      "body_px": 56,
+      "body_px_range": [
+        54,
+        58
+      ],
+      "body_y": -0.58,
+      "max_chars": 14,
+      "headline_px": 92,
+      "headline_px_range": [
+        84,
+        108
+      ],
+      "headline_y": -0.02,
+      "headline_y_range": [
+        -0.1,
+        0.08
+      ],
+      "safe_x_px": 100,
+      "safe_y_px": 80,
+      "font_px_per_jy_unit": 5.04
+    },
+    "1920x1080": {
+      "body_px": 50,
+      "body_px_range": [
+        48,
+        52
+      ],
+      "body_y": -0.74,
+      "max_chars": 16,
+      "headline_px": 86,
+      "headline_px_range": [
+        76,
+        96
+      ],
+      "headline_y": -0.2,
+      "safe_x_px": 110,
+      "safe_y_px": 50,
+      "font_px_per_jy_unit": 11.5
+    }
+  },
+  "animations": {
+    "ordinary": {
+      "in": "fade_in",
+      "in_s": 0.12,
+      "out": "fade_out",
+      "out_s": 0.12
+    },
+    "flower": {
+      "in": "gentle_zoom",
+      "alternatives": [
+        "reveal_up"
+      ],
+      "in_s": 0.2,
+      "out": "fade_out",
+      "out_s": 0.22
+    }
+  },
+  "audio": {
+    "target_lufs": -14,
+    "true_peak_db": -1.5,
+    "bgm_volume": 0.65,
+    "duck_volume": 0.22,
+    "attack_s": 0.08,
+    "release_s": 0.22
+  },
+  "preview": {
+    "pillow_visible_em_ratio": 0.84,
+    "native_shader_equivalence": "approximate; optical/GUI review required"
+  },
+  "strategy": "montage_canvas"
+}

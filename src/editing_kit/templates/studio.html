@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}} · 图解调试</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}body{font:15px system-ui,sans-serif;color:#f5f6f7;background:#191b1e}
+main{position:absolute;inset:0 0 100px;display:grid;place-items:center}svg{display:block;width:100%;height:100%}
+body.checker main{background:repeating-conic-gradient(#4d5055 0 25%,#303236 0 50%) 0 0/24px 24px}
+aside{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);background:#25282b;border:1px solid #666;border-radius:10px;padding:9px 12px;width:min(900px,96vw);max-height:44vh;overflow:auto}
+.row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px} .row+.row{margin-top:6px}
+input,button,select{accent-color:#ffe598;font:inherit;color:inherit;background:#373a40;border:1px solid #757980;border-radius:4px}
+button,select{padding:3px 8px}input[type=range]{flex:1;min-width:80px}input[type=number]{width:64px}output{font-variant-numeric:tabular-nums}#message{color:#ffe598}
+body.render{background:transparent}body.render main{inset:0;background:none}body.render aside,body.render #safe,body.render #platform-overlay{display:none}
+</style></head><body><main><svg id="stage" xmlns="http://www.w3.org/2000/svg" aria-label="图解预览"></svg></main>
+<aside aria-label="调试面板">
+<div class="row"><button id="play">播放</button><button id="prev" aria-label="前一帧">−1 帧</button><button id="next" aria-label="后一帧">+1 帧</button>
+<input id="timeline" type="range" min="0" step="1" aria-label="时间轴"><output id="counter"></output>
+<select id="variant" aria-label="压测文案"><option value="initial">当前文案</option><option value="ultra_short">超短</option><option value="ultra_long">超长</option><option value="mixed_dense">数字英文混排</option></select>
+<button id="copy">复制参数 JSON</button></div>
+<div class="row"><label>质量 <input id="mass" type="number" min=".01" step="any"></label><label>阻尼 <input id="damping" type="number" min="0" step="any"></label>
+<label>刚度 <input id="stiffness" type="number" min=".01" step="any"></label><label>错峰帧 <input id="stagger" type="number" min="0" step="1"></label>
+<label><input id="camera-rig" type="checkbox" checked>呼吸相机</label><label><input id="bounds" type="checkbox">安全区</label><label><input id="platform-ui" type="checkbox">平台 UI</label><label><input id="checker" type="checkbox">棋盘底</label><output id="message" aria-live="polite"></output></div>
+</aside><script type="application/json" id="plans">{{PLANS}}</script><script>{{SCRIPT}}</script></body></html>

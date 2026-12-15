@@ -1,0 +1,88 @@
+{
+  "id": "editorial-classic",
+  "strategy": "editorial_em",
+  "formats": {
+    "1920x1080": {
+      "body_px": 58,
+      "baseline_y_px": 912.5,
+      "glyph_bottom_px": 943,
+      "rule_y_px": 958,
+      "lower_center_stage": {
+        "reference_shot": "medium-close-up",
+        "head_guard_y_px": [
+          20,
+          610
+        ],
+        "stage_y_px": [
+          640,
+          920
+        ],
+        "priority_min_chars": 5,
+        "single_line_px": [
+          92,
+          148
+        ],
+        "setup_line_px": [
+          68,
+          84
+        ],
+        "emphasis_line_px": [
+          104,
+          148
+        ],
+        "side_chars": [
+          2,
+          4
+        ],
+        "side_px": [
+          108,
+          172
+        ],
+        "min_side_px": 104,
+        "side_face_gap_px": [
+          80,
+          140
+        ],
+        "side_center_x_px": [
+          340,
+          1580
+        ],
+        "long_line_margin_px": 120,
+        "opening_footnote_px": 64
+      }
+    }
+  },
+  "body_color": "#FFFFFF",
+  "shadow_alpha": 0.45,
+  "stroke_width": 0,
+  "animations": {
+    "ordinary": {
+      "in": "fade_in",
+      "in_s": 0.18,
+      "out": "fade_out",
+      "out_s": 0.18
+    },
+    "flower": {
+      "in": "gentle_zoom",
+      "in_s": 0.4,
+      "out": "fade_out",
+      "out_s": 0.32
+    }
+  },
+  "tail_hold_sec": 3.0,
+  "flower_size_distribution": {
+    "min_max_px": 108,
+    "min_median_px": 76,
+    "min_segment_px": 52
+  },
+  "main_video_policy": "stream_copy",
+  "voice_format": "pcm_s16_48000",
+  "audio_tracks": [
+    "voice",
+    "narrative_bgm",
+    "finale_bgm",
+    "sfx"
+  ],
+  "min_tail_hold_sec": 2.0,
+  "default_tail_hold_sec": 3.0
+}

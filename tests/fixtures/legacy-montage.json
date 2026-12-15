@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "name": "fixture",
+  "width": 1920,
+  "height": 1080,
+  "fps": 25,
+  "duration": 2,
+  "style_id": "default-commercial",
+  "synthetic": true,
+  "shots": [
+    {
+      "id": "s0",
+      "path": "/fixture/0.mp4",
+      "src_in": 0,
+      "src_out": 1,
+      "start": 0,
+      "end": 1,
+      "speed": 1,
+      "anchor_x": 0.5,
+      "anchor_y": 0.5
+    },
+    {
+      "id": "s1",
+      "path": "/fixture/1.mp4",
+      "src_in": 0,
+      "src_out": 1,
+      "start": 1,
+      "end": 2,
+      "speed": 1,
+      "anchor_x": 0.5,
+      "anchor_y": 0.5
+    }
+  ],
+  "texts": [
+    {
+      "id": "t",
+      "role": "flower",
+      "text": "Build",
+      "start": 1,
+      "end": 2
+    }
+  ],
+  "audio": {
+    "bgm": "/fixture/music.wav"
+  },
+  "beat_targets": [
+    {
+      "shot_id": "s1",
+      "time": 1,
+      "kind": "strong"
+    }
+  ],
+  "missing_visual": []
+}

@@ -1,0 +1,17 @@
+{
+  "root": "${EDITING_KIT_LEGACY_SKILLS_DIR}",
+  "scope": "历史输入指纹记录示例",
+  "reason": "以下两组示例摘要展示对照文件的基线值与已确认的新值。",
+  "files": [
+    {
+      "path": "editorial-ai-editing/scripts/align_subtitles_audio.py",
+      "baseline_sha256": "cfcd9b69738e7fa9370f0112b799b8f221111b5d3263d262a8fd2326bb7604e0",
+      "approved_sha256": "8c76c6c284a26624a6fa38e1b68e0a77ef89a09f22d02fbf97bdf341685e9c76"
+    },
+    {
+      "path": "editorial-ai-editing/scripts/check_v4_standards.py",
+      "baseline_sha256": "b967471e2d1ec25adfe68608f04632c4830002ac4c1b42fccca5731def1a61c3",
+      "approved_sha256": "714c19bfd162cd33a567a889d2375451d02a0068142f672401486c1b06191ae6"
+    }
+  ]
+}

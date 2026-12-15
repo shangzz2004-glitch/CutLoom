@@ -1,0 +1,684 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Diagram template",
+  "definitions": {
+    "concept_card": {
+      "title": "概念卡",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "concept_card"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "definition"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "definition": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "tag": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    },
+    "dual_compare": {
+      "title": "双栏对照",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "dual_compare"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "left",
+            "right"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "left": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "right": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    },
+    "parallel_stack": {
+      "title": "并列累积",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "parallel_stack"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "items"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 5,
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      }
+    },
+    "causal_flow": {
+      "title": "步骤与因果",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "causal_flow"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "nodes"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "nodes": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 4,
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      }
+    },
+    "premise_conclusion": {
+      "title": "前提与结论",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "premise_conclusion"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "premise",
+            "conclusion"
+          ],
+          "properties": {
+            "premise": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "conclusion": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    },
+    "metric_callout": {
+      "title": "定量数值",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "metric_callout"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "unit",
+            "scope"
+          ],
+          "properties": {
+            "value": {
+              "type": "string",
+              "pattern": "[0-9０-９]"
+            },
+            "unit": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "scope": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "ratio": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "vector_callout": {
+      "title": "结构标注",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "vector_callout"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "object",
+            "labels"
+          ],
+          "properties": {
+            "object": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "labels": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 4,
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      }
+    },
+    "timeline_strip": {
+      "title": "时间轴演进",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "timeline_strip"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "milestones"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "milestones": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "time",
+                  "label"
+                ],
+                "properties": {
+                  "time": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "label": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quote_spotlight": {
+      "title": "金句聚焦",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "quote_spotlight"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "quote"
+          ],
+          "properties": {
+            "quote": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "highlight": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "source": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    },
+    "quadrant_matrix": {
+      "title": "四象限矩阵",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "quadrant_matrix"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "x_axis",
+            "y_axis",
+            "quadrants"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "x_axis": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "y_axis": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "quadrants": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "focus": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            }
+          }
+        }
+      }
+    },
+    "checklist_verdict": {
+      "title": "避坑判定清单",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "checklist_verdict"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "title",
+            "items"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 5,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "verdict",
+                  "text"
+                ],
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail"
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "chapter_bumper": {
+      "title": "章节转场",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "chapter_bumper"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "chapter_num",
+            "title"
+          ],
+          "properties": {
+            "chapter_num": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "subtitle": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    },
+    "evidence_cutaway": {
+      "title": "证据摘录卡",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "evidence_cutaway"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_title",
+            "excerpt"
+          ],
+          "properties": {
+            "source_title": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "excerpt": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "highlight": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "footnote": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    },
+    "kinetic_subtitle": {
+      "title": "动态重点词大字卡",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "kinetic_subtitle"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "focus_word"
+          ],
+          "properties": {
+            "focus_word": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "lead": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "tail": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    },
+    "insight_takeaway": {
+      "title": "结论行动卡",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "template_props"
+      ],
+      "properties": {
+        "template_id": {
+          "enum": [
+            "insight_takeaway"
+          ]
+        },
+        "template_props": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "headline",
+            "actions"
+          ],
+          "properties": {
+            "headline": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "actions": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "badge": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/concept_card"
+    },
+    {
+      "$ref": "#/definitions/dual_compare"
+    },
+    {
+      "$ref": "#/definitions/parallel_stack"
+    },
+    {
+      "$ref": "#/definitions/causal_flow"
+    },
+    {
+      "$ref": "#/definitions/premise_conclusion"
+    },
+    {
+      "$ref": "#/definitions/metric_callout"
+    },
+    {
+      "$ref": "#/definitions/vector_callout"
+    },
+    {
+      "$ref": "#/definitions/timeline_strip"
+    },
+    {
+      "$ref": "#/definitions/quote_spotlight"
+    },
+    {
+      "$ref": "#/definitions/quadrant_matrix"
+    },
+    {
+      "$ref": "#/definitions/checklist_verdict"
+    },
+    {
+      "$ref": "#/definitions/chapter_bumper"
+    },
+    {
+      "$ref": "#/definitions/evidence_cutaway"
+    },
+    {
+      "$ref": "#/definitions/kinetic_subtitle"
+    },
+    {
+      "$ref": "#/definitions/insight_takeaway"
+    }
+  ]
+}

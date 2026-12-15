@@ -1,0 +1,78 @@
+{
+  "profile_id": "talking-head-vertical",
+  "sector": "课堂知识口播",
+  "client_style": "talking-head-clean",
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "font_roles": {
+    "subtitle": "实测白色叙述字体",
+    "emphasis": "宋体主题、粗黑结构词"
+  },
+  "palette": [
+    "#FFFFFF",
+    "#FFF589"
+  ],
+  "shadow": {
+    "color": "#000000",
+    "opacity": 0.7,
+    "distance_px": 6.403,
+    "angle_deg": -51.34
+  },
+  "packaging_density": {
+    "description": "普通叙述留白；比较、分点和转折用实测组件。"
+  },
+  "allowed_engines": [
+    "native",
+    "hyperframes"
+  ],
+  "audio_policy": {
+    "voice": "原速口播",
+    "music": "按人声避让",
+    "effects": "按语义落点"
+  },
+  "project_override_fields": [
+    "palette",
+    "audio_policy"
+  ],
+  "motion_tokens": {
+    "token_set_id": "talking-head-vertical-v1",
+    "spring": {
+      "mass": 0.84,
+      "damping": 15,
+      "stiffness": 310,
+      "overshoot_clamping": false
+    },
+    "easing": {
+      "enter": [
+        0.18,
+        0.8,
+        0.25,
+        1
+      ],
+      "exit": [
+        0.4,
+        0,
+        0.8,
+        0.35
+      ],
+      "emphasis": [
+        0.16,
+        0.7,
+        0.25,
+        1
+      ]
+    },
+    "stagger_frames": 5,
+    "enter_frames": 12,
+    "exit_frames": 6,
+    "dim_transition": {
+      "opacity": 0.4,
+      "scale": 0.94,
+      "shift_y_px": -18,
+      "duration_frames": 7
+    },
+    "min_read_sec": 0.85
+  }
+}

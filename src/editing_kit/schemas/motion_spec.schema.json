@@ -1,0 +1,716 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MotionSpec / RenderResult",
+  "definitions": {
+    "MotionSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spec_id",
+        "engine",
+        "canvas",
+        "fps",
+        "frame_count",
+        "source_path",
+        "text_slots"
+      ],
+      "properties": {
+        "spec_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engine": {
+          "type": "string",
+          "enum": [
+            "native",
+            "hyperframes",
+            "remotion",
+            "openfilm"
+          ]
+        },
+        "canvas": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "fps": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "frame_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text_slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "slot_id",
+              "text"
+            ],
+            "properties": {
+              "slot_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "requires_alpha": {
+          "type": "boolean",
+          "description": "透明叠加默认 true。独立全屏片段可指定 false。"
+        },
+        "tail_hold_sec": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        },
+        "template_id": {
+          "enum": [
+            "concept_card",
+            "dual_compare",
+            "parallel_stack",
+            "causal_flow",
+            "premise_conclusion",
+            "metric_callout",
+            "vector_callout",
+            "timeline_strip",
+            "quote_spotlight",
+            "quadrant_matrix",
+            "checklist_verdict",
+            "chapter_bumper",
+            "evidence_cutaway",
+            "kinetic_subtitle",
+            "insight_takeaway"
+          ]
+        },
+        "template_props": {
+          "type": "object"
+        },
+        "motion_tokens": {
+          "$ref": "motion_tokens.schema.json"
+        },
+        "word_cues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "element_id"
+            ],
+            "properties": {
+              "element_id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "word_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "anchor_word": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "occurrence": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "word_index"
+                ],
+                "properties": {
+                  "occurrence": false,
+                  "anchor_word": false
+                }
+              },
+              {
+                "required": [
+                  "anchor_word"
+                ],
+                "properties": {
+                  "word_index": false
+                }
+              }
+            ]
+          }
+        }
+      },
+      "if": {
+        "required": [
+          "template_id"
+        ]
+      },
+      "then": {
+        "required": [
+          "template_props"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "concept_card"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/concept_card/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "dual_compare"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/dual_compare/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "parallel_stack"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/parallel_stack/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "causal_flow"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/causal_flow/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "premise_conclusion"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/premise_conclusion/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "metric_callout"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/metric_callout/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "vector_callout"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/vector_callout/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "timeline_strip"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/timeline_strip/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "quote_spotlight"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/quote_spotlight/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "quadrant_matrix"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/quadrant_matrix/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "checklist_verdict"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/checklist_verdict/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "chapter_bumper"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/chapter_bumper/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "evidence_cutaway"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/evidence_cutaway/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "kinetic_subtitle"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/kinetic_subtitle/properties/template_props"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "template_id": {
+                  "enum": [
+                    "insight_takeaway"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "template_props": {
+                  "$ref": "diagram_template.schema.json#/definitions/insight_takeaway/properties/template_props"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "RenderResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spec_id",
+        "engine",
+        "engine_version",
+        "source_path",
+        "artifact_path",
+        "actual_frames",
+        "alpha_check",
+        "first_frame_ok",
+        "last_frame_ok",
+        "editable_text_slots"
+      ],
+      "properties": {
+        "spec_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engine": {
+          "type": "string",
+          "enum": [
+            "native",
+            "hyperframes",
+            "remotion",
+            "openfilm"
+          ]
+        },
+        "engine_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actual_frames": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alpha_check": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "required",
+            "light_background",
+            "dark_background"
+          ],
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "light_background": {
+              "enum": [
+                "pass",
+                "fail",
+                "not_applicable"
+              ]
+            },
+            "dark_background": {
+              "enum": [
+                "pass",
+                "fail",
+                "not_applicable"
+              ]
+            },
+            "samples": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "frame",
+                  "alpha_min",
+                  "alpha_max",
+                  "background_difference"
+                ],
+                "properties": {
+                  "frame": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "alpha_min": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "alpha_max": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "background_difference": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 255
+                  }
+                }
+              }
+            }
+          }
+        },
+        "first_frame_ok": {
+          "type": "boolean"
+        },
+        "last_frame_ok": {
+          "type": "boolean"
+        },
+        "editable_text_slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "slot_id",
+              "text"
+            ],
+            "properties": {
+              "slot_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "minItems": 0
+        },
+        "editable_scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "graphics",
+            "text"
+          ],
+          "properties": {
+            "graphics": {
+              "enum": [
+                "source",
+                "native"
+              ]
+            },
+            "text": {
+              "enum": [
+                "native_slots",
+                "none"
+              ]
+            }
+          }
+        },
+        "boundary_check": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "first_frame_ok",
+            "last_frame_ok"
+          ],
+          "properties": {
+            "first_frame_ok": {
+              "type": "boolean"
+            },
+            "last_frame_ok": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "first_frame_ok": {
+                  "enum": [
+                    true
+                  ]
+                },
+                "boundary_check": {
+                  "properties": {
+                    "first_frame_ok": {
+                      "enum": [
+                        true
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "first_frame_ok": {
+                  "enum": [
+                    false
+                  ]
+                },
+                "boundary_check": {
+                  "properties": {
+                    "first_frame_ok": {
+                      "enum": [
+                        false
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "last_frame_ok": {
+                  "enum": [
+                    true
+                  ]
+                },
+                "boundary_check": {
+                  "properties": {
+                    "last_frame_ok": {
+                      "enum": [
+                        true
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "last_frame_ok": {
+                  "enum": [
+                    false
+                  ]
+                },
+                "boundary_check": {
+                  "properties": {
+                    "last_frame_ok": {
+                      "enum": [
+                        false
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/MotionSpec"
+    },
+    {
+      "$ref": "#/definitions/RenderResult"
+    }
+  ]
+}

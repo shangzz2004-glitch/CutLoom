@@ -1,0 +1,519 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EditPlan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mode",
+    "canvas",
+    "fps",
+    "profile",
+    "output_duration_us",
+    "words",
+    "decisions",
+    "sentences",
+    "packaging"
+  ],
+  "properties": {
+    "mode": {
+      "enum": [
+        "director",
+        "auto"
+      ]
+    },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "fps": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 120
+    },
+    "profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "output_duration_us": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "words": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "word_id",
+          "source_id",
+          "text",
+          "start_us",
+          "end_us"
+        ],
+        "properties": {
+          "word_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start_us": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_us": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "output_range": {
+            "type": "object",
+            "description": "成片词级证据，整数微秒、左闭右开。多来源词表中的锚点须提供此区间。单源原速初剪按删口核对。",
+            "required": [
+              "start_us",
+              "end_us"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "start_us": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end_us": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "start_us",
+          "end_us",
+          "action",
+          "reason",
+          "evidence"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start_us": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_us": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "action": {
+            "enum": [
+              "keep",
+              "delete",
+              "review"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "word_ids"
+                ],
+                "properties": {
+                  "word_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source_id",
+                  "start_us",
+                  "end_us",
+                  "observation"
+                ],
+                "properties": {
+                  "source_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "start_us": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "end_us": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "observation": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "sentences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sentence_id",
+          "group_id",
+          "relation_to_prev",
+          "level",
+          "word_ids",
+          "protected_spans"
+        ],
+        "properties": {
+          "sentence_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "group_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relation_to_prev": {
+            "enum": [
+              null,
+              "因果",
+              "转折",
+              "递进",
+              "对比",
+              "并列",
+              "总分",
+              "承接"
+            ]
+          },
+          "level": {
+            "enum": [
+              "filler",
+              "narrative",
+              "point",
+              "quote"
+            ]
+          },
+          "word_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "protected_spans": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "minItems": 0
+          }
+        }
+      },
+      "minItems": 0
+    },
+    "packaging": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "start_us",
+          "end_us",
+          "layout",
+          "person_protection",
+          "reading_us",
+          "engine",
+          "editable"
+        ],
+        "properties": {
+          "sentence_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start_us": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_us": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "word_id",
+                "output_us"
+              ],
+              "properties": {
+                "word_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "output_us": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "layout": {
+            "type": "string",
+            "minLength": 1
+          },
+          "person_protection": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 1
+                },
+                "height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 1
+                }
+              }
+            },
+            "minItems": 0
+          },
+          "reading_us": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "native",
+              "hyperframes",
+              "remotion",
+              "openfilm",
+              "auto"
+            ]
+          },
+          "editable": {
+            "type": "boolean"
+          },
+          "text": {
+            "type": "string",
+            "pattern": "\\S",
+            "minLength": 1
+          },
+          "non_speech_evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "reference",
+              "output_us"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "beat",
+                  "visual"
+                ]
+              },
+              "reference": {
+                "type": "string",
+                "pattern": "\\S",
+                "minLength": 1
+              },
+              "output_us": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "over_person": {
+            "type": "boolean",
+            "description": "片段叠于人像之上，需要真实透明贴层或原生对象。"
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "sentence_id",
+              "anchors"
+            ],
+            "properties": {
+              "text": false,
+              "non_speech_evidence": false
+            }
+          },
+          {
+            "required": [
+              "text",
+              "non_speech_evidence"
+            ],
+            "properties": {
+              "sentence_id": false,
+              "anchors": false
+            }
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "evidence_catalog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "reference": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "kind": {
+            "enum": [
+              "beat",
+              "visual"
+            ]
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start_us": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_us": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "reference",
+          "kind",
+          "source_id",
+          "start_us",
+          "end_us"
+        ]
+      }
+    },
+    "editorial_tone": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "emotion": {
+          "enum": [
+            "restrained",
+            "neutral",
+            "intense"
+          ]
+        },
+        "density": {
+          "enum": [
+            "narrative",
+            "analytical",
+            "high_density"
+          ]
+        },
+        "pacing": {
+          "enum": [
+            "breathing",
+            "balanced",
+            "tight"
+          ]
+        },
+        "emphasis_budget_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "emotion",
+        "density",
+        "pacing",
+        "rationale"
+      ]
+    }
+  },
+  "description": "源片与成片时间均为整数微秒，区间左闭右开。words 和 decisions 按各源片时序，packaging 按成片起点排序，可并发。首句关系为 null。人物保护区用成片左上角为原点的 0–1 坐标。"
+}

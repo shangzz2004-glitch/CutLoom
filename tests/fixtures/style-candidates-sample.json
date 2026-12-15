@@ -1,0 +1,88 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "sector": "茶叶观察课",
+  "sample_text": {
+    "subtitle": "把叶片举到窗边",
+    "emphasis": "看清叶脉",
+    "title": "一片茶叶的观察课"
+  },
+  "candidates": [
+    {
+      "id": "field-notes",
+      "name": "田野手记",
+      "rationale": "给初次接触茶叶的观众留出看叶脉的时间，在讲解转折处落一个暖色关键词。",
+      "palette": [
+        "#FFFAEF",
+        "#F5CB86"
+      ],
+      "font_roles": {
+        "subtitle": "Songti.ttc",
+        "emphasis": "Songti.ttc"
+      },
+      "shadow": {
+        "color": "#101010",
+        "opacity": 0.7,
+        "distance_px": 4,
+        "angle_deg": 45
+      },
+      "packaging_density": {
+        "description": "每个观察步骤只留一个关键词，停顿时撤去字幕。"
+      },
+      "allowed_engines": [
+        "native"
+      ],
+      "audio_policy": {
+        "voice": "保留观察停顿",
+        "music": "人声下避让",
+        "effects": "仅提示变量变化"
+      },
+      "style": {
+        "strategy": "talking_head_measured"
+      }
+    },
+    {
+      "id": "leaf-lab",
+      "name": "叶片实验室",
+      "rationale": "面向想复现观察步骤的观众，用冷色粗黑强调变量，按变化点切分句组。",
+      "palette": [
+        "#FFFFFF",
+        "#76ECDC"
+      ],
+      "font_roles": {
+        "subtitle": "STHeiti Medium.ttc",
+        "emphasis": "STHeiti Medium.ttc"
+      },
+      "shadow": {
+        "color": "#101010",
+        "opacity": 0.45,
+        "distance_px": 4,
+        "angle_deg": 45
+      },
+      "packaging_density": {
+        "description": "普通句保留一行，变量改变时叠一次强调词。"
+      },
+      "allowed_engines": [
+        "native",
+        "remotion"
+      ],
+      "audio_policy": {
+        "voice": "保留观察停顿",
+        "music": "人声下避让",
+        "effects": "仅提示变量变化"
+      },
+      "style": {
+        "strategy": "montage_canvas",
+        "formats": {
+          "1080x1920": {
+            "font_px_per_jy_unit": 5.04,
+            "body_px": 56,
+            "headline_px": 92
+          }
+        }
+      }
+    }
+  ]
+}

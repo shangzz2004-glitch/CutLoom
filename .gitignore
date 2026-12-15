@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.pytest_cache/
+tests/template-review-*
+*.egg-info/
+tmp*/
+dist/
+build/
+.env
+.venv/
+样帧/

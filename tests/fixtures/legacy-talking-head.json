@@ -1,0 +1,52 @@
+{
+  "name": "fixture",
+  "media": "base.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration": 1,
+  "fonts": {
+    "body": {
+      "path": "body.ttf",
+      "family": "Fixture",
+      "resource_id": ""
+    }
+  },
+  "components": [
+    {
+      "id": "t1",
+      "type": "text",
+      "start": 0,
+      "end": 1,
+      "x": 540,
+      "y": 1400,
+      "role": "ordinary",
+      "runs": [
+        {
+          "text": "Yes",
+          "font": "body",
+          "size": 56,
+          "color": "#FFFFFF"
+        }
+      ],
+      "frames": [
+        {
+          "t": 0,
+          "dx": 0,
+          "dy": 0,
+          "sx": 1,
+          "sy": 1,
+          "a": 1
+        },
+        {
+          "t": 1,
+          "dx": 0,
+          "dy": 0,
+          "sx": 1,
+          "sy": 1,
+          "a": 1
+        }
+      ]
+    }
+  ]
+}

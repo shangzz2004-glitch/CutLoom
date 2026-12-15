@@ -1,0 +1,665 @@
+[
+  {
+    "key": "fade_in",
+    "name": "渐显",
+    "resource_id": "6724916044072227332",
+    "type": "in",
+    "aliases": [
+      "fade_in",
+      "渐显"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.16,
+        "name": "渐显",
+        "resource_id": "6724916044072227332",
+        "type": "in",
+        "cache_recommended_duration": 0.12
+      },
+      "editorial-landscape": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.2
+      },
+      "talking-head-vertical": {
+        "name": "渐显",
+        "type": "in",
+        "resource_id": "6724916044072227332",
+        "id": "1644304",
+        "third_resource_id": "",
+        "category_id": "ruchang_fav",
+        "category_name": "收藏",
+        "source_platform": 0,
+        "material_type": "sticker",
+        "default_duration_s": 0.25
+      }
+    }
+  },
+  {
+    "key": "reveal_up",
+    "name": "向上露出",
+    "resource_id": "7163514358935327268",
+    "type": "in",
+    "aliases": [
+      "reveal_up",
+      "向上露出"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28,
+        "name": "向上露出",
+        "resource_id": "7163514358935327268",
+        "type": "in",
+        "cache_recommended_duration": 0.2
+      },
+      "editorial-landscape": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.2
+      },
+      "talking-head-vertical": {
+        "name": "向上露出",
+        "type": "in",
+        "resource_id": "7163514358935327268",
+        "id": "7163514358935327268",
+        "third_resource_id": "7163514358935327268",
+        "category_id": "ruchang_fav",
+        "category_name": "收藏",
+        "source_platform": 1,
+        "material_type": "sticker",
+        "default_duration_s": 0.25
+      }
+    }
+  },
+  {
+    "key": "reveal_down",
+    "name": "向下露出",
+    "resource_id": "7163514502128865823",
+    "type": "in",
+    "aliases": [
+      "reveal_down",
+      "向下露出"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      },
+      "editorial-landscape": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      }
+    }
+  },
+  {
+    "key": "reveal_right",
+    "name": "向右露出",
+    "resource_id": "7163514730525495839",
+    "type": "in",
+    "aliases": [
+      "reveal_right",
+      "向右露出"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28,
+        "name": "向右露出",
+        "resource_id": "7163514730525495839",
+        "type": "in"
+      },
+      "editorial-landscape": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.2
+      },
+      "talking-head-vertical": {
+        "name": "向右露出",
+        "type": "in",
+        "resource_id": "7163514730525495839",
+        "id": "7163514730525495839",
+        "third_resource_id": "7163514730525495839",
+        "category_id": "ruchang_fav",
+        "category_name": "收藏",
+        "source_platform": 1,
+        "material_type": "sticker",
+        "default_duration_s": 0.25
+      }
+    }
+  },
+  {
+    "key": "reveal_left",
+    "name": "向左露出",
+    "resource_id": "7163514612690719269",
+    "type": "in",
+    "aliases": [
+      "reveal_left",
+      "向左露出"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      },
+      "editorial-landscape": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      }
+    }
+  },
+  {
+    "key": "slide_up_in",
+    "name": "向上滑动",
+    "resource_id": "6763470111253729803",
+    "type": "in",
+    "aliases": [
+      "slide_up_in",
+      "向上滑动"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      },
+      "editorial-landscape": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      },
+      "talking-head-vertical": {
+        "name": "向上滑动",
+        "type": "in",
+        "resource_id": "6763470111253729803",
+        "id": "1644267",
+        "third_resource_id": "0",
+        "category_id": "ruchang_fav",
+        "category_name": "收藏",
+        "source_platform": 0,
+        "material_type": "sticker",
+        "default_duration_s": 0.25
+      }
+    }
+  },
+  {
+    "key": "slide_down_in",
+    "name": "向下滑动",
+    "resource_id": "6724921985282871816",
+    "type": "in",
+    "aliases": [
+      "slide_down_in",
+      "向下滑动"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      },
+      "editorial-landscape": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      },
+      "talking-head-vertical": {
+        "name": "向下滑动",
+        "type": "in",
+        "resource_id": "6724921985282871816",
+        "id": "1644268",
+        "third_resource_id": "",
+        "category_id": "ruchang_fav",
+        "category_name": "收藏",
+        "source_platform": 0,
+        "material_type": "sticker",
+        "default_duration_s": 0.25
+      }
+    }
+  },
+  {
+    "key": "slide_right_in",
+    "name": "向右滑动",
+    "resource_id": "6724920136056181256",
+    "type": "in",
+    "aliases": [
+      "slide_right_in",
+      "向右滑动"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      },
+      "editorial-landscape": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      }
+    }
+  },
+  {
+    "key": "slide_left_in",
+    "name": "向左滑动",
+    "resource_id": "6763470195894784525",
+    "type": "in",
+    "aliases": [
+      "slide_left_in",
+      "向左滑动"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      },
+      "editorial-landscape": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      }
+    }
+  },
+  {
+    "key": "gentle_zoom",
+    "name": "轻微放大",
+    "resource_id": "6763469998330483213",
+    "type": "in",
+    "aliases": [
+      "gentle_zoom",
+      "轻微放大"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28,
+        "name": "轻微放大",
+        "resource_id": "6763469998330483213",
+        "type": "in",
+        "cache_recommended_duration": 0.2
+      },
+      "editorial-landscape": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.24
+      }
+    }
+  },
+  {
+    "key": "zoom_in",
+    "name": "放大",
+    "resource_id": "6724919499042066958",
+    "type": "in",
+    "aliases": [
+      "zoom_in",
+      "放大"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      },
+      "editorial-landscape": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      },
+      "talking-head-vertical": {
+        "name": "放大",
+        "type": "in",
+        "resource_id": "6724919499042066958",
+        "id": "1644264",
+        "third_resource_id": "0",
+        "category_id": "ruchang_fav",
+        "category_name": "收藏",
+        "source_platform": 0,
+        "material_type": "sticker",
+        "default_duration_s": 0.25
+      }
+    }
+  },
+  {
+    "key": "shrink_in",
+    "name": "缩小",
+    "resource_id": "6724921217721045515",
+    "type": "in",
+    "aliases": [
+      "shrink_in",
+      "缩小"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      },
+      "editorial-landscape": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      },
+      "talking-head-vertical": {
+        "name": "缩小",
+        "type": "in",
+        "resource_id": "6724921217721045515",
+        "id": "6724921217721045515",
+        "third_resource_id": "6724921217721045515",
+        "category_id": "ruchang",
+        "category_name": "ruchang",
+        "source_platform": 1,
+        "material_type": "sticker",
+        "default_duration_s": 0.25
+      }
+    }
+  },
+  {
+    "key": "curtain",
+    "name": "开幕",
+    "resource_id": "6835571502050447879",
+    "type": "in",
+    "aliases": [
+      "curtain",
+      "开幕"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.35
+      },
+      "editorial-landscape": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.35
+      }
+    }
+  },
+  {
+    "key": "retro_typewriter",
+    "name": "复古打字机",
+    "resource_id": "7253888335163167291",
+    "type": "in",
+    "aliases": [
+      "retro_typewriter",
+      "复古打字机"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28,
+        "name": "复古打字机",
+        "resource_id": "7253888335163167291",
+        "type": "in"
+      },
+      "talking-head-vertical": {
+        "name": "复古打字机",
+        "type": "in",
+        "resource_id": "7253888335163167291",
+        "id": "7253888335163167291",
+        "third_resource_id": "7253888335163167291",
+        "category_id": "ruchang",
+        "category_name": "ruchang",
+        "source_platform": 1,
+        "material_type": "sticker",
+        "default_duration_s": 0.25
+      }
+    }
+  },
+  {
+    "key": "typewriter",
+    "name": "打字机 I",
+    "resource_id": "6724920249654710791",
+    "type": "in",
+    "aliases": [
+      "typewriter",
+      "打字机 I"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.45
+      },
+      "editorial-landscape": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.45
+      }
+    }
+  },
+  {
+    "key": "wipe_right",
+    "name": "向右擦除",
+    "resource_id": "6771288500240126478",
+    "type": "in",
+    "aliases": [
+      "wipe_right",
+      "向右擦除"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      },
+      "editorial-landscape": {
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "recommended_duration": 0.28
+      }
+    }
+  },
+  {
+    "key": "fade_out",
+    "name": "渐隐",
+    "resource_id": "6724919382104871427",
+    "type": "out",
+    "aliases": [
+      "fade_out",
+      "渐隐"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "chuchang",
+        "category_name": "出场",
+        "recommended_duration": 0.35,
+        "name": "渐隐",
+        "resource_id": "6724919382104871427",
+        "type": "out",
+        "cache_recommended_duration": 0.12
+      },
+      "editorial-landscape": {
+        "category_id": "chuchang",
+        "category_name": "出场",
+        "recommended_duration": 0.2
+      },
+      "talking-head-vertical": {
+        "name": "渐隐",
+        "type": "out",
+        "resource_id": "6724919382104871427",
+        "id": "6724919382104871427",
+        "third_resource_id": "6724919382104871427",
+        "category_id": "chuchang",
+        "category_name": "出场",
+        "source_platform": 1,
+        "material_type": "sticker",
+        "default_duration_s": 0.2
+      }
+    }
+  },
+  {
+    "key": "slide_up_out",
+    "name": "向上滑动",
+    "resource_id": "6763873533115240968",
+    "type": "out",
+    "aliases": [
+      "slide_up_out",
+      "向上滑动"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "chuchang",
+        "category_name": "出场",
+        "recommended_duration": 0.3
+      },
+      "editorial-landscape": {
+        "category_id": "chuchang",
+        "category_name": "出场",
+        "recommended_duration": 0.3
+      }
+    }
+  },
+  {
+    "key": "slide_down_out",
+    "name": "向下滑动",
+    "resource_id": "6724919284893487619",
+    "type": "out",
+    "aliases": [
+      "slide_down_out",
+      "向下滑动"
+    ],
+    "profiles": {
+      "commercial-montage": {
+        "category_id": "chuchang",
+        "category_name": "出场",
+        "recommended_duration": 0.3
+      },
+      "editorial-landscape": {
+        "category_id": "chuchang",
+        "category_name": "出场",
+        "recommended_duration": 0.3
+      }
+    }
+  },
+  {
+    "key": "in_7125298122011447816",
+    "name": "折叠",
+    "resource_id": "7125298122011447816",
+    "type": "in",
+    "aliases": [
+      "in_7125298122011447816",
+      "折叠"
+    ],
+    "profiles": {
+      "talking-head-vertical": {
+        "name": "折叠",
+        "type": "in",
+        "resource_id": "7125298122011447816",
+        "id": "3779439",
+        "third_resource_id": "",
+        "category_id": "ruchang_fav",
+        "category_name": "收藏",
+        "source_platform": 0,
+        "material_type": "sticker",
+        "default_duration_s": 0.25
+      }
+    }
+  },
+  {
+    "key": "in_7210312869282320933",
+    "name": "生长 II",
+    "resource_id": "7210312869282320933",
+    "type": "in",
+    "aliases": [
+      "in_7210312869282320933",
+      "生长 II"
+    ],
+    "profiles": {
+      "talking-head-vertical": {
+        "name": "生长 II",
+        "type": "in",
+        "resource_id": "7210312869282320933",
+        "id": "10659499",
+        "third_resource_id": "",
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "source_platform": 0,
+        "material_type": "sticker",
+        "default_duration_s": 0.25
+      }
+    }
+  },
+  {
+    "key": "in_7317536986691015218",
+    "name": "波浪弹跳",
+    "resource_id": "7317536986691015218",
+    "type": "in",
+    "aliases": [
+      "in_7317536986691015218",
+      "波浪弹跳"
+    ],
+    "profiles": {
+      "talking-head-vertical": {
+        "name": "波浪弹跳",
+        "type": "in",
+        "resource_id": "7317536986691015218",
+        "id": "7317536986691015218",
+        "third_resource_id": "7317536986691015218",
+        "category_id": "ruchang",
+        "category_name": "入场",
+        "source_platform": 1,
+        "material_type": "sticker",
+        "default_duration_s": 0.25
+      }
+    }
+  },
+  {
+    "key": "in_7244102612700631589",
+    "name": "激光雕刻",
+    "resource_id": "7244102612700631589",
+    "type": "in",
+    "aliases": [
+      "in_7244102612700631589",
+      "激光雕刻"
+    ],
+    "profiles": {
+      "talking-head-vertical": {
+        "name": "激光雕刻",
+        "type": "in",
+        "resource_id": "7244102612700631589",
+        "id": "7244102612700631589",
+        "third_resource_id": "7244102612700631589",
+        "category_id": "ruchang",
+        "category_name": "ruchang",
+        "source_platform": 1,
+        "material_type": "sticker",
+        "default_duration_s": 0.25
+      }
+    }
+  },
+  {
+    "key": "out_6724921351385125387",
+    "name": "缩小",
+    "resource_id": "6724921351385125387",
+    "type": "out",
+    "aliases": [
+      "out_6724921351385125387",
+      "缩小"
+    ],
+    "profiles": {
+      "talking-head-vertical": {
+        "name": "缩小",
+        "type": "out",
+        "resource_id": "6724921351385125387",
+        "id": "1644602",
+        "third_resource_id": "",
+        "category_id": "chuchang",
+        "category_name": "出场",
+        "source_platform": 0,
+        "material_type": "sticker",
+        "default_duration_s": 0.2
+      }
+    }
+  }
+]

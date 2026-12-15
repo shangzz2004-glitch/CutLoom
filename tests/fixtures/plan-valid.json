@@ -1,0 +1,84 @@
+{
+  "mode": "director",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "fps": 25,
+  "profile": "editorial-landscape",
+  "output_duration_us": 1000000,
+  "words": [
+    {
+      "word_id": "W1",
+      "source_id": "A",
+      "text": "不是",
+      "start_us": 100000,
+      "end_us": 300000
+    },
+    {
+      "word_id": "W2",
+      "source_id": "A",
+      "text": "偶然",
+      "start_us": 300000,
+      "end_us": 600000
+    }
+  ],
+  "decisions": [
+    {
+      "source_id": "A",
+      "start_us": 0,
+      "end_us": 1000000,
+      "action": "keep",
+      "reason": "否定词与判断对象构成完整原话",
+      "evidence": {
+        "word_ids": [
+          "W1",
+          "W2"
+        ]
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "sentence_id": "S1",
+      "group_id": "G1",
+      "relation_to_prev": null,
+      "level": "point",
+      "word_ids": [
+        "W1",
+        "W2"
+      ],
+      "protected_spans": [
+        [
+          "W1",
+          "W2"
+        ]
+      ]
+    }
+  ],
+  "packaging": [
+    {
+      "sentence_id": "S1",
+      "start_us": 0,
+      "end_us": 1000000,
+      "anchors": [
+        {
+          "word_id": "W1",
+          "output_us": 100000
+        }
+      ],
+      "layout": "完整单行，保留否定",
+      "person_protection": [
+        {
+          "x": 0.3,
+          "y": 0.1,
+          "width": 0.4,
+          "height": 0.5
+        }
+      ],
+      "reading_us": 680000,
+      "engine": "native",
+      "editable": true
+    }
+  ]
+}

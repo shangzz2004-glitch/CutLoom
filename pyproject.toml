@@ -1,0 +1,18 @@
+[build-system]
+requires = ["uv_build>=0.12.12,<0.13"]
+build-backend = "uv_build"
+
+[project]
+name = "CutLoom"
+version = "0.1.0"
+description = "词级初剪、剪映导出安全检查和商业剪辑方案契约"
+requires-python = ">=3.10"
+dependencies = ["Pillow"]
+
+[project.scripts]
+editing-kit = "editing_kit.cli:main"
+
+[tool.uv.build-backend]
+module-name = "editing_kit"
+[tool.uv.build-backend.data]
+data = "profiles"

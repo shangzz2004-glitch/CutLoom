@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Client style",
+  "type": "object",
+  "required": ["id", "strategy"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "body_font": {"type": "string", "minLength": 1},
+    "headline_font": {"type": "string", "minLength": 1},
+    "display_font": {"type": "string", "minLength": 1},
+    "sub_font": {"type": "string", "minLength": 1},
+    "body_color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+    "accent_color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+    "shadow_alpha": {"type": "number", "minimum": 0, "maximum": 1},
+    "formats": {"type": "object", "additionalProperties": {"type": "object"}},
+    "animations": {"type": "object"}
+  },
+  "oneOf": [
+    {
+      "properties": {"strategy": {"enum": ["montage_canvas"]}},
+      "required": ["formats", "body_font", "headline_font", "body_color", "accent_color", "shadow_alpha"]
+    },
+    {"properties": {"strategy": {"enum": ["editorial_em", "talking_head_measured"]}}}
+  ]
+}

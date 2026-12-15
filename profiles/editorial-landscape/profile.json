@@ -1,0 +1,93 @@
+{
+  "profile_id": "editorial-landscape",
+  "sector": "传统文化策展",
+  "client_style": "editorial-classic",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "font_roles": {
+    "subtitle": "SourceHanSerifCN-Heavy.otf",
+    "emphasis": "衬线标题"
+  },
+  "palette": [
+    "#FFFFFF",
+    "#E6BA8F"
+  ],
+  "shadow": {
+    "color": "#000000",
+    "opacity": 0.45,
+    "distance_px": 4,
+    "angle_deg": -51.34
+  },
+  "packaging_density": {
+    "description": "普通白字承接，实景居中大字建议每片 2–4 处，每行独立测宽。按句意选首尾 2 端点缓推拉、硬切景别或人物侧移留白。独立空镜建议 7–14 秒，与解说底片错开。HTML 解说页用满框白描或结构卡，原生文字逐槽落框。"
+  },
+  "allowed_engines": [
+    "native",
+    "remotion",
+    "openfilm"
+  ],
+  "audio_policy": {
+    "voice": "48kHz / 16-bit PCM 独立人声，流与首包从零开始，无跳样，主轨静音",
+    "music": "叙事和升华 BGM 分轨。叙事低于人声 12–14dB，原生渐弱 2.5–4.0s 后升华曲渐入",
+    "effects": "独立点缀 SFX 低于人声 16–22dB",
+    "voice_format": "pcm_s16_48000"
+  },
+  "project_override_fields": [
+    "palette",
+    "audio_policy"
+  ],
+  "main_video_policy": "stream_copy",
+  "motion_defaults": {
+    "min_tail_hold_sec": 2.0,
+    "default_tail_hold_sec": 3.0
+  },
+  "verification": {
+    "backup_track_recoverable": true,
+    "flower_size_distribution": {
+      "min_max_px": 108,
+      "min_median_px": 76,
+      "min_segment_px": 52
+    }
+  },
+  "motion_tokens": {
+    "token_set_id": "editorial-landscape-v1",
+    "spring": {
+      "mass": 1.2,
+      "damping": 32,
+      "stiffness": 215,
+      "overshoot_clamping": true
+    },
+    "easing": {
+      "enter": [
+        0.3,
+        0.1,
+        0.3,
+        1
+      ],
+      "exit": [
+        0.4,
+        0,
+        0.8,
+        0.35
+      ],
+      "emphasis": [
+        0.16,
+        0.7,
+        0.25,
+        1
+      ]
+    },
+    "stagger_frames": 9,
+    "enter_frames": 22,
+    "exit_frames": 12,
+    "dim_transition": {
+      "opacity": 0.56,
+      "scale": 0.98,
+      "shift_y_px": -10,
+      "duration_frames": 12
+    },
+    "min_read_sec": 1.4
+  }
+}
