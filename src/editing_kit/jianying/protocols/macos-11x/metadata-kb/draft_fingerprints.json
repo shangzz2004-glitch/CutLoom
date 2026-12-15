@@ -1,1 +1,134 @@
-{}
+{
+  "09f8efe190935199e906f5969355f03cfc9304b1dff23c761a4b30972be9ee9e": {
+    "app_version": "5.9.0",
+    "canvas": {
+      "fps": 25.0,
+      "height": 1080,
+      "width": 1920
+    },
+    "draft_name": "editorial-landscape-03",
+    "harvested_at": "2026-12-15T05:47:30.522266+00:00",
+    "new_version": "110.0.0",
+    "sha256": "09f8efe190935199e906f5969355f03cfc9304b1dff23c761a4b30972be9ee9e",
+    "source_label": "editorial-landscape-03",
+    "status": "plaintext",
+    "track_summary": {
+      "audio": 4,
+      "text": 8,
+      "video": 6
+    }
+  },
+  "14894cde04d26b7a3d64a108bdf7fe6a959560d44a05c190b799d15fec0d1832": {
+    "app_version": "5.9.0",
+    "canvas": {
+      "fps": 30,
+      "height": 1080,
+      "width": 1920
+    },
+    "draft_name": "cutloom-3d-demo",
+    "harvested_at": "2026-12-15T05:47:31.164461+00:00",
+    "new_version": "110.0.0",
+    "sha256": "14894cde04d26b7a3d64a108bdf7fe6a959560d44a05c190b799d15fec0d1832",
+    "source_label": "cutloom-3d-demo",
+    "status": "plaintext",
+    "track_summary": {
+      "text": 40,
+      "video": 1
+    }
+  },
+  "4fda817d24d3a59c6a11d121a451a14392139fc377f9711263f05a05c7ff856a": {
+    "app_version": "5.9.0",
+    "canvas": {
+      "fps": 30,
+      "height": 1920,
+      "width": 1080
+    },
+    "draft_name": "talking-head-interview",
+    "harvested_at": "2026-12-15T05:47:30.847929+00:00",
+    "new_version": "110.0.0",
+    "sha256": "4fda817d24d3a59c6a11d121a451a14392139fc377f9711263f05a05c7ff856a",
+    "source_label": "talking-head-interview",
+    "status": "plaintext",
+    "track_summary": {
+      "audio": 2,
+      "text": 6,
+      "video": 1
+    }
+  },
+  "631634e728bc4eaa15253e692675d4556949c5ab4240e22b2996ced1c8529e3d": {
+    "app_version": "5.9.0",
+    "canvas": {
+      "fps": 25,
+      "height": 1080,
+      "width": 1920
+    },
+    "draft_name": "editorial-landscape-04",
+    "harvested_at": "2026-12-15T05:47:30.687840+00:00",
+    "new_version": "110.0.0",
+    "sha256": "631634e728bc4eaa15253e692675d4556949c5ab4240e22b2996ced1c8529e3d",
+    "source_label": "editorial-landscape-04",
+    "status": "plaintext",
+    "track_summary": {
+      "audio": 1,
+      "text": 6,
+      "video": 6
+    }
+  },
+  "ae886363e44da983d9f64bb3c74065c63344a7a6b6d3f125ac136d448b9f204b": {
+    "app_version": "5.9.0",
+    "canvas": {
+      "fps": 25,
+      "height": 1080,
+      "width": 1920
+    },
+    "draft_name": "editorial-landscape-01",
+    "harvested_at": "2026-12-15T05:47:30.208112+00:00",
+    "new_version": "110.0.0",
+    "sha256": "ae886363e44da983d9f64bb3c74065c63344a7a6b6d3f125ac136d448b9f204b",
+    "source_label": "editorial-landscape-01",
+    "status": "plaintext",
+    "track_summary": {
+      "audio": 4,
+      "text": 9,
+      "video": 7
+    }
+  },
+  "bf1ff5af454192ca5dac90c8f24c0613ff08e4f19e56b20c856f0c94e73268db": {
+    "app_version": "5.9.0",
+    "canvas": {
+      "fps": 30,
+      "height": 1920,
+      "width": 1080
+    },
+    "draft_name": "talking-head-vlog",
+    "harvested_at": "2026-12-15T05:47:31.007379+00:00",
+    "new_version": "110.0.0",
+    "sha256": "bf1ff5af454192ca5dac90c8f24c0613ff08e4f19e56b20c856f0c94e73268db",
+    "source_label": "talking-head-vlog",
+    "status": "plaintext",
+    "track_summary": {
+      "audio": 2,
+      "text": 3,
+      "video": 2
+    }
+  },
+  "d4034336b5673756415c3479cf03523152083248b0b9df877501f87fb4d93899": {
+    "app_version": "5.9.0",
+    "canvas": {
+      "fps": 25,
+      "height": 1080,
+      "width": 1920
+    },
+    "draft_name": "editorial-landscape-02",
+    "harvested_at": "2026-12-15T05:47:30.367223+00:00",
+    "new_version": "110.0.0",
+    "sha256": "d4034336b5673756415c3479cf03523152083248b0b9df877501f87fb4d93899",
+    "source_label": "editorial-landscape-02",
+    "status": "plaintext",
+    "track_summary": {
+      "audio": 4,
+      "text": 16,
+      "video": 7
+    }
+  }
+}

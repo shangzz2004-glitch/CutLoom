@@ -1,0 +1,78 @@
+{
+  "09f8efe190935199e906f5969355f03cfc9304b1dff23c761a4b30972be9ee9e": {
+    "app_version": "5.9.0",
+    "canvas": {
+      "fps": 25.0,
+      "height": 1080,
+      "width": 1920
+    },
+    "draft_name": "editorial-landscape-03",
+    "harvested_at": "2026-12-15T05:47:31.647885+00:00",
+    "new_version": "110.0.0",
+    "sha256": "09f8efe190935199e906f5969355f03cfc9304b1dff23c761a4b30972be9ee9e",
+    "source_label": "editorial-landscape-03",
+    "status": "plaintext",
+    "track_summary": {
+      "audio": 4,
+      "text": 8,
+      "video": 6
+    }
+  },
+  "631634e728bc4eaa15253e692675d4556949c5ab4240e22b2996ced1c8529e3d": {
+    "app_version": "5.9.0",
+    "canvas": {
+      "fps": 25,
+      "height": 1080,
+      "width": 1920
+    },
+    "draft_name": "editorial-landscape-04",
+    "harvested_at": "2026-12-15T05:47:31.826088+00:00",
+    "new_version": "110.0.0",
+    "sha256": "631634e728bc4eaa15253e692675d4556949c5ab4240e22b2996ced1c8529e3d",
+    "source_label": "editorial-landscape-04",
+    "status": "plaintext",
+    "track_summary": {
+      "audio": 1,
+      "text": 6,
+      "video": 6
+    }
+  },
+  "ae886363e44da983d9f64bb3c74065c63344a7a6b6d3f125ac136d448b9f204b": {
+    "app_version": "5.9.0",
+    "canvas": {
+      "fps": 25,
+      "height": 1080,
+      "width": 1920
+    },
+    "draft_name": "editorial-landscape-01",
+    "harvested_at": "2026-12-15T05:47:31.323706+00:00",
+    "new_version": "110.0.0",
+    "sha256": "ae886363e44da983d9f64bb3c74065c63344a7a6b6d3f125ac136d448b9f204b",
+    "source_label": "editorial-landscape-01",
+    "status": "plaintext",
+    "track_summary": {
+      "audio": 4,
+      "text": 9,
+      "video": 7
+    }
+  },
+  "d4034336b5673756415c3479cf03523152083248b0b9df877501f87fb4d93899": {
+    "app_version": "5.9.0",
+    "canvas": {
+      "fps": 25,
+      "height": 1080,
+      "width": 1920
+    },
+    "draft_name": "editorial-landscape-02",
+    "harvested_at": "2026-12-15T05:47:31.484410+00:00",
+    "new_version": "110.0.0",
+    "sha256": "d4034336b5673756415c3479cf03523152083248b0b9df877501f87fb4d93899",
+    "source_label": "editorial-landscape-02",
+    "status": "plaintext",
+    "track_summary": {
+      "audio": 4,
+      "text": 16,
+      "video": 7
+    }
+  }
+}

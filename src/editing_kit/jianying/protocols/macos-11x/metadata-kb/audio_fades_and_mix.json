@@ -1,1 +1,214 @@
-{}
+{
+  "[\"3dab740f18f37a147d337593d85f69abeb8c1461ad1a7d2d50f7545fc590563c\",12]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "editorial-landscape-04"
+    ],
+    "track_index": 12,
+    "volume_histogram": {
+      "1": 1
+    }
+  },
+  "[\"8d4517961a81d1637c1c94b1c1dbb2bcc8a1dcba578f74b4ebd4b19ff136fdf4\",2]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "talking-head-vlog"
+    ],
+    "track_index": 2,
+    "volume_histogram": {
+      "1.0": 1
+    }
+  },
+  "[\"8d4517961a81d1637c1c94b1c1dbb2bcc8a1dcba578f74b4ebd4b19ff136fdf4\",3]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "talking-head-vlog"
+    ],
+    "track_index": 3,
+    "volume_histogram": {
+      "0.0": 1
+    }
+  },
+  "[\"a201f17d1414e408d2533c1e2d8865e199804ba439a900d77aaf171a5ce17188\",16]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "editorial-landscape-01"
+    ],
+    "track_index": 16,
+    "volume_histogram": {
+      "0.9942600739529566": 1
+    }
+  },
+  "[\"a201f17d1414e408d2533c1e2d8865e199804ba439a900d77aaf171a5ce17188\",17]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "editorial-landscape-01"
+    ],
+    "track_index": 17,
+    "volume_histogram": {
+      "0.9942600739529566": 1
+    }
+  },
+  "[\"a201f17d1414e408d2533c1e2d8865e199804ba439a900d77aaf171a5ce17188\",18]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "editorial-landscape-01"
+    ],
+    "track_index": 18,
+    "volume_histogram": {
+      "0.9942600739529566": 1
+    }
+  },
+  "[\"a201f17d1414e408d2533c1e2d8865e199804ba439a900d77aaf171a5ce17188\",19]": {
+    "kind": "audio_track",
+    "segment_count": 5,
+    "sources": [
+      "editorial-landscape-01"
+    ],
+    "track_index": 19,
+    "volume_histogram": {
+      "0.9942600739529566": 5
+    }
+  },
+  "[\"b9aab160170fa8736277a2ed59dd8f75c8d185bbdd9edf25e0e82ec42e4e1e61\",1]": {
+    "kind": "audio_track",
+    "segment_count": 25,
+    "sources": [
+      "talking-head-interview"
+    ],
+    "track_index": 1,
+    "volume_histogram": {
+      "1.11045253533364": 25
+    }
+  },
+  "[\"b9aab160170fa8736277a2ed59dd8f75c8d185bbdd9edf25e0e82ec42e4e1e61\",2]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "talking-head-interview"
+    ],
+    "track_index": 2,
+    "volume_histogram": {
+      "0.1776724056533824": 1
+    }
+  },
+  "[\"cb9326f10caa165de5ab331c8b5c879fa4fffddf7b5ddc8e7376d31edbce6ad7\",14]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "editorial-landscape-03"
+    ],
+    "track_index": 14,
+    "volume_histogram": {
+      "1.0150793665726914": 1
+    }
+  },
+  "[\"cb9326f10caa165de5ab331c8b5c879fa4fffddf7b5ddc8e7376d31edbce6ad7\",15]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "editorial-landscape-03"
+    ],
+    "track_index": 15,
+    "volume_histogram": {
+      "1.0150793665726914": 1
+    }
+  },
+  "[\"cb9326f10caa165de5ab331c8b5c879fa4fffddf7b5ddc8e7376d31edbce6ad7\",16]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "editorial-landscape-03"
+    ],
+    "track_index": 16,
+    "volume_histogram": {
+      "0.7308571439323378": 1
+    }
+  },
+  "[\"cb9326f10caa165de5ab331c8b5c879fa4fffddf7b5ddc8e7376d31edbce6ad7\",17]": {
+    "kind": "audio_track",
+    "segment_count": 5,
+    "sources": [
+      "editorial-landscape-03"
+    ],
+    "track_index": 17,
+    "volume_histogram": {
+      "1.0150793665726914": 5
+    }
+  },
+  "[\"fa11a4bd5f7f6ef02ce5fe0b784189a6d08ebe9ccd6f7101acd9b3296efe0078\",23]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "editorial-landscape-02"
+    ],
+    "track_index": 23,
+    "volume_histogram": {
+      "1.0": 1
+    }
+  },
+  "[\"fa11a4bd5f7f6ef02ce5fe0b784189a6d08ebe9ccd6f7101acd9b3296efe0078\",24]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "editorial-landscape-02"
+    ],
+    "track_index": 24,
+    "volume_histogram": {
+      "0.19952623149688797": 1
+    }
+  },
+  "[\"fa11a4bd5f7f6ef02ce5fe0b784189a6d08ebe9ccd6f7101acd9b3296efe0078\",25]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "editorial-landscape-02"
+    ],
+    "track_index": 25,
+    "volume_histogram": {
+      "0.19952623149688797": 1
+    }
+  },
+  "[\"fa11a4bd5f7f6ef02ce5fe0b784189a6d08ebe9ccd6f7101acd9b3296efe0078\",26]": {
+    "kind": "audio_track",
+    "segment_count": 6,
+    "sources": [
+      "editorial-landscape-02"
+    ],
+    "track_index": 26,
+    "volume_histogram": {
+      "0.08912509381337455": 3,
+      "0.1": 2,
+      "0.12589254117941673": 1
+    }
+  },
+  "fades": {
+    "fade_in_duration_us": [
+      500000,
+      1200000,
+      2000000,
+      2800000
+    ],
+    "fade_out_duration_us": [
+      840000,
+      1000000,
+      2500000,
+      3200000,
+      3360000,
+      3600000
+    ],
+    "kind": "audio_fade",
+    "sources": [
+      "editorial-landscape-01",
+      "editorial-landscape-02",
+      "editorial-landscape-03",
+      "talking-head-interview"
+    ]
+  }
+}

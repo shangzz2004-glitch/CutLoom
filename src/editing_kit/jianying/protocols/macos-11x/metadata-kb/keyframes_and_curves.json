@@ -1,1 +1,383 @@
-{}
+{
+  "keyframe:KFTypeGlobalAlpha": {
+    "endpoint_count_range": [
+      3,
+      10
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 0,
+          "values": [
+            0.92
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 2520000,
+          "values": [
+            0.5
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 4600000,
+          "values": [
+            0
+          ]
+        }
+      ],
+      "property_type": "KFTypeGlobalAlpha"
+    },
+    "kind": "keyframe",
+    "property_type": "KFTypeGlobalAlpha",
+    "sources": [
+      "editorial-landscape-01",
+      "editorial-landscape-02",
+      "editorial-landscape-03",
+      "editorial-landscape-04"
+    ],
+    "value_range": [
+      0,
+      1.0
+    ]
+  },
+  "keyframe:KFTypePositionX": {
+    "endpoint_count_range": [
+      202,
+      202
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 0,
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 12680000,
+          "values": [
+            0
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 12720000,
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 12760000,
+          "values": [
+            0.0
+          ]
+        }
+      ],
+      "property_type": "KFTypePositionX"
+    },
+    "kind": "keyframe",
+    "property_type": "KFTypePositionX",
+    "sources": [
+      "editorial-landscape-04"
+    ],
+    "value_range": [
+      0.0,
+      0.14
+    ]
+  },
+  "keyframe:KFTypePositionY": {
+    "endpoint_count_range": [
+      10,
+      14
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 0,
+          "values": [
+            -0.387037037037037
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 7360000,
+          "values": [
+            -0.38525885281715183
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 7400000,
+          "values": [
+            -0.38049331910785955
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 7440000,
+          "values": [
+            -0.37359396433470504
+          ]
+        }
+      ],
+      "property_type": "KFTypePositionY"
+    },
+    "kind": "keyframe",
+    "property_type": "KFTypePositionY",
+    "sources": [
+      "editorial-landscape-03"
+    ],
+    "value_range": [
+      -0.39814814814814814,
+      0.037037037037037035
+    ]
+  },
+  "keyframe:KFTypeScaleX": {
+    "endpoint_count_range": [
+      2,
+      319
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 0,
+          "values": [
+            1.0
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 4120000,
+          "values": [
+            1.05
+          ]
+        }
+      ],
+      "property_type": "KFTypeScaleX"
+    },
+    "kind": "keyframe",
+    "property_type": "KFTypeScaleX",
+    "sources": [
+      "editorial-landscape-01",
+      "editorial-landscape-03",
+      "editorial-landscape-04"
+    ],
+    "value_range": [
+      1.0,
+      1.2
+    ]
+  },
+  "keyframe:KFTypeScaleY": {
+    "endpoint_count_range": [
+      2,
+      319
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 0,
+          "values": [
+            1.0
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 4120000,
+          "values": [
+            1.05
+          ]
+        }
+      ],
+      "property_type": "KFTypeScaleY"
+    },
+    "kind": "keyframe",
+    "property_type": "KFTypeScaleY",
+    "sources": [
+      "editorial-landscape-01",
+      "editorial-landscape-03",
+      "editorial-landscape-04"
+    ],
+    "value_range": [
+      1.0,
+      1.2
+    ]
+  },
+  "keyframe:KFTypeVolume": {
+    "endpoint_count_range": [
+      3,
+      577
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 0,
+          "values": [
+            0.19952623149688797
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 11960000,
+          "values": [
+            0.19952623149688797
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 18400000,
+          "values": [
+            0.251188643150958
+          ]
+        }
+      ],
+      "property_type": "KFTypeVolume"
+    },
+    "kind": "keyframe",
+    "property_type": "KFTypeVolume",
+    "sources": [
+      "editorial-landscape-02",
+      "editorial-landscape-03",
+      "talking-head-vlog"
+    ],
+    "value_range": [
+      0.0,
+      1.3536300906714551
+    ]
+  }
+}

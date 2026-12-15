@@ -1,0 +1,78 @@
+{
+  "keyframe:KFTypeVolume": {
+    "endpoint_count_range": [
+      577,
+      577
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 0,
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 300000,
+          "values": [
+            0.11515241116285324
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 500000,
+          "values": [
+            0.1436508148908615
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 700000,
+          "values": [
+            0.14365340769290924
+          ]
+        }
+      ],
+      "property_type": "KFTypeVolume"
+    },
+    "kind": "keyframe",
+    "property_type": "KFTypeVolume",
+    "sources": [
+      "talking-head-vlog"
+    ],
+    "value_range": [
+      0.0,
+      0.14367344975471497
+    ]
+  }
+}

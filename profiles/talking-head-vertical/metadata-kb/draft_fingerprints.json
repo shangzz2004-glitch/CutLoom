@@ -1,0 +1,40 @@
+{
+  "4fda817d24d3a59c6a11d121a451a14392139fc377f9711263f05a05c7ff856a": {
+    "app_version": "5.9.0",
+    "canvas": {
+      "fps": 30,
+      "height": 1920,
+      "width": 1080
+    },
+    "draft_name": "talking-head-interview",
+    "harvested_at": "2026-12-15T05:47:31.983884+00:00",
+    "new_version": "110.0.0",
+    "sha256": "4fda817d24d3a59c6a11d121a451a14392139fc377f9711263f05a05c7ff856a",
+    "source_label": "talking-head-interview",
+    "status": "plaintext",
+    "track_summary": {
+      "audio": 2,
+      "text": 6,
+      "video": 1
+    }
+  },
+  "bf1ff5af454192ca5dac90c8f24c0613ff08e4f19e56b20c856f0c94e73268db": {
+    "app_version": "5.9.0",
+    "canvas": {
+      "fps": 30,
+      "height": 1920,
+      "width": 1080
+    },
+    "draft_name": "talking-head-vlog",
+    "harvested_at": "2026-12-15T05:47:32.133369+00:00",
+    "new_version": "110.0.0",
+    "sha256": "bf1ff5af454192ca5dac90c8f24c0613ff08e4f19e56b20c856f0c94e73268db",
+    "source_label": "talking-head-vlog",
+    "status": "plaintext",
+    "track_summary": {
+      "audio": 2,
+      "text": 3,
+      "video": 2
+    }
+  }
+}

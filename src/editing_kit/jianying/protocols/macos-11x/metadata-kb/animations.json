@@ -9,12 +9,28 @@
     "id": "1644304",
     "material_type": "sticker",
     "name": "渐显",
-    "observed_durations_us": [],
+    "observed_durations_us": [
+      33333,
+      133333,
+      160000,
+      200000,
+      240000,
+      280000,
+      320000,
+      333333
+    ],
     "resource_id": "6724916044072227332",
     "sources": [
-      "builtin:animations-registry"
+      "builtin:animations-registry",
+      "cutloom-3d-demo",
+      "editorial-landscape-01",
+      "editorial-landscape-02",
+      "editorial-landscape-03",
+      "editorial-landscape-04",
+      "talking-head-interview",
+      "talking-head-vlog"
     ],
-    "third_resource_id": "",
+    "third_resource_id": "6724916044072227332",
     "type": "in"
   },
   "[\"6724919284893487619\",\"out\"]": {
@@ -45,10 +61,27 @@
     "id": "6724919382104871427",
     "material_type": "sticker",
     "name": "渐隐",
-    "observed_durations_us": [],
+    "observed_durations_us": [
+      33333,
+      66667,
+      133333,
+      160000,
+      200000,
+      240000,
+      280000,
+      320000,
+      360000
+    ],
     "resource_id": "6724919382104871427",
     "sources": [
-      "builtin:animations-registry"
+      "builtin:animations-registry",
+      "cutloom-3d-demo",
+      "editorial-landscape-01",
+      "editorial-landscape-02",
+      "editorial-landscape-03",
+      "editorial-landscape-04",
+      "talking-head-interview",
+      "talking-head-vlog"
     ],
     "third_resource_id": "6724919382104871427",
     "type": "out"
@@ -63,10 +96,13 @@
     "id": "1644264",
     "material_type": "sticker",
     "name": "放大",
-    "observed_durations_us": [],
+    "observed_durations_us": [
+      200000
+    ],
     "resource_id": "6724919499042066958",
     "sources": [
-      "builtin:animations-registry"
+      "builtin:animations-registry",
+      "talking-head-vlog"
     ],
     "third_resource_id": "0",
     "type": "in"
@@ -168,15 +204,23 @@
     ],
     "category_id": "ruchang",
     "category_name": "入场",
-    "id": null,
-    "material_type": null,
+    "id": "6763469998330483213",
+    "material_type": "sticker",
     "name": "轻微放大",
-    "observed_durations_us": [],
+    "observed_durations_us": [
+      200000,
+      240000,
+      280000,
+      400000
+    ],
     "resource_id": "6763469998330483213",
     "sources": [
-      "builtin:animations-registry"
+      "builtin:animations-registry",
+      "editorial-landscape-03",
+      "editorial-landscape-04",
+      "talking-head-interview"
     ],
-    "third_resource_id": null,
+    "third_resource_id": "6763469998330483213",
     "type": "in"
   },
   "[\"6763470111253729803\",\"in\"]": {
@@ -297,10 +341,15 @@
     "id": "7163514358935327268",
     "material_type": "sticker",
     "name": "向上露出",
-    "observed_durations_us": [],
+    "observed_durations_us": [
+      280000,
+      400000
+    ],
     "resource_id": "7163514358935327268",
     "sources": [
-      "builtin:animations-registry"
+      "builtin:animations-registry",
+      "editorial-landscape-03",
+      "editorial-landscape-04"
     ],
     "third_resource_id": "7163514358935327268",
     "type": "in"
@@ -351,10 +400,17 @@
     "id": "7163514730525495839",
     "material_type": "sticker",
     "name": "向右露出",
-    "observed_durations_us": [],
+    "observed_durations_us": [
+      200000,
+      240000,
+      280000,
+      400000
+    ],
     "resource_id": "7163514730525495839",
     "sources": [
-      "builtin:animations-registry"
+      "builtin:animations-registry",
+      "editorial-landscape-03",
+      "editorial-landscape-04"
     ],
     "third_resource_id": "7163514730525495839",
     "type": "in"

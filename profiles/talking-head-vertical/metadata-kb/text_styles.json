@@ -1,0 +1,2412 @@
+{
+  "0c4bea27693d747b7369b722f50e92a952043bb98d4648b15a2f35852efc8484": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 0.0,
+    "border_width": 0.0,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "0c4bea27693d747b7369b722f50e92a952043bb98d4648b15a2f35852efc8484",
+    "font_name": "思源宋体 Heavy",
+    "font_path": "115ee030d667_SourceHanSerifCN-Heavy.otf",
+    "font_size": 15.873015873015873,
+    "has_shadow": true,
+    "length_range": [
+      10,
+      10
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.85,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-interview"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 15.873015873015873,
+        "strokes": [],
+        "underline": false
+      },
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                0.9921568627450981,
+                0.9333333333333333,
+                0.4117647058823529
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 15.873015873015873,
+        "strokes": [],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFFFFF",
+    "transform_x": [
+      0,
+      0
+    ],
+    "transform_y": [
+      -0.285,
+      -0.285
+    ]
+  },
+  "0f5a52b3a129961416c1812c1a0fba8bc8e3a2e73eb533164fe708511755eca1": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 0.0,
+    "border_width": 0.0,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "0f5a52b3a129961416c1812c1a0fba8bc8e3a2e73eb533164fe708511755eca1",
+    "font_name": "思源宋体 Heavy",
+    "font_path": "115ee030d667_SourceHanSerifCN-Heavy.otf",
+    "font_size": 17.857142857142858,
+    "has_shadow": true,
+    "length_range": [
+      5,
+      10
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.85,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-interview"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 17.857142857142858,
+        "strokes": [],
+        "underline": false
+      },
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                0.9921568627450981,
+                0.9333333333333333,
+                0.4117647058823529
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 17.857142857142858,
+        "strokes": [],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFFFFF",
+    "transform_x": [
+      0,
+      0
+    ],
+    "transform_y": [
+      -0.285,
+      -0.285
+    ]
+  },
+  "1b68b799cb6b2c0760f92f5610211c978a1b136e5cfb9076a2b2abd15fa8f1c8": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 1,
+    "border_color": "#121212",
+    "border_width": 0.004629629629629629,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "1b68b799cb6b2c0760f92f5610211c978a1b136e5cfb9076a2b2abd15fa8f1c8",
+    "font_name": "思源黑体 CN Bold",
+    "font_path": "SourceHanSansCN-Bold.otf",
+    "font_size": 10.714285714285714,
+    "has_shadow": true,
+    "length_range": [
+      7,
+      7
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.45,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-vlog"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                0.8352941176470589,
+                0.30980392156862746
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "SourceHanSansCN-Bold.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.45,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 10.714285714285714,
+        "strokes": [
+          {
+            "alpha": 1,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.07,
+                  0.07,
+                  0.07
+                ]
+              }
+            },
+            "width": 0.004629629629629629
+          }
+        ],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFD54F",
+    "transform_x": [
+      0.0,
+      0.0
+    ],
+    "transform_y": [
+      -0.6,
+      -0.6
+    ]
+  },
+  "33c3e15604639bb585a980d9ab900cc4a8dd7e9d99147b1dbdd97519ec3e5c4f": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 0.0,
+    "border_width": 0.0,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "33c3e15604639bb585a980d9ab900cc4a8dd7e9d99147b1dbdd97519ec3e5c4f",
+    "font_name": "思源宋体 Heavy",
+    "font_path": "115ee030d667_SourceHanSerifCN-Heavy.otf",
+    "font_size": 19.047619047619047,
+    "has_shadow": true,
+    "length_range": [
+      7,
+      7
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.85,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-interview"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                0.9058823529411765,
+                0.1568627450980392,
+                0.1568627450980392
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 19.047619047619047,
+        "strokes": [],
+        "underline": false
+      },
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                0.9921568627450981,
+                0.9333333333333333,
+                0.4117647058823529
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 19.047619047619047,
+        "strokes": [],
+        "underline": false
+      }
+    ],
+    "text_color": "#E72828",
+    "transform_x": [
+      0,
+      0
+    ],
+    "transform_y": [
+      0.723,
+      0.723
+    ]
+  },
+  "3b5d54798800193d52970abd84ee0d63095db704270f362dc78d3400c4339de3": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 0.0,
+    "border_width": 0.0,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "3b5d54798800193d52970abd84ee0d63095db704270f362dc78d3400c4339de3",
+    "font_name": "思源宋体 Heavy",
+    "font_path": "115ee030d667_SourceHanSerifCN-Heavy.otf",
+    "font_size": 13.492063492063492,
+    "has_shadow": true,
+    "length_range": [
+      4,
+      11
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.85,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-interview"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 13.492063492063492,
+        "strokes": [],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFFFFF",
+    "transform_x": [
+      0,
+      0
+    ],
+    "transform_y": [
+      -0.285,
+      -0.285
+    ]
+  },
+  "3ece878fd3f4346a95dc4aa6298836d8a6d736ad9b8d41d5d61574bb76a64028": {
+    "alignment": 0,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 0.0,
+    "border_width": 0.0,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "3ece878fd3f4346a95dc4aa6298836d8a6d736ad9b8d41d5d61574bb76a64028",
+    "font_name": "思源宋体 Heavy",
+    "font_path": "115ee030d667_SourceHanSerifCN-Heavy.otf",
+    "font_size": 9.920634920634921,
+    "has_shadow": true,
+    "length_range": [
+      14,
+      14
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.85,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-interview"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                0.9921568627450981,
+                0.9333333333333333,
+                0.4117647058823529
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 9.920634920634921,
+        "strokes": [],
+        "underline": false
+      },
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 9.920634920634921,
+        "strokes": [],
+        "underline": false
+      }
+    ],
+    "text_color": "#FDEE69",
+    "transform_x": [
+      -0.2723611111111111,
+      -0.2723611111111111
+    ],
+    "transform_y": [
+      -0.134,
+      -0.134
+    ]
+  },
+  "4ad3fc7f2c13f0ba8bdbc3708198f9129247645657539a48df6c5119179ca6d7": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 0.0,
+    "border_width": 0.0,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "4ad3fc7f2c13f0ba8bdbc3708198f9129247645657539a48df6c5119179ca6d7",
+    "font_name": "思源宋体 Heavy",
+    "font_path": "115ee030d667_SourceHanSerifCN-Heavy.otf",
+    "font_size": 15.674603174603174,
+    "has_shadow": true,
+    "length_range": [
+      10,
+      10
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.85,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-interview"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 15.674603174603174,
+        "strokes": [],
+        "underline": false
+      },
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                0.9921568627450981,
+                0.9333333333333333,
+                0.4117647058823529
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 15.674603174603174,
+        "strokes": [],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFFFFF",
+    "transform_x": [
+      0,
+      0
+    ],
+    "transform_y": [
+      -0.285,
+      -0.285
+    ]
+  },
+  "5353e158639cd3712fb621f75e664eebf3a94a184af3a001233e6c5e16a27b55": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 0.0,
+    "border_width": 0.0,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "5353e158639cd3712fb621f75e664eebf3a94a184af3a001233e6c5e16a27b55",
+    "font_name": "思源宋体 Heavy",
+    "font_path": "115ee030d667_SourceHanSerifCN-Heavy.otf",
+    "font_size": 17.857142857142858,
+    "has_shadow": true,
+    "length_range": [
+      8,
+      8
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.85,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-interview"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 17.857142857142858,
+        "strokes": [],
+        "underline": false
+      },
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                0.9921568627450981,
+                0.9333333333333333,
+                0.4117647058823529
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 17.857142857142858,
+        "strokes": [],
+        "underline": false
+      },
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 17.857142857142858,
+        "strokes": [],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFFFFF",
+    "transform_x": [
+      0,
+      0
+    ],
+    "transform_y": [
+      -0.285,
+      -0.285
+    ]
+  },
+  "5cb11bb1bcc511c5ad8491b0584108a23e73f391362e77c6407bd3aad2e104c6": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 1,
+    "border_color": "#121212",
+    "border_width": 0.004629629629629629,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "5cb11bb1bcc511c5ad8491b0584108a23e73f391362e77c6407bd3aad2e104c6",
+    "font_name": "思源黑体 CN Bold",
+    "font_path": "SourceHanSansCN-Bold.otf",
+    "font_size": 15.476190476190476,
+    "has_shadow": true,
+    "length_range": [
+      4,
+      4
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.45,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-vlog"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                0.8352941176470589,
+                0.30980392156862746
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "SourceHanSansCN-Bold.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.45,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 15.476190476190476,
+        "strokes": [
+          {
+            "alpha": 1,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.07,
+                  0.07,
+                  0.07
+                ]
+              }
+            },
+            "width": 0.004629629629629629
+          }
+        ],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFD54F",
+    "transform_x": [
+      0.0,
+      0.0
+    ],
+    "transform_y": [
+      -0.35,
+      -0.35
+    ]
+  },
+  "70e3a982c16221173d59c95e963f14e11a932ab561ee96ec75b7da57b22015a9": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 0.0,
+    "border_width": 0.0,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "70e3a982c16221173d59c95e963f14e11a932ab561ee96ec75b7da57b22015a9",
+    "font_name": "思源宋体 Heavy",
+    "font_path": "115ee030d667_SourceHanSerifCN-Heavy.otf",
+    "font_size": 13.095238095238095,
+    "has_shadow": true,
+    "length_range": [
+      12,
+      12
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.85,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-interview"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 13.095238095238095,
+        "strokes": [],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFFFFF",
+    "transform_x": [
+      0,
+      0
+    ],
+    "transform_y": [
+      -0.285,
+      -0.285
+    ]
+  },
+  "760d717ab40d66df32a301881537fe34b1e57e479ec9ec9df66024f7e462323d": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 0.0,
+    "border_width": 0.0,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "760d717ab40d66df32a301881537fe34b1e57e479ec9ec9df66024f7e462323d",
+    "font_name": "思源宋体 Heavy",
+    "font_path": "115ee030d667_SourceHanSerifCN-Heavy.otf",
+    "font_size": 17.063492063492063,
+    "has_shadow": true,
+    "length_range": [
+      10,
+      10
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.85,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-interview"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 17.063492063492063,
+        "strokes": [],
+        "underline": false
+      },
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                0.9921568627450981,
+                0.9333333333333333,
+                0.4117647058823529
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 17.063492063492063,
+        "strokes": [],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFFFFF",
+    "transform_x": [
+      0,
+      0
+    ],
+    "transform_y": [
+      -0.285,
+      -0.285
+    ]
+  },
+  "7e484985ca85317ae541369dccaea85aa4ae34ca040ca17205273fea40045182": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 1,
+    "border_color": "#121212",
+    "border_width": 0.004629629629629629,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "7e484985ca85317ae541369dccaea85aa4ae34ca040ca17205273fea40045182",
+    "font_name": "思源黑体 CN Bold",
+    "font_path": "SourceHanSansCN-Bold.otf",
+    "font_size": 9.523809523809524,
+    "has_shadow": true,
+    "length_range": [
+      10,
+      10
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.45,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-vlog"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "SourceHanSansCN-Bold.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.45,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 9.523809523809524,
+        "strokes": [
+          {
+            "alpha": 1,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.07,
+                  0.07,
+                  0.07
+                ]
+              }
+            },
+            "width": 0.004629629629629629
+          }
+        ],
+        "underline": false
+      },
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                0.8352941176470589,
+                0.30980392156862746
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "SourceHanSansCN-Bold.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.45,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 10.714285714285714,
+        "strokes": [
+          {
+            "alpha": 1,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.07,
+                  0.07,
+                  0.07
+                ]
+              }
+            },
+            "width": 0.004629629629629629
+          }
+        ],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFFFFF",
+    "transform_x": [
+      0.0,
+      0.0
+    ],
+    "transform_y": [
+      -0.6,
+      -0.6
+    ]
+  },
+  "a077eaff203c2525851b436f9e299658b6f0ac7f0ab0f973ac368e827c58ad6e": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 1,
+    "border_color": "#121212",
+    "border_width": 0.003703703703703704,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "a077eaff203c2525851b436f9e299658b6f0ac7f0ab0f973ac368e827c58ad6e",
+    "font_name": "思源黑体 CN Bold",
+    "font_path": "SourceHanSansCN-Bold.otf",
+    "font_size": 9.325396825396826,
+    "has_shadow": true,
+    "length_range": [
+      3,
+      14
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.45,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-vlog"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "SourceHanSansCN-Bold.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.45,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 9.325396825396826,
+        "strokes": [
+          {
+            "alpha": 1,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.07,
+                  0.07,
+                  0.07
+                ]
+              }
+            },
+            "width": 0.003703703703703704
+          }
+        ],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFFFFF",
+    "transform_x": [
+      0.0,
+      0.0
+    ],
+    "transform_y": [
+      -0.6,
+      -0.6
+    ]
+  },
+  "a07af79d3f9faa71808ec4b8a9cff2146679031aeaef38f2cf397470a5864399": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 0.0,
+    "border_width": 0.0,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "a07af79d3f9faa71808ec4b8a9cff2146679031aeaef38f2cf397470a5864399",
+    "font_name": "思源宋体 Heavy",
+    "font_path": "115ee030d667_SourceHanSerifCN-Heavy.otf",
+    "font_size": 17.261904761904763,
+    "has_shadow": true,
+    "length_range": [
+      9,
+      9
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.85,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-interview"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 17.261904761904763,
+        "strokes": [],
+        "underline": false
+      },
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                0.9921568627450981,
+                0.9333333333333333,
+                0.4117647058823529
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 17.261904761904763,
+        "strokes": [],
+        "underline": false
+      },
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 17.261904761904763,
+        "strokes": [],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFFFFF",
+    "transform_x": [
+      0,
+      0
+    ],
+    "transform_y": [
+      -0.285,
+      -0.285
+    ]
+  },
+  "b48d91f2d51a739046be8017190478c2a541b345a287ef3f437c003775f993b9": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 1,
+    "border_color": "#121212",
+    "border_width": 0.004629629629629629,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "b48d91f2d51a739046be8017190478c2a541b345a287ef3f437c003775f993b9",
+    "font_name": "思源黑体 CN Bold",
+    "font_path": "SourceHanSansCN-Bold.otf",
+    "font_size": 23.015873015873016,
+    "has_shadow": true,
+    "length_range": [
+      2,
+      2
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.45,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-vlog"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "SourceHanSansCN-Bold.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.45,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 23.015873015873016,
+        "strokes": [
+          {
+            "alpha": 1,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.07,
+                  0.07,
+                  0.07
+                ]
+              }
+            },
+            "width": 0.004629629629629629
+          }
+        ],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFFFFF",
+    "transform_x": [
+      0.0,
+      0.0
+    ],
+    "transform_y": [
+      0.18,
+      0.18
+    ]
+  },
+  "c4e282c6432ee6f06c7ef5022a091b20fdbc2e764bc0d6c58883b2196198c353": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 0.0,
+    "border_width": 0.0,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "c4e282c6432ee6f06c7ef5022a091b20fdbc2e764bc0d6c58883b2196198c353",
+    "font_name": "思源宋体 Heavy",
+    "font_path": "115ee030d667_SourceHanSerifCN-Heavy.otf",
+    "font_size": 19.047619047619047,
+    "has_shadow": true,
+    "length_range": [
+      4,
+      4
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.85,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-interview"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 19.047619047619047,
+        "strokes": [],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFFFFF",
+    "transform_x": [
+      0,
+      0
+    ],
+    "transform_y": [
+      0.855,
+      0.855
+    ]
+  },
+  "f71827a26558a26c01b211bd85db1f0890ea6870d2e42ca9282e031e4b6ea595": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 0.0,
+    "border_width": 0.0,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "f71827a26558a26c01b211bd85db1f0890ea6870d2e42ca9282e031e4b6ea595",
+    "font_name": "思源宋体 Heavy",
+    "font_path": "115ee030d667_SourceHanSerifCN-Heavy.otf",
+    "font_size": 17.46031746031746,
+    "has_shadow": true,
+    "length_range": [
+      9,
+      9
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.85,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-interview"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 17.46031746031746,
+        "strokes": [],
+        "underline": false
+      },
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                0.9921568627450981,
+                0.9333333333333333,
+                0.4117647058823529
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 17.46031746031746,
+        "strokes": [],
+        "underline": false
+      },
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "115ee030d667_SourceHanSerifCN-Heavy.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.85,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 17.46031746031746,
+        "strokes": [],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFFFFF",
+    "transform_x": [
+      0,
+      0
+    ],
+    "transform_y": [
+      -0.285,
+      -0.285
+    ]
+  },
+  "fa20b11f62e1a46e64cb714d9d1a8e41fae8158822e927b86a3bf6ee7ca31c7d": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 1,
+    "border_color": "#121212",
+    "border_width": 0.004629629629629629,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "fa20b11f62e1a46e64cb714d9d1a8e41fae8158822e927b86a3bf6ee7ca31c7d",
+    "font_name": "思源黑体 CN Bold",
+    "font_path": "SourceHanSansCN-Bold.otf",
+    "font_size": 9.523809523809524,
+    "has_shadow": true,
+    "length_range": [
+      11,
+      11
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0.45,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 4.0,
+    "shadow_smoothing": 0.012,
+    "sources": [
+      "talking-head-vlog"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "SourceHanSansCN-Bold.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.45,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 9.523809523809524,
+        "strokes": [
+          {
+            "alpha": 1,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.07,
+                  0.07,
+                  0.07
+                ]
+              }
+            },
+            "width": 0.004629629629629629
+          }
+        ],
+        "underline": false
+      },
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                0.8980392156862745,
+                0.2235294117647059,
+                0.20784313725490197
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "SourceHanSansCN-Bold.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.45,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 15.873015873015873,
+        "strokes": [
+          {
+            "alpha": 1,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.07,
+                  0.07,
+                  0.07
+                ]
+              }
+            },
+            "width": 0.004629629629629629
+          }
+        ],
+        "underline": false
+      },
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "SourceHanSansCN-Bold.otf"
+        },
+        "italic": false,
+        "shadows": [
+          {
+            "alpha": 0.45,
+            "angle": -51.34,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "diffuse": 0.012,
+            "distance": 4.0
+          }
+        ],
+        "size": 9.523809523809524,
+        "strokes": [
+          {
+            "alpha": 1,
+            "content": {
+              "render_type": "solid",
+              "solid": {
+                "color": [
+                  0.07,
+                  0.07,
+                  0.07
+                ]
+              }
+            },
+            "width": 0.004629629629629629
+          }
+        ],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFFFFF",
+    "transform_x": [
+      0.0,
+      0.0
+    ],
+    "transform_y": [
+      -0.58,
+      -0.58
+    ]
+  },
+  "ffe160c5197318e345a8da84a98cd70a860edd0dd6536a4422866bb5cf8600d3": {
+    "alignment": 1,
+    "background_alpha": 0.0,
+    "background_style": 0,
+    "border_alpha": 0.0,
+    "border_width": 0.0,
+    "canvas": {
+      "height": 1920,
+      "width": 1080
+    },
+    "fingerprint": "ffe160c5197318e345a8da84a98cd70a860edd0dd6536a4422866bb5cf8600d3",
+    "font_name": "思源黑体 CN Bold",
+    "font_path": "SourceHanSansCN-Bold.otf",
+    "font_size": 9.325396825396826,
+    "has_shadow": false,
+    "length_range": [
+      3,
+      14
+    ],
+    "scale_x": [
+      1.0,
+      1.0
+    ],
+    "scale_y": [
+      1.0,
+      1.0
+    ],
+    "shadow_alpha": 0,
+    "shadow_angle": -51.34,
+    "shadow_color": "#000000",
+    "shadow_distance": 0.0,
+    "shadow_smoothing": 0.0,
+    "sources": [
+      "talking-head-vlog"
+    ],
+    "styles": [
+      {
+        "bold": false,
+        "fill": {
+          "content": {
+            "render_type": "solid",
+            "solid": {
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        },
+        "font": {
+          "id": "",
+          "path": "SourceHanSansCN-Bold.otf"
+        },
+        "italic": false,
+        "size": 9.325396825396826,
+        "strokes": [],
+        "underline": false
+      }
+    ],
+    "text_color": "#FFFFFF",
+    "transform_x": [
+      0.0,
+      0.0
+    ],
+    "transform_y": [
+      -0.6,
+      -0.6
+    ]
+  }
+}
