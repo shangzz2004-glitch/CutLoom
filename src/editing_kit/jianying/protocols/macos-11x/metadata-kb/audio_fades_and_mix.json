@@ -1,4 +1,63 @@
 {
+  "[\"10acb4fadaea29a096e13a871c7915e6ae4074dc1224f2eaa94c4a001e800918\",2]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 2,
+    "volume_histogram": {
+      "1.0": 1
+    }
+  },
+  "[\"10ba6f7cf5c65c848ab1fdb89cea7f77fad7fa2732e75012777b7b252ab85bec\",10]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 10,
+    "volume_histogram": {
+      "1.0": 1
+    }
+  },
+  "[\"10ba6f7cf5c65c848ab1fdb89cea7f77fad7fa2732e75012777b7b252ab85bec\",9]": {
+    "kind": "audio_track",
+    "segment_count": 3,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 9,
+    "volume_histogram": {
+      "1.0": 1,
+      "1.8534200191497805": 1,
+      "2.539369821548462": 1
+    }
+  },
+  "[\"2d9a87e557f2cf83ee02112eda928f58f77dd43886792613a20a56141c53e24d\",10]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 10,
+    "volume_histogram": {
+      "1.0": 1
+    }
+  },
+  "[\"2d9a87e557f2cf83ee02112eda928f58f77dd43886792613a20a56141c53e24d\",9]": {
+    "kind": "audio_track",
+    "segment_count": 3,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 9,
+    "volume_histogram": {
+      "1.0": 1,
+      "1.8534200191497805": 1,
+      "2.539369821548462": 1
+    }
+  },
   "[\"3dab740f18f37a147d337593d85f69abeb8c1461ad1a7d2d50f7545fc590563c\",12]": {
     "kind": "audio_track",
     "segment_count": 1,
@@ -8,6 +67,39 @@
     "track_index": 12,
     "volume_histogram": {
       "1": 1
+    }
+  },
+  "[\"63e0ac0cc6bd86d386fa04fefe20cf60a9a65578b90cfe1612d79537b87d6ed7\",3]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 3,
+    "volume_histogram": {
+      "0.508770287036896": 1
+    }
+  },
+  "[\"6cd1226e380565e393715b3ffa68e31297a2fd54b1e76ec987d14da99c23e8ea\",3]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 3,
+    "volume_histogram": {
+      "0.508770287036896": 1
+    }
+  },
+  "[\"84c7d8654042febd27cface24a061a974994cb89ea05d60c3f6e9be9f8011f6c\",0]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 0,
+    "volume_histogram": {
+      "1.0": 1
     }
   },
   "[\"8d4517961a81d1637c1c94b1c1dbb2bcc8a1dcba578f74b4ebd4b19ff136fdf4\",2]": {
@@ -30,6 +122,39 @@
     "track_index": 3,
     "volume_histogram": {
       "0.0": 1
+    }
+  },
+  "[\"9582b8724d41672586168930ff78d6b7e4eee19757a1251d8c639355d243083e\",5]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 5,
+    "volume_histogram": {
+      "1.0": 1
+    }
+  },
+  "[\"9582b8724d41672586168930ff78d6b7e4eee19757a1251d8c639355d243083e\",6]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 6,
+    "volume_histogram": {
+      "1.0": 1
+    }
+  },
+  "[\"a0f501b9a358ef5d58b354b78a6273f3e191fb42275d36b47ab0c2c0bf222e4e\",2]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 2,
+    "volume_histogram": {
+      "1.0": 1
     }
   },
   "[\"a201f17d1414e408d2533c1e2d8865e199804ba439a900d77aaf171a5ce17188\",16]": {
@@ -76,6 +201,17 @@
       "0.9942600739529566": 5
     }
   },
+  "[\"aeded3b864ef1c80b147726235a5aa2c4f9a11fef2cd16a9298d4e343b003111\",3]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 3,
+    "volume_histogram": {
+      "1.118955373764038": 1
+    }
+  },
   "[\"b9aab160170fa8736277a2ed59dd8f75c8d185bbdd9edf25e0e82ec42e4e1e61\",1]": {
     "kind": "audio_track",
     "segment_count": 25,
@@ -96,6 +232,39 @@
     "track_index": 2,
     "volume_histogram": {
       "0.1776724056533824": 1
+    }
+  },
+  "[\"bea8989ad7f63956687c978963682ddafe57ebaeffca0f72195b84d3a49d7832\",2]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 2,
+    "volume_histogram": {
+      "1.0": 1
+    }
+  },
+  "[\"c4f96d3c9a2eb273b02f70ec1d6ee3c442b3687c991a236781220d142ffe51d3\",3]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 3,
+    "volume_histogram": {
+      "1.0": 1
+    }
+  },
+  "[\"c4f96d3c9a2eb273b02f70ec1d6ee3c442b3687c991a236781220d142ffe51d3\",4]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 4,
+    "volume_histogram": {
+      "1.0": 1
     }
   },
   "[\"cb9326f10caa165de5ab331c8b5c879fa4fffddf7b5ddc8e7376d31edbce6ad7\",14]": {
@@ -140,6 +309,73 @@
     "track_index": 17,
     "volume_histogram": {
       "1.0150793665726914": 5
+    }
+  },
+  "[\"d543d1241a73644a8015b02a710fd0edf32b6844e2e39172d6e0163e9bf0b18c\",39]": {
+    "kind": "audio_track",
+    "segment_count": 21,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 39,
+    "volume_histogram": {
+      "0.2807706296443939": 1,
+      "1.0": 20
+    }
+  },
+  "[\"d543d1241a73644a8015b02a710fd0edf32b6844e2e39172d6e0163e9bf0b18c\",40]": {
+    "kind": "audio_track",
+    "segment_count": 7,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 40,
+    "volume_histogram": {
+      "1.0": 7
+    }
+  },
+  "[\"d770d2785eaae926460c04ccdb801c7502f5522eb679de1211e4e440a9adf2a9\",6]": {
+    "kind": "audio_track",
+    "segment_count": 2,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 6,
+    "volume_histogram": {
+      "1.0": 2
+    }
+  },
+  "[\"dda215096a2d0d4795f371e23f766e107baa0dc1359088f09ce585bd194eb94c\",5]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 5,
+    "volume_histogram": {
+      "1.0": 1
+    }
+  },
+  "[\"dda215096a2d0d4795f371e23f766e107baa0dc1359088f09ce585bd194eb94c\",6]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 6,
+    "volume_histogram": {
+      "1.0": 1
+    }
+  },
+  "[\"f0f33d4925870803d306ec8898c6e86c7edbf6e08815e11ebbe928c9563c0302\",3]": {
+    "kind": "audio_track",
+    "segment_count": 1,
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "track_index": 3,
+    "volume_histogram": {
+      "1.118955373764038": 1
     }
   },
   "[\"fa11a4bd5f7f6ef02ce5fe0b784189a6d08ebe9ccd6f7101acd9b3296efe0078\",23]": {
@@ -190,12 +426,15 @@
   },
   "fades": {
     "fade_in_duration_us": [
+      0,
       500000,
       1200000,
       2000000,
       2800000
     ],
     "fade_out_duration_us": [
+      0,
+      600000,
       840000,
       1000000,
       2500000,
@@ -208,6 +447,7 @@
       "editorial-landscape-01",
       "editorial-landscape-02",
       "editorial-landscape-03",
+      "reference-subdraft-12x",
       "talking-head-interview"
     ]
   }

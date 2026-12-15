@@ -2,7 +2,7 @@
   "keyframe:KFTypeGlobalAlpha": {
     "endpoint_count_range": [
       3,
-      10
+      3
     ],
     "example": {
       "keyframe_list": [
@@ -55,171 +55,17 @@
     "property_type": "KFTypeGlobalAlpha",
     "sources": [
       "editorial-landscape-01",
-      "editorial-landscape-02",
-      "editorial-landscape-03",
-      "editorial-landscape-04"
+      "editorial-landscape-02"
     ],
     "value_range": [
       0,
-      1.0
-    ]
-  },
-  "keyframe:KFTypePositionX": {
-    "endpoint_count_range": [
-      202,
-      202
-    ],
-    "example": {
-      "keyframe_list": [
-        {
-          "left_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "right_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "time_offset": 0,
-          "values": [
-            0.0
-          ]
-        },
-        {
-          "left_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "right_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "time_offset": 12680000,
-          "values": [
-            0
-          ]
-        },
-        {
-          "left_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "right_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "time_offset": 12720000,
-          "values": [
-            0.0
-          ]
-        },
-        {
-          "left_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "right_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "time_offset": 12760000,
-          "values": [
-            0.0
-          ]
-        }
-      ],
-      "property_type": "KFTypePositionX"
-    },
-    "kind": "keyframe",
-    "property_type": "KFTypePositionX",
-    "sources": [
-      "editorial-landscape-04"
-    ],
-    "value_range": [
-      0.0,
-      0.14
-    ]
-  },
-  "keyframe:KFTypePositionY": {
-    "endpoint_count_range": [
-      10,
-      14
-    ],
-    "example": {
-      "keyframe_list": [
-        {
-          "left_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "right_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "time_offset": 0,
-          "values": [
-            -0.387037037037037
-          ]
-        },
-        {
-          "left_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "right_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "time_offset": 7360000,
-          "values": [
-            -0.38525885281715183
-          ]
-        },
-        {
-          "left_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "right_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "time_offset": 7400000,
-          "values": [
-            -0.38049331910785955
-          ]
-        },
-        {
-          "left_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "right_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "time_offset": 7440000,
-          "values": [
-            -0.37359396433470504
-          ]
-        }
-      ],
-      "property_type": "KFTypePositionY"
-    },
-    "kind": "keyframe",
-    "property_type": "KFTypePositionY",
-    "sources": [
-      "editorial-landscape-03"
-    ],
-    "value_range": [
-      -0.39814814814814814,
-      0.037037037037037035
+      0.92
     ]
   },
   "keyframe:KFTypeScaleX": {
     "endpoint_count_range": [
       2,
-      319
+      4
     ],
     "example": {
       "keyframe_list": [
@@ -234,7 +80,7 @@
           },
           "time_offset": 0,
           "values": [
-            1.0
+            1.07
           ]
         },
         {
@@ -246,9 +92,37 @@
             "x": 0.0,
             "y": 0.0
           },
-          "time_offset": 4120000,
+          "time_offset": 16160000,
+          "values": [
+            1.07
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 16200000,
           "values": [
             1.05
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 16240000,
+          "values": [
+            1.0494023968000001
           ]
         }
       ],
@@ -258,18 +132,17 @@
     "property_type": "KFTypeScaleX",
     "sources": [
       "editorial-landscape-01",
-      "editorial-landscape-03",
-      "editorial-landscape-04"
+      "editorial-landscape-03"
     ],
     "value_range": [
       1.0,
-      1.2
+      1.07
     ]
   },
   "keyframe:KFTypeScaleY": {
     "endpoint_count_range": [
       2,
-      319
+      4
     ],
     "example": {
       "keyframe_list": [
@@ -284,7 +157,7 @@
           },
           "time_offset": 0,
           "values": [
-            1.0
+            1.07
           ]
         },
         {
@@ -296,9 +169,37 @@
             "x": 0.0,
             "y": 0.0
           },
-          "time_offset": 4120000,
+          "time_offset": 16160000,
+          "values": [
+            1.07
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 16200000,
           "values": [
             1.05
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 16240000,
+          "values": [
+            1.0494023968000001
           ]
         }
       ],
@@ -308,18 +209,17 @@
     "property_type": "KFTypeScaleY",
     "sources": [
       "editorial-landscape-01",
-      "editorial-landscape-03",
-      "editorial-landscape-04"
+      "editorial-landscape-03"
     ],
     "value_range": [
       1.0,
-      1.2
+      1.07
     ]
   },
   "keyframe:KFTypeVolume": {
     "endpoint_count_range": [
       3,
-      553
+      3
     ],
     "example": {
       "keyframe_list": [
@@ -371,12 +271,11 @@
     "kind": "keyframe",
     "property_type": "KFTypeVolume",
     "sources": [
-      "editorial-landscape-02",
-      "editorial-landscape-03"
+      "editorial-landscape-02"
     ],
     "value_range": [
       0.19952623149688797,
-      1.3536300906714551
+      0.251188643150958
     ]
   }
 }

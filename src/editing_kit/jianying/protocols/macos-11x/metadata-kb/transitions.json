@@ -1,1 +1,92 @@
-{}
+{
+  "6724845717472416269": {
+    "category_id": "39663",
+    "category_name": "热门",
+    "effect_id": "6724845717472416269",
+    "is_overlap": true,
+    "name": "叠化",
+    "observed_durations_us": [
+      466666
+    ],
+    "resource_id": "6724845717472416269",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "type": "transition"
+  },
+  "6789846828788486664": {
+    "category_id": "100000",
+    "category_name": "",
+    "effect_id": "6789846828788486664",
+    "is_overlap": true,
+    "name": "画笔擦除",
+    "observed_durations_us": [
+      466666
+    ],
+    "resource_id": "6789846828788486664",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "type": "transition"
+  },
+  "6855565313715474952": {
+    "category_id": "39866",
+    "category_name": "mohu123",
+    "effect_id": "6855565313715474952",
+    "is_overlap": true,
+    "name": "粒子",
+    "observed_durations_us": [
+      466666
+    ],
+    "resource_id": "6855565313715474952",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "type": "transition"
+  },
+  "6950255790762496548": {
+    "category_id": "39663",
+    "category_name": "热门",
+    "effect_id": "6950255790762496548",
+    "is_overlap": false,
+    "name": "炫光 II",
+    "observed_durations_us": [
+      466666
+    ],
+    "resource_id": "6950255790762496548",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "type": "transition"
+  },
+  "7429283264424055305": {
+    "category_id": "100000",
+    "category_name": "",
+    "effect_id": "7429283264424055305",
+    "is_overlap": true,
+    "name": "漫画撕纸",
+    "observed_durations_us": [
+      666666
+    ],
+    "resource_id": "7429283264424055305",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "type": "transition"
+  },
+  "7434412782285509157": {
+    "category_id": "39863",
+    "category_name": "yunjing123",
+    "effect_id": "7434412782285509157",
+    "is_overlap": true,
+    "name": "边框切换",
+    "observed_durations_us": [
+      933333
+    ],
+    "resource_id": "7434412782285509157",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "type": "transition"
+  }
+}

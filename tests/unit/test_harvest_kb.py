@@ -135,6 +135,55 @@ class Harvest(unittest.TestCase):
         self.assertEqual(len(self.run_cli("kb-query", "--q", "参考标签")["items"]["drafts"]), 1)
         self.assertEqual({p.name for p in self.kb.iterdir()}, set(FILES.values()))
 
+    def test_shared_adjustment_resource_preserves_types_and_values(self):
+        d = draft("adjustments")
+        d["materials"]["effects"] = [
+            {"resource_id": "adjust", "type": kind, "value": value}
+            for kind, value in [("contrast", .1), ("brightness", .2), ("contrast", .3)]]
+        harvest_path(write(self.root / "settings.json", d), kb_dir=self.kb)
+        self.assertEqual({row["type"]: row["observed_values"] for row in self.rows("effects")},
+                         {"contrast": [.1, .3], "brightness": [.2]})
+
+    def test_sparse_curve_boundaries(self):
+        for index, (times, gains, fps, prop, keep) in enumerate([
+            (range(0, 7_000_000, 1_000_000), [1]*7, 30, "scale", False),
+            ([0, 500000, 1000000, 1500000], [1]*4, 3, "scale", False),
+            ([0, 2000000, 2500000, 3000000, 3499999], [1]*5, 30, "scale", False),
+            (range(0, 3000000, 1000000), [.2, .28, .36], 30, "KFTypeVolume", False),
+            (range(0, 4000000, 1000000), [.2, .28, .28, .36], 30, "KFTypeVolume", True),
+            (range(0, 3000000, 500000), [1]*6, 30, "scale", True),
+        ]):
+            with self.subTest(index=index):
+                d = draft(str(index))
+                d["fps"] = fps
+                points = [{"time_offset": t, "values": [v]} for t, v in zip(times, gains)]
+                channel = {"property_type": prop, "keyframe_list": points}
+                d["tracks"] = [{"segments": [{"common_keyframes": [channel]}]}]
+                entry = write(self.root / "case.json", d)
+                kb = self.kb / str(index)
+                result = harvest_path(entry, kb_dir=kb)
+                self.assertEqual(result["added"]["keyframes"], int(keep))
+                if keep:
+                    row, = query_kb("keyframes", kb_dir=kb)["items"]["keyframes"]
+                    self.assertEqual(row["example"]["keyframe_list"], points)
+
+    def test_encrypted_project_discovers_incremental_plaintext_subdrafts(self):
+        entry = write(self.root / "project/draft_info.json", {})
+        entry.write_bytes(b"encrypted")
+        harvest_path(entry, kb_dir=self.kb)
+        folder = entry.parent / "subdraft"
+        child, inner = draft("child"), draft("inner")
+        inner["materials"]["transitions"] = [{"resource_id": "nested"}]
+        child["materials"]["drafts"] = [{"draft": inner}]
+        write(folder / "one/draft_content.json", child)
+        write(folder / "bad/draft_content.json", {}).write_bytes(b"encrypted")
+        result = harvest_path(entry.parent, "reference", self.kb)
+        self.assertEqual(result["subdrafts_harvested"], 1)
+        self.assertEqual(result["added"]["drafts"], 1)
+        self.assertEqual(self.rows("transitions")[0]["sources"], ["reference"])
+        self.assertEqual(harvest_path(entry.parent, kb_dir=self.kb)["subdrafts_harvested"], 0)
+        self.assertEqual(entry.read_bytes(), b"encrypted")
+
     def test_read_only_input(self):
         entry = write(self.root / "input/draft_info.json", draft("输入"))
         with self.assertRaises(ValueError):

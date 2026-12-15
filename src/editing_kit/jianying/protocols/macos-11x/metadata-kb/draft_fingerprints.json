@@ -18,6 +18,23 @@
       "video": 6
     }
   },
+  "123f14ab82a406ff91363d952fdea6c44aa1690434a8432a481ce338afeeffb9": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.813454+00:00",
+    "new_version": "198.0.0",
+    "sha256": "123f14ab82a406ff91363d952fdea6c44aa1690434a8432a481ce338afeeffb9",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "video": 3
+    }
+  },
   "14894cde04d26b7a3d64a108bdf7fe6a959560d44a05c190b799d15fec0d1832": {
     "app_version": "5.9.0",
     "canvas": {
@@ -34,6 +51,153 @@
     "track_summary": {
       "text": 40,
       "video": 1
+    }
+  },
+  "271dd23d2eccda33ae101bd797b6fbd338465479a8c2314dab3a0bee16f43440": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.928395+00:00",
+    "new_version": "198.0.0",
+    "sha256": "271dd23d2eccda33ae101bd797b6fbd338465479a8c2314dab3a0bee16f43440",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "video": 6
+    }
+  },
+  "2a028a5d59456658aba5a42dbff89d9e3b6c83341f662cb3b684e4bf625ebd9e": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.923457+00:00",
+    "new_version": "198.0.0",
+    "sha256": "2a028a5d59456658aba5a42dbff89d9e3b6c83341f662cb3b684e4bf625ebd9e",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "audio": 1,
+      "text": 1,
+      "video": 2
+    }
+  },
+  "2b7d5b1309f483379c3ca3386e928a4ce78e4dbbc0a0bf883750d9b94d203efb": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.612663+00:00",
+    "new_version": "198.0.0",
+    "sha256": "2b7d5b1309f483379c3ca3386e928a4ce78e4dbbc0a0bf883750d9b94d203efb",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "video": 3
+    }
+  },
+  "34c30269504fd8867a5956f439f08b2ea2227d1728b73453b8f64f03ce0b625b": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.812359+00:00",
+    "new_version": "198.0.0",
+    "sha256": "34c30269504fd8867a5956f439f08b2ea2227d1728b73453b8f64f03ce0b625b",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "sticker": 1,
+      "text": 1,
+      "video": 2
+    }
+  },
+  "383710bbaf4bdec5e3ef3e39ea7aca2c593cf74fca40e2bf934afb6facdac3e5": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.668902+00:00",
+    "new_version": "198.0.0",
+    "sha256": "383710bbaf4bdec5e3ef3e39ea7aca2c593cf74fca40e2bf934afb6facdac3e5",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "audio": 1,
+      "effect": 4,
+      "sticker": 11,
+      "text": 68,
+      "video": 112
+    }
+  },
+  "395382c9ebc98743d9f302e054d0e73046b14e4764aabf350cd7f29081b6877b": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.922382+00:00",
+    "new_version": "198.0.0",
+    "sha256": "395382c9ebc98743d9f302e054d0e73046b14e4764aabf350cd7f29081b6877b",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "video": 2
+    }
+  },
+  "44fee00afb764e7508e7202a75a408dfdb98a5cd0dbf3013b6c5ba91a33cfdf8": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.731658+00:00",
+    "new_version": "198.0.0",
+    "sha256": "44fee00afb764e7508e7202a75a408dfdb98a5cd0dbf3013b6c5ba91a33cfdf8",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "text": 1,
+      "video": 2
+    }
+  },
+  "462d74df5b92ffed33513d8602410e7e0057505eb45e74a5386ff8df3e4d4ff3": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.810725+00:00",
+    "new_version": "198.0.0",
+    "sha256": "462d74df5b92ffed33513d8602410e7e0057505eb45e74a5386ff8df3e4d4ff3",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "audio": 2,
+      "text": 4,
+      "video": 2
     }
   },
   "4fda817d24d3a59c6a11d121a451a14392139fc377f9711263f05a05c7ff856a": {
@@ -55,6 +219,84 @@
       "video": 1
     }
   },
+  "515cfe90bc3c129b324ddff9f9bcb3a84fa340c2981fb98bfc9581ea125f228f": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.818452+00:00",
+    "new_version": "198.0.0",
+    "sha256": "515cfe90bc3c129b324ddff9f9bcb3a84fa340c2981fb98bfc9581ea125f228f",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "video": 3
+    }
+  },
+  "5626ad3ce765f0b23762fee0448c06597ad266cf157537f898bc5d244bb1ff5e": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.816869+00:00",
+    "new_version": "198.0.0",
+    "sha256": "5626ad3ce765f0b23762fee0448c06597ad266cf157537f898bc5d244bb1ff5e",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "sticker": 1,
+      "text": 1,
+      "video": 2
+    }
+  },
+  "5951a08d366918baf71020b8df63e3cf1252d76c3f3ea9d3b58928b029488100": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.765498+00:00",
+    "new_version": "198.0.0",
+    "sha256": "5951a08d366918baf71020b8df63e3cf1252d76c3f3ea9d3b58928b029488100",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "audio": 4,
+      "effect": 5,
+      "sticker": 5,
+      "text": 39,
+      "video": 53
+    }
+  },
+  "60d3809512311915aed04138c59eca8a9037b74f9b133ee4f308b62fa9a4d4c3": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.629810+00:00",
+    "new_version": "198.0.0",
+    "sha256": "60d3809512311915aed04138c59eca8a9037b74f9b133ee4f308b62fa9a4d4c3",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "audio": 2,
+      "effect": 9,
+      "sticker": 9,
+      "text": 19,
+      "video": 51
+    }
+  },
   "631634e728bc4eaa15253e692675d4556949c5ab4240e22b2996ced1c8529e3d": {
     "app_version": "5.9.0",
     "canvas": {
@@ -72,6 +314,247 @@
       "audio": 1,
       "text": 6,
       "video": 6
+    }
+  },
+  "6b1d1f55900b7bcb6ecd2b2a0011f82dc244478ebdb52e506e9ded05cf4e7dd4": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.714714+00:00",
+    "new_version": "198.0.0",
+    "sha256": "6b1d1f55900b7bcb6ecd2b2a0011f82dc244478ebdb52e506e9ded05cf4e7dd4",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "audio": 2,
+      "effect": 9,
+      "sticker": 9,
+      "text": 19,
+      "video": 51
+    }
+  },
+  "6c31b30cea1bd426ac4894857a50e7578faf13b94c0da7d99c994aa9307f5521": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.925871+00:00",
+    "new_version": "198.0.0",
+    "sha256": "6c31b30cea1bd426ac4894857a50e7578faf13b94c0da7d99c994aa9307f5521",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "sticker": 1,
+      "text": 1,
+      "video": 2
+    }
+  },
+  "723c218e2ace2eb1b27d17091917d41ea6c04b216b2791461bf066851924684e": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.860057+00:00",
+    "new_version": "198.0.0",
+    "sha256": "723c218e2ace2eb1b27d17091917d41ea6c04b216b2791461bf066851924684e",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "video": 3
+    }
+  },
+  "7e5b2501bbba51d2fb541c25686c719dc954631f0e0afec8b4c00687ef6a36b1": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.885355+00:00",
+    "new_version": "198.0.0",
+    "sha256": "7e5b2501bbba51d2fb541c25686c719dc954631f0e0afec8b4c00687ef6a36b1",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "audio": 1,
+      "effect": 4,
+      "sticker": 11,
+      "text": 68,
+      "video": 112
+    }
+  },
+  "7f0d3801471b126d9df065285c588488a76191acd3dc201cfdb05e44df810f54": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.924569+00:00",
+    "new_version": "198.0.0",
+    "sha256": "7f0d3801471b126d9df065285c588488a76191acd3dc201cfdb05e44df810f54",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "text": 2,
+      "video": 2
+    }
+  },
+  "80c9050618bc126ee844dfa1d083dee05215b0cd8e8d9f5819802d287c9aaeb3": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.701470+00:00",
+    "new_version": "198.0.0",
+    "sha256": "80c9050618bc126ee844dfa1d083dee05215b0cd8e8d9f5819802d287c9aaeb3",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "audio": 2,
+      "text": 2,
+      "video": 2
+    }
+  },
+  "836964bd3de5546f210bc60f41062affe2328c11b07576f2be201918dc9f7ea9": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.613694+00:00",
+    "new_version": "198.0.0",
+    "sha256": "836964bd3de5546f210bc60f41062affe2328c11b07576f2be201918dc9f7ea9",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "sticker": 1,
+      "text": 1,
+      "video": 2
+    }
+  },
+  "89f70b4abed8cf15d36cb39c8a3333954fba2db387e43c17099dd366997b6954": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.920081+00:00",
+    "new_version": "198.0.0",
+    "sha256": "89f70b4abed8cf15d36cb39c8a3333954fba2db387e43c17099dd366997b6954",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "video": 2
+    }
+  },
+  "8e1a0a0e89f2f3faa90928aa7a4ed1fdc893d159a220d8ce7b33574130b2b702": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.921271+00:00",
+    "new_version": "198.0.0",
+    "sha256": "8e1a0a0e89f2f3faa90928aa7a4ed1fdc893d159a220d8ce7b33574130b2b702",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "audio": 1,
+      "text": 1,
+      "video": 2
+    }
+  },
+  "90a2f80a2e2f24acf5f37000cb079cea6bf796dda2332f40decacb6a01ce7e60": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.815811+00:00",
+    "new_version": "198.0.0",
+    "sha256": "90a2f80a2e2f24acf5f37000cb079cea6bf796dda2332f40decacb6a01ce7e60",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "text": 1,
+      "video": 2
+    }
+  },
+  "a0b60fb84316fd84cf5acbcdbceccfa8fa975bcf8ba30265169486b292a1fbb1": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.730570+00:00",
+    "new_version": "198.0.0",
+    "sha256": "a0b60fb84316fd84cf5acbcdbceccfa8fa975bcf8ba30265169486b292a1fbb1",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "sticker": 1,
+      "text": 1,
+      "video": 2
+    }
+  },
+  "a4dabb6dc483b275d0f09ede5abb5cd2e68b42443f83fa346ba5a515b9dd7f96": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.918015+00:00",
+    "new_version": "198.0.0",
+    "sha256": "a4dabb6dc483b275d0f09ede5abb5cd2e68b42443f83fa346ba5a515b9dd7f96",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "video": 5
+    }
+  },
+  "a92732de90ac10206e9df28ed31b01ff4365c48e11a5b13447b608d66da45395": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.614912+00:00",
+    "new_version": "198.0.0",
+    "sha256": "a92732de90ac10206e9df28ed31b01ff4365c48e11a5b13447b608d66da45395",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "video": 4
     }
   },
   "ae886363e44da983d9f64bb3c74065c63344a7a6b6d3f125ac136d448b9f204b": {
@@ -93,6 +576,25 @@
       "video": 7
     }
   },
+  "b05c1a87ab0e126c8ef967355a8e417fe2fd35030d1c726922bd273e23682ba9": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.616951+00:00",
+    "new_version": "198.0.0",
+    "sha256": "b05c1a87ab0e126c8ef967355a8e417fe2fd35030d1c726922bd273e23682ba9",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "audio": 2,
+      "text": 4,
+      "video": 2
+    }
+  },
   "bf1ff5af454192ca5dac90c8f24c0613ff08e4f19e56b20c856f0c94e73268db": {
     "app_version": "5.9.0",
     "canvas": {
@@ -109,6 +611,47 @@
     "track_summary": {
       "audio": 2,
       "text": 3,
+      "video": 2
+    }
+  },
+  "c34cc79812f0e6c9b95cdf64e2973a672fbe16651caeeabb2aee3279b6608709": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.837327+00:00",
+    "new_version": "198.0.0",
+    "sha256": "c34cc79812f0e6c9b95cdf64e2973a672fbe16651caeeabb2aee3279b6608709",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "adjust": 1,
+      "audio": 1,
+      "effect": 14,
+      "sticker": 3,
+      "text": 49,
+      "video": 63
+    }
+  },
+  "cfbb3e26ea40be4a05d13c6591251cc8b19cf8846063d08a9ab91fe6fd4e5ac1": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.926901+00:00",
+    "new_version": "198.0.0",
+    "sha256": "cfbb3e26ea40be4a05d13c6591251cc8b19cf8846063d08a9ab91fe6fd4e5ac1",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "audio": 1,
+      "text": 1,
       "video": 2
     }
   },
@@ -130,5 +673,40 @@
       "text": 16,
       "video": 7
     }
+  },
+  "d6a6963b2621dbafc27c36cd5f139739656f878335db3f2ab26788f1e81cf817": {
+    "app_version": "12.0.5-beta1",
+    "canvas": {
+      "fps": 30.0,
+      "height": 0,
+      "width": 0
+    },
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.814650+00:00",
+    "new_version": "198.0.0",
+    "sha256": "d6a6963b2621dbafc27c36cd5f139739656f878335db3f2ab26788f1e81cf817",
+    "source_label": "reference-subdraft-12x",
+    "status": "nested",
+    "track_summary": {
+      "audio": 1,
+      "text": 2,
+      "video": 2
+    }
+  },
+  "eb17a88d78872fc907fa8361181247f090ac3275e49e0e6cf3386ffa686817ab": {
+    "app_version": null,
+    "canvas": {},
+    "draft_name": "reference-subdraft-12x",
+    "harvested_at": "2026-12-15T06:38:25.611805+00:00",
+    "meta_summary": {
+      "duration_us": null,
+      "materials": [],
+      "message": "草稿正文加密或不可解析，未能抽取轨道与特效。"
+    },
+    "new_version": null,
+    "sha256": "eb17a88d78872fc907fa8361181247f090ac3275e49e0e6cf3386ffa686817ab",
+    "source_label": "reference-subdraft-12x",
+    "status": "encrypted_meta_only",
+    "track_summary": {}
   }
 }

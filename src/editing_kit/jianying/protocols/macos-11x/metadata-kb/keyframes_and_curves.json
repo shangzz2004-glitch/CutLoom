@@ -1,8 +1,333 @@
 {
+  "keyframe:KFTypeAlpha": {
+    "endpoint_count_range": [
+      2,
+      2
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 0,
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 500000,
+          "values": [
+            1.0
+          ]
+        }
+      ],
+      "property_type": "KFTypeAlpha"
+    },
+    "kind": "keyframe",
+    "property_type": "KFTypeAlpha",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "value_range": [
+      0.0,
+      1.0
+    ]
+  },
+  "keyframe:KFTypeCommonMaskFeather": {
+    "endpoint_count_range": [
+      1,
+      2
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 900000,
+          "values": [
+            0.2
+          ]
+        }
+      ],
+      "property_type": "KFTypeCommonMaskFeather"
+    },
+    "kind": "keyframe",
+    "property_type": "KFTypeCommonMaskFeather",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "value_range": [
+      0.2,
+      0.23
+    ]
+  },
+  "keyframe:KFTypeCommonMaskPositionX": {
+    "endpoint_count_range": [
+      1,
+      2
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 0,
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 900000,
+          "values": [
+            0.0
+          ]
+        }
+      ],
+      "property_type": "KFTypeCommonMaskPositionX"
+    },
+    "kind": "keyframe",
+    "property_type": "KFTypeCommonMaskPositionX",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "value_range": [
+      -0.1379310344827585,
+      0.0
+    ]
+  },
+  "keyframe:KFTypeCommonMaskPositionY": {
+    "endpoint_count_range": [
+      1,
+      2
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 0,
+          "values": [
+            -0.22798487304159903
+          ]
+        },
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 900000,
+          "values": [
+            -0.6076283090221503
+          ]
+        }
+      ],
+      "property_type": "KFTypeCommonMaskPositionY"
+    },
+    "kind": "keyframe",
+    "property_type": "KFTypeCommonMaskPositionY",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "value_range": [
+      -0.6076283090221503,
+      0.17447686413203467
+    ]
+  },
+  "keyframe:KFTypeCommonMaskRotation": {
+    "endpoint_count_range": [
+      1,
+      2
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 900000,
+          "values": [
+            0.0
+          ]
+        }
+      ],
+      "property_type": "KFTypeCommonMaskRotation"
+    },
+    "kind": "keyframe",
+    "property_type": "KFTypeCommonMaskRotation",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "value_range": [
+      0.0,
+      0.0
+    ]
+  },
+  "keyframe:KFTypeCommonMaskRoundCorner": {
+    "endpoint_count_range": [
+      1,
+      1
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 900000,
+          "values": [
+            0.0
+          ]
+        }
+      ],
+      "property_type": "KFTypeCommonMaskRoundCorner"
+    },
+    "kind": "keyframe",
+    "property_type": "KFTypeCommonMaskRoundCorner",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "value_range": [
+      0.0,
+      0.0
+    ]
+  },
+  "keyframe:KFTypeCommonMaskSizeHeight": {
+    "endpoint_count_range": [
+      1,
+      2
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 900000,
+          "values": [
+            0.39237169097784974
+          ]
+        }
+      ],
+      "property_type": "KFTypeCommonMaskSizeHeight"
+    },
+    "kind": "keyframe",
+    "property_type": "KFTypeCommonMaskSizeHeight",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "value_range": [
+      0.39237169097784974,
+      2.077302008336491
+    ]
+  },
+  "keyframe:KFTypeCommonMaskSizeWidth": {
+    "endpoint_count_range": [
+      1,
+      2
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 900000,
+          "values": [
+            0.5
+          ]
+        }
+      ],
+      "property_type": "KFTypeCommonMaskSizeWidth"
+    },
+    "kind": "keyframe",
+    "property_type": "KFTypeCommonMaskSizeWidth",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "value_range": [
+      0.3542705570291778,
+      1.163289124668435
+    ]
+  },
   "keyframe:KFTypeGlobalAlpha": {
     "endpoint_count_range": [
-      3,
-      10
+      2,
+      3
     ],
     "example": {
       "keyframe_list": [
@@ -56,8 +381,7 @@
     "sources": [
       "editorial-landscape-01",
       "editorial-landscape-02",
-      "editorial-landscape-03",
-      "editorial-landscape-04"
+      "reference-subdraft-12x"
     ],
     "value_range": [
       0,
@@ -66,12 +390,13 @@
   },
   "keyframe:KFTypePositionX": {
     "endpoint_count_range": [
-      202,
-      202
+      1,
+      4
     ],
     "example": {
       "keyframe_list": [
         {
+          "curveType": "Line",
           "left_control": {
             "x": 0.0,
             "y": 0.0
@@ -80,49 +405,7 @@
             "x": 0.0,
             "y": 0.0
           },
-          "time_offset": 0,
-          "values": [
-            0.0
-          ]
-        },
-        {
-          "left_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "right_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "time_offset": 12680000,
-          "values": [
-            0
-          ]
-        },
-        {
-          "left_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "right_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "time_offset": 12720000,
-          "values": [
-            0.0
-          ]
-        },
-        {
-          "left_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "right_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "time_offset": 12760000,
+          "time_offset": 7466666,
           "values": [
             0.0
           ]
@@ -133,21 +416,22 @@
     "kind": "keyframe",
     "property_type": "KFTypePositionX",
     "sources": [
-      "editorial-landscape-04"
+      "reference-subdraft-12x"
     ],
     "value_range": [
-      0.0,
-      0.14
+      -0.9691561128174296,
+      2.3487031700288186
     ]
   },
   "keyframe:KFTypePositionY": {
     "endpoint_count_range": [
-      10,
-      14
+      1,
+      4
     ],
     "example": {
       "keyframe_list": [
         {
+          "curveType": "Line",
           "left_control": {
             "x": 0.0,
             "y": 0.0
@@ -156,51 +440,9 @@
             "x": 0.0,
             "y": 0.0
           },
-          "time_offset": 0,
+          "time_offset": 7466666,
           "values": [
-            -0.387037037037037
-          ]
-        },
-        {
-          "left_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "right_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "time_offset": 7360000,
-          "values": [
-            -0.38525885281715183
-          ]
-        },
-        {
-          "left_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "right_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "time_offset": 7400000,
-          "values": [
-            -0.38049331910785955
-          ]
-        },
-        {
-          "left_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "right_control": {
-            "x": 0.0,
-            "y": 0.0
-          },
-          "time_offset": 7440000,
-          "values": [
-            -0.37359396433470504
+            0.0
           ]
         }
       ],
@@ -209,17 +451,52 @@
     "kind": "keyframe",
     "property_type": "KFTypePositionY",
     "sources": [
-      "editorial-landscape-03"
+      "reference-subdraft-12x"
     ],
     "value_range": [
-      -0.39814814814814814,
-      0.037037037037037035
+      -2.1596434359805516,
+      0.7539387196302414
+    ]
+  },
+  "keyframe:KFTypeRotation": {
+    "endpoint_count_range": [
+      1,
+      2
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 7466666,
+          "values": [
+            0.0
+          ]
+        }
+      ],
+      "property_type": "KFTypeRotation"
+    },
+    "kind": "keyframe",
+    "property_type": "KFTypeRotation",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "value_range": [
+      -11.74563342528479,
+      0.0
     ]
   },
   "keyframe:KFTypeScaleX": {
     "endpoint_count_range": [
-      2,
-      319
+      1,
+      4
     ],
     "example": {
       "keyframe_list": [
@@ -234,7 +511,7 @@
           },
           "time_offset": 0,
           "values": [
-            1.0
+            1.07
           ]
         },
         {
@@ -246,9 +523,37 @@
             "x": 0.0,
             "y": 0.0
           },
-          "time_offset": 4120000,
+          "time_offset": 16160000,
+          "values": [
+            1.07
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 16200000,
           "values": [
             1.05
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 16240000,
+          "values": [
+            1.0494023968000001
           ]
         }
       ],
@@ -259,17 +564,17 @@
     "sources": [
       "editorial-landscape-01",
       "editorial-landscape-03",
-      "editorial-landscape-04"
+      "reference-subdraft-12x"
     ],
     "value_range": [
-      1.0,
-      1.2
+      0.5443740573152338,
+      5.0
     ]
   },
   "keyframe:KFTypeScaleY": {
     "endpoint_count_range": [
-      2,
-      319
+      1,
+      4
     ],
     "example": {
       "keyframe_list": [
@@ -284,7 +589,7 @@
           },
           "time_offset": 0,
           "values": [
-            1.0
+            1.07
           ]
         },
         {
@@ -296,9 +601,37 @@
             "x": 0.0,
             "y": 0.0
           },
-          "time_offset": 4120000,
+          "time_offset": 16160000,
+          "values": [
+            1.07
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 16200000,
           "values": [
             1.05
+          ]
+        },
+        {
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 16240000,
+          "values": [
+            1.0494023968000001
           ]
         }
       ],
@@ -309,17 +642,17 @@
     "sources": [
       "editorial-landscape-01",
       "editorial-landscape-03",
-      "editorial-landscape-04"
+      "reference-subdraft-12x"
     ],
     "value_range": [
-      1.0,
-      1.2
+      0.8040169078001077,
+      1.07
     ]
   },
   "keyframe:KFTypeVolume": {
     "endpoint_count_range": [
       3,
-      577
+      3
     ],
     "example": {
       "keyframe_list": [
@@ -371,13 +704,274 @@
     "kind": "keyframe",
     "property_type": "KFTypeVolume",
     "sources": [
-      "editorial-landscape-02",
-      "editorial-landscape-03",
-      "talking-head-vlog"
+      "editorial-landscape-02"
+    ],
+    "value_range": [
+      0.19952623149688797,
+      0.251188643150958
+    ]
+  },
+  "keyframe:effects_adjust_background_animation": {
+    "endpoint_count_range": [
+      2,
+      2
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 166667,
+          "values": [
+            1.0
+          ]
+        },
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 366667,
+          "values": [
+            0.0
+          ]
+        }
+      ],
+      "property_type": "effects_adjust_background_animation"
+    },
+    "kind": "keyframe",
+    "property_type": "effects_adjust_background_animation",
+    "sources": [
+      "reference-subdraft-12x"
     ],
     "value_range": [
       0.0,
-      1.3536300906714551
+      1.0
+    ]
+  },
+  "keyframe:effects_adjust_blur": {
+    "endpoint_count_range": [
+      2,
+      2
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 0,
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 133333,
+          "values": [
+            0.57
+          ]
+        }
+      ],
+      "property_type": "effects_adjust_blur"
+    },
+    "kind": "keyframe",
+    "property_type": "effects_adjust_blur",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "value_range": [
+      0.0,
+      0.57
+    ]
+  },
+  "keyframe:effects_adjust_luminance": {
+    "endpoint_count_range": [
+      2,
+      2
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 500000,
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 1233334,
+          "values": [
+            0.36
+          ]
+        }
+      ],
+      "property_type": "effects_adjust_luminance"
+    },
+    "kind": "keyframe",
+    "property_type": "effects_adjust_luminance",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "value_range": [
+      0.0,
+      0.36
+    ]
+  },
+  "keyframe:effects_adjust_range": {
+    "endpoint_count_range": [
+      2,
+      2
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 0,
+          "values": [
+            0.0
+          ]
+        },
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 566666,
+          "values": [
+            0.58
+          ]
+        }
+      ],
+      "property_type": "effects_adjust_range"
+    },
+    "kind": "keyframe",
+    "property_type": "effects_adjust_range",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "value_range": [
+      0.0,
+      0.63
+    ]
+  },
+  "keyframe:effects_adjust_speed": {
+    "endpoint_count_range": [
+      1,
+      2
+    ],
+    "example": {
+      "keyframe_list": [
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 166667,
+          "values": [
+            1.0
+          ]
+        },
+        {
+          "curveType": "Line",
+          "left_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "right_control": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "time_offset": 366667,
+          "values": [
+            1.0
+          ]
+        }
+      ],
+      "property_type": "effects_adjust_speed"
+    },
+    "kind": "keyframe",
+    "property_type": "effects_adjust_speed",
+    "sources": [
+      "reference-subdraft-12x"
+    ],
+    "value_range": [
+      0.33,
+      1.0
+    ]
+  },
+  "speed:0": {
+    "example": {
+      "curve_speed": null,
+      "mode": 0,
+      "speed": 1.0
+    },
+    "kind": "speed",
+    "mode": 0,
+    "plaintext_curve_observed": false,
+    "sources": [
+      "reference-subdraft-12x"
     ]
   }
 }

@@ -1,11 +1,13 @@
 """Read Jianying plaintext observations into a local, incremental resource catalogue."""
 import hashlib
 import json
+import math
 import os
 import tempfile
 from collections import Counter, defaultdict
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 
 PROTOCOL = Path(__file__).parent / "protocols" / "macos-11x"
@@ -149,7 +151,7 @@ def _resources(tables, m, source):
                 key = next((k for k, row in tables["transitions"].items()
                             if row.get("resource_id") == resource_id
                             and (not effect_id or not row.get("effect_id"))), key)
-            fields = _fields(t, "name effect_id resource_id category_id category_name is_overlap")
+            fields = _fields(t, "name type effect_id resource_id category_id category_name is_overlap")
             row = _observe(tables["transitions"], str(key), fields, source)
             _union(row, "observed_durations_us", [t["duration"]] if type(t.get("duration")) is int else [])
     for kind in ("effects", "video_effects", "lut_effects", "filters", "adjusts"):
@@ -157,12 +159,20 @@ def _resources(tables, m, source):
             rid = effect.get("resource_id") or effect.get("effect_id")
             if not rid:
                 continue
-            fields = _fields(effect, "name effect_id resource_id category_id category_name value")
-            row = _observe(tables["effects"], _canonical([kind, str(rid)]), dict(fields, kind=kind), source)
+            fields = _fields(effect, "name type effect_id resource_id category_id category_name value")
+            key = _canonical([kind, str(rid)])
+            existing_type = tables["effects"].get(key, {}).get("type")
+            if existing_type and effect.get("type") and existing_type != effect["type"]:
+                key = _canonical([kind, str(rid), effect["type"]])
+            row = _observe(tables["effects"], key, dict(fields, kind=kind), source)
+            if type(effect.get("value")) in (float, int):
+                _union(row, "observed_values", [effect["value"]])
             params = effect.get("adjust_params", [])
             if isinstance(params, dict):
                 params = [{"name": k, "value": v} for k, v in params.items()]
             samples = row.setdefault("adjust_params", {})
+            if isinstance(effect.get("bloom_params"), dict) and effect["bloom_params"]:
+                params = _objects(params) + [{"name": "bloom_params", "value": effect["bloom_params"]}]
             for p in _objects(params):
                 name = p.get("name") or p.get("key") or p.get("parameter")
                 if name and "value" in p:
@@ -179,7 +189,8 @@ def _style_data(value):
         return {k: _style_data(v) for k, v in value.items()
                 if k not in ("text", "words", "recognize_text", "range")}
     if isinstance(value, str):
-        return value.replace("\\", "/").split("/")[-1]
+        name = value.replace("\\", "/").split("/")[-1]
+        return "" if name.startswith("##_material_placeholder_") and name.endswith("_##") else name
     return value
 
 
@@ -210,6 +221,39 @@ def _styles(table, materials, segments, canvas, source):
                     _range(row, f"{field}_{axis}", [(clip.get(field) or {}).get(axis)])
 
 
+def _sparse(points, prop, fps):
+    if not isinstance(points, list) or not 1 <= len(points) <= 6:
+        return False
+    if type(fps) not in (int, float) or not math.isfinite(fps) or fps <= 0:
+        fps = 30
+    times = []
+    small_steps = short_intervals = 0
+    previous_gain = None
+    for point in points:
+        if not isinstance(point, dict):
+            return False
+        time = point.get("time_offset")
+        values = point.get("values")
+        if type(time) is not int or time < 0 or (times and time <= times[-1]):
+            return False
+        if not isinstance(values, list) or not values or not all(
+                type(v) in (int, float) and math.isfinite(v) for v in values):
+            return False
+        if times:
+            short_intervals = short_intervals + 1 if time - times[-1] <= 1.5e6 / fps else 0
+        if short_intervals >= 3 or (len(times) >= 3 and time - times[-3] < 1_500_000):
+            return False
+        if prop == "KFTypeVolume":
+            gain = Decimal(str(values[0]))
+            small = previous_gain is not None and 0 < abs(gain - previous_gain) <= Decimal("0.08")
+            small_steps = small_steps + 1 if small else 0
+            if small_steps >= 2:
+                return False
+            previous_gain = gain
+        times.append(time)
+    return True
+
+
 def _tracks(tables, draft, source, timeline_id):
     segments = defaultdict(list)
     for index, track in enumerate(_objects(draft.get("tracks"))):
@@ -223,13 +267,13 @@ def _tracks(tables, draft, source, timeline_id):
             segments[seg.get("material_id")].append(seg)
             for ch in _objects(seg.get("common_keyframes")):
                 prop = ch.get("property_type")
-                points = _objects(ch.get("keyframe_list"))
-                if prop and points:
+                points = ch.get("keyframe_list")
+                if prop and _sparse(points, prop, draft.get("fps")):
                     row = _observe(tables["keyframes"], f"keyframe:{prop}", {
                         "kind": "keyframe", "property_type": prop,
                         "example": {"property_type": prop, "keyframe_list": [
                             _fields(p, "time_offset values curveType left_control right_control")
-                            for p in points[:4]]}}, source)
+                            for p in points]}}, source)
                     _range(row, "endpoint_count_range", [len(points)])
                     _range(row, "value_range", [v for p in points for v in (p.get("values") or [])])
     return segments
@@ -293,13 +337,30 @@ def _roots(path):
     return roots
 
 
-def _harvest_root(root, tables, label, skipped, encrypted, nested=False):
+def _harvest_subdrafts(folder, tables, source, skipped, encrypted, subdrafts):
+    directory = folder / "subdraft"
+    if directory.is_symlink():
+        return
+    for entry in sorted(directory.glob("*/draft_content.json")):
+        if entry.is_symlink() or entry.parent.is_symlink() or not entry.is_file():
+            continue
+        raw = entry.read_bytes()
+        if _plaintext(_decode(raw)):
+            sha = _digest(raw)
+            already_seen = sha in tables["drafts"]
+            _harvest_root(entry, tables, source, skipped, encrypted, subdrafts,
+                          nested=True, standalone=True)
+            if not already_seen and sha in tables["drafts"]:
+                subdrafts.append(sha)
+
+
+def _harvest_root(root, tables, label, skipped, encrypted, subdrafts, nested=False, standalone=False):
     folder = root if root.is_dir() else root.parent
     meta_file = folder / ENTRIES[-1]
     meta_raw = meta_file.read_bytes() if meta_file.is_file() else b""
     meta = _decode(meta_raw)
     entries = [folder / n for n in ENTRIES[:2] if (folder / n).is_file()]
-    project = root.is_dir() or root.name in ENTRIES
+    project = not standalone and (root.is_dir() or root.name in ENTRIES)
     files = entries if project else [root]
     primary = files[0].read_bytes() if files else meta_raw
     sha = _digest(primary)
@@ -313,6 +374,8 @@ def _harvest_root(root, tables, label, skipped, encrypted, nested=False):
         skipped.append({"sha256": sha, "source_label": source, "reason": "已收割"})
         if ledger[sha]["status"] == "encrypted_meta_only":
             encrypted.append(ledger[sha])
+            if project:
+                _harvest_subdrafts(folder, tables, source, skipped, encrypted, subdrafts)
             return
     else:
         alternatives = [_decode(p.read_bytes()) for p in files[1:]]
@@ -329,6 +392,8 @@ def _harvest_root(root, tables, label, skipped, encrypted, nested=False):
         if not _plaintext(draft):
             record.update(status="encrypted_meta_only", meta_summary=_meta_summary(meta))
             encrypted.append(record)
+            if project:
+                _harvest_subdrafts(folder, tables, source, skipped, encrypted, subdrafts)
             return
         stack = [draft]
         seen = set()
@@ -348,7 +413,7 @@ def _harvest_root(root, tables, label, skipped, encrypted, nested=False):
                       canvas=dict(_fields(draft.get("canvas_config") or {}, "width height"), fps=draft.get("fps")))
     for child in disk:
         if not child.is_symlink():
-            _harvest_root(child, tables, source, skipped, encrypted, nested=True)
+            _harvest_root(child, tables, source, skipped, encrypted, subdrafts, nested=True)
 
 
 def harvest_path(path, label=None, kb_dir=None, dry_run=False):
@@ -363,12 +428,12 @@ def harvest_path(path, label=None, kb_dir=None, dry_run=False):
         raise ValueError("知识库须位于输入草稿目录之外")
     if any((directory / f).resolve() == path for f in FILES.values()):
         raise ValueError("输入文件与知识库重叠")
-    skipped, encrypted = [], []
+    skipped, encrypted, subdrafts = [], [], []
     with _lock(directory, write=not dry_run):
         tables = _load(directory)
         before = {k: {key: _canonical(v) for key, v in rows.items()} for k, rows in tables.items()}
         for root in roots:
-            _harvest_root(root, tables, label, skipped, encrypted)
+            _harvest_root(root, tables, label, skipped, encrypted, subdrafts)
         added, updated = {}, {}
         for k, rows in tables.items():
             added[k] = len(rows.keys() - before[k].keys())
@@ -378,6 +443,6 @@ def harvest_path(path, label=None, kb_dir=None, dry_run=False):
                 _atomic(target, rows)
         stats = {k: len(v) for k, v in tables.items()}
         return {"ok": True, "dry_run": dry_run, "added": added, "updated": updated,
-                "skipped": skipped, "encrypted": encrypted,
+                "skipped": skipped, "encrypted": encrypted, "subdrafts_harvested": len(subdrafts),
                 "stats": {k: len(v) for k, v in before.items()} if dry_run else stats,
                 **({"projected_stats": stats} if dry_run else {})}
