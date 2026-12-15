@@ -43,7 +43,7 @@ PYTHONPATH=src python -B -m editing_kit.cli plan-check tests/fixtures/plan-valid
 
 按 Profile 的 allowed_engines 定路线。常规字幕、原生入出场、推近和淡化优先 native，局部排版测量优先 HyperFrames，图表与连线优先 Remotion，纯代码片头优先 OpenFilm。可改字留给原生文字槽，图形留在外部源码工程。Remotion 商业使用按所属项目核对许可。
 
-外部渲染按 MotionSpec 输出独立无声片段，把 spec、result 和逐槽文字样式写入同目录资产清单的 motion 对应包装下标。人物叠加须有真实透明通道；缺少已验证路线时保持 unresolved。回贴后核对独立视频轨、文字槽与全局帧区间，并在严格验收后安装新草稿。[使用与交付指南](../../README.md)
+外部渲染按 MotionSpec 输出独立无声片段，把 spec、result 和逐槽文字样式写入同目录资产清单的 motion 对应包装下标。人物叠加须有真实透明通道；缺少已验证路线时保持 unresolved。回贴后核对独立视频轨、文字槽与全局帧区间，并在严格验收后安装新草稿。[使用与交付指南](../../docs/TECHNICAL.md)
 
 ## 零破坏边界
 
@@ -53,7 +53,7 @@ PYTHONPATH=src python -B -m editing_kit.cli plan-check tests/fixtures/plan-valid
 
 按原句关系用 `editing-kit template-list --json` 选择十五类母版并查看必填字段。Profile 的 Motion Tokens 确定弹簧、错峰、退暗和稳定阅读时间。引用原文用 evidence_cutaway，强调重读词用 kinetic_subtitle，归纳结论与行动用 insight_takeaway。短句放入原生可改槽，保留图形与文字的独立分层。
 
-使用 `editing-kit template-studio <template_id> --profile <id或路径> --props props.json --cues cues.json --out review/film.html` 审片。绑定精剪后的词下标或关键词出现次数，核对入场、退暗和末项阅读余量。紧凑竖屏口播按句复查连续直视镜头的句数，对照触发词检查人物让位与回场的交接帧。预览页支持逐帧、安全区和极端文案切换。OpenFilm 按秒跳时，Remotion 接收同一计划的 JSON 参数。参数文件格式与原生槽装配方法见 [使用指南](../../README.md#口播图解母版与词级调试)。
+使用 `editing-kit template-studio <template_id> --profile <id或路径> --props props.json --cues cues.json --out review/film.html` 审片。绑定精剪后的词下标或关键词出现次数，核对入场、退暗和末项阅读余量。紧凑竖屏口播按句复查连续直视镜头的句数，对照触发词检查人物让位与回场的交接帧。预览页支持逐帧、安全区和极端文案切换。OpenFilm 按秒跳时，Remotion 接收同一计划的 JSON 参数。参数文件格式与原生槽装配方法见 [使用指南](../../docs/TECHNICAL.md#口播图解母版与词级调试)。
 
 交付前运行 `editing-kit template-regress --out review-regress --json`，打开总览页检查本次账号的长句和数字混排，并在目标字体环境复核样帧。
 

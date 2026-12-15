@@ -432,7 +432,7 @@ class DeliveryStandards(unittest.TestCase):
                     self.assertTrue(any("2.0s" in e for e in report["errors"]))
 
     def test_documented_full_build_and_verify_select_profile(self):
-        for name in ("README.md", "skills/editing-delivery/SKILL.md"):
+        for name in ("docs/TECHNICAL.md", "skills/editing-delivery/SKILL.md"):
             lines = (ROOT / name).read_text().splitlines()
             builds = [
                 line.split("editing-kit build ", 1)[1].split(chr(96))[0]

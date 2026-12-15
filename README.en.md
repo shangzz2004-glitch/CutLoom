@@ -98,7 +98,7 @@ editing-kit build plan.json --policy profile --out ./output-draft --json
 editing-kit verify ./output-draft --policy profile --json
 ```
 
-For full field specifications, asset manifest bindings, word-onset `cues.json`, and external overlay compositing details, see the [Chinese Technical Guide](./README.md) and [Protocol Dictionary](src/editing_kit/jianying/protocols/macos-11x/protocol-dictionary.md).
+For full field specifications, asset manifest bindings, word-onset `cues.json`, and external overlay compositing details, see the [Chinese Technical Guide](./docs/TECHNICAL.md) and [Protocol Dictionary](src/editing_kit/jianying/protocols/macos-11x/protocol-dictionary.md).
 
 ---
 
