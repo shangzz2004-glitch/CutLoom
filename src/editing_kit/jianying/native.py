@@ -7,6 +7,7 @@ import re
 import shutil
 from pathlib import Path
 
+from ..media.timing import source_range
 from ..paths import DEFAULT_EFFECT_CACHE, effect_cache
 from ._primitives import _digest, _finite, _roots, uid, us
 from .keyframes import make_audio_volume_keyframes
@@ -235,9 +236,8 @@ def make_media_segment(
         raise ValueError("invalid source/rate")
     s = make_text_segment(material_id, start, end, render_index=render_index, fps=fps)
     target_dur = s["target_timerange"]["duration"]
-    source_dur = target_dur if abs(speed - 1.0) < 1e-9 else round(target_dur * speed)
     s.update(
-        source_timerange={"start": round(src_in * 1e6), "duration": source_dur},
+        source_timerange=source_range(round(src_in * 1e6), target_dur, speed),
         speed=speed,
     )
     if geometry:

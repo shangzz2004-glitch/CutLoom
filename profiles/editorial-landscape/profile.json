@@ -1,5 +1,9 @@
 {
   "profile_id": "editorial-landscape",
+  "editorial_rules": {
+    "pacing_mode": "auto",
+    "opening_density_gate": true
+  },
   "sector": "传统文化策展",
   "client_style": "editorial-classic",
   "canvas": {

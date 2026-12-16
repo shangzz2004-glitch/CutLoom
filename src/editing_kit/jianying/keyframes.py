@@ -99,11 +99,13 @@ def make_mid_dim_keyframes(
     return result
 
 
-def check_camera_coverage(sx, sy, x, y):
+def check_camera_coverage(sx, sy, x, y, *, fit_x=1., fit_y=1.):
     if not (
         all(math.isfinite(v) for v in (sx, sy, x, y))
         and abs(sx - sy) <= 1e-8
         and min(sx, sy) + 1e-8 >= 1 + max(abs(x), abs(y))
+        and sx * fit_x + 1e-8 >= 1 + abs(x)
+        and sy * fit_y + 1e-8 >= 1 + abs(y)
     ):
         raise ValueError(
             "主轨请增大等比 scale 或减小 transform 的 X/Y 偏移，以免露出黑边"
@@ -152,6 +154,57 @@ def make_bg_fade_out_keyframes(seg_dur_sec=None, *, start_alpha=.90, mid_alpha=.
     return [make_keyframe_channel("KFTypeGlobalAlpha", points.items(), duration)]
 
 
+def camera_curve_handles(duration_us, easing="linear", bezier=(.42, 0., .58, 1.)):
+    """Native relative handles: horizontal offsets in µs, vertical offsets per unit change."""
+    curves = {
+        "linear": None,
+        "ease_in": (.42, 0, 1, 1),
+        "ease_out": (0, 0, .58, 1),
+        "ease_in_out": (.42, 0, .58, 1),
+        "sine": (.37, 0, .63, 1),
+    }
+    if easing == "cubic_bezier":
+        x1, y1, x2, y2 = map(_finite, bezier)
+        if not all(0 <= v <= 1 for v in (x1, y1, x2, y2)):
+            raise ValueError("Bezier controls must be within the unit square")
+        controls = x1, y1, x2, y2
+    elif easing in curves:
+        controls = curves[easing]
+    else:
+        raise ValueError("unsupported camera easing")
+
+    if controls is None:
+        return None
+    x1, y1, x2, y2 = controls
+    return round(duration_us * x1), y1, round(duration_us * (x2 - 1)), y2 - 1
+
+
+def sample_keyframe_span(elapsed, duration, start, end, handles=None):
+    """Sample one native interval; both handle offsets are relative to their own key."""
+    if elapsed <= 0:
+        return start
+    if elapsed >= duration:
+        return end
+    if handles is None:
+        return start + (end - start) * (elapsed / duration)
+
+    right_x, right_y, left_x, left_y = handles
+
+    def cubic(t, a, b, c, d):
+        u = 1 - t
+        return u**3 * a + 3*u*u*t * b + 3*u*t*t * c + t**3 * d
+
+    # Native time and value share a Bézier parameter. Invert time before reading value.
+    low, high = 0., 1.
+    for _ in range(48):
+        t = (low + high) * .5
+        if cubic(t, 0, right_x, duration + left_x, duration) < elapsed:
+            low = t
+        else:
+            high = t
+    return cubic((low + high) * .5, start, start + right_y, end + left_y, end)
+
+
 def make_slow_camera_drift_keyframes(
     seg_dur_sec=None,
     start_scale=1.0,
@@ -166,7 +219,7 @@ def make_slow_camera_drift_keyframes(
     end_y=0.0,
     duration_us=None,
 ):
-    """Native two-endpoint motion. Legacy easing arguments are accepted."""
+    """Native two-endpoint motion, using handles relative to each local endpoint."""
     if (seg_dur_sec is None) == (duration_us is None):
         raise ValueError("provide exactly one of seg_dur_sec or duration_us")
     if duration_us is None:
@@ -179,14 +232,17 @@ def make_slow_camera_drift_keyframes(
     start_y, end_y = map(_finite, (start_y, end_y))
     check_camera_coverage(start_scale, start_scale, start_x, start_y)
     check_camera_coverage(end_scale, end_scale, end_x, end_y)
-    if easing == "cubic_bezier":
-        x1, y1, x2, y2 = map(_finite, bezier)
-        if not all(0 <= v <= 1 for v in (x1, y1, x2, y2)):
-            raise ValueError("Bezier controls must be within the unit square")
-    elif easing not in ("linear", "ease_in_out", "ease_in", "ease_out", "sine"):
-        raise ValueError("unsupported camera easing")
+    controls = camera_curve_handles(duration_us, easing, bezier)
+
     def endpoints(prop, start, end):
-        return make_keyframe_channel(prop, [(0, start), (duration_us, end)], duration_us)
+        channel = make_keyframe_channel(prop, [(0, start), (duration_us, end)], duration_us)
+        if controls is not None:
+            right_x, right_y, left_x, left_y = controls
+            a, b = channel["keyframe_list"]
+            a["curveType"] = b["curveType"] = "FreeCurveInOut"
+            a["right_control"] = {"x": right_x, "y": (end - start) * right_y}
+            b["left_control"] = {"x": left_x, "y": (end - start) * left_y}
+        return channel
 
     result = [endpoints(prop, start_scale, end_scale) for prop in ("KFTypeScaleX", "KFTypeScaleY")]
     if start_x or end_x:
@@ -194,6 +250,41 @@ def make_slow_camera_drift_keyframes(
     if start_y or end_y:
         result.append(endpoints("KFTypePositionY", start_y, end_y))
     return result
+
+
+def shot_camera_parameters(camera, *, fit_x=1., fit_y=1.):
+    """Resolve absolute start/end states once for plan validation, cuts and writing."""
+    mode = camera["mode"]
+    defaults = {"static": (1., 1.), "cut_in": (1.12, 1.12), "push_in": (1., 1.08),
+                "pull_out": (1.10, 1.), "side_shift": (1.24, 1.24)}
+    default_start, default_end = defaults[mode]
+    if "scale" in camera and ("start_scale" in camera or "end_scale" in camera):
+        raise ValueError("scale 与 start_scale/end_scale 只能选一种写法")
+    if mode in ("static", "cut_in", "side_shift"):
+        scale = camera.get("scale", camera.get("start_scale", camera.get("end_scale", default_start)))
+        default_start = default_end = scale
+    start = camera.get("start_scale", camera.get("scale", default_start))
+    end = camera.get("end_scale", camera.get("scale", default_end))
+    sx, sy = camera.get("start_x", 0.), camera.get("start_y", 0.)
+    default_x = .20 if mode == "side_shift" and "end_y" not in camera else sx
+    ex, ey = camera.get("end_x", default_x), camera.get("end_y", sy)
+    check_camera_coverage(start, start, sx, sy, fit_x=fit_x, fit_y=fit_y)
+    check_camera_coverage(end, end, ex, ey, fit_x=fit_x, fit_y=fit_y)
+    if mode in ("static", "cut_in") and (start, sx, sy) != (end, ex, ey):
+        raise ValueError("static/cut_in 须保持恒定构图")
+    if (mode == "push_in" and end <= start) or (mode == "pull_out" and end >= start):
+        raise ValueError("缓推须放大，缓拉须缩小")
+    if mode == "side_shift" and (sx, sy) == (ex, ey):
+        raise ValueError("side_shift 须有位置变化")
+    return dict(start_scale=start, end_scale=end, start_x=sx, end_x=ex,
+                start_y=sy, end_y=ey, easing=camera.get("curve", "linear"))
+
+
+def source_camera_parameters(camera, geometry):
+    """Apply the original source-camera defaults relative to the cover geometry."""
+    return dict(start_scale=geometry["scale"], end_scale=1.1 * geometry["scale"],
+                start_x=geometry["x"], end_x=geometry["x"],
+                start_y=geometry["y"], end_y=geometry["y"]) | camera
 
 
 def apply_camera_framing(seg, *, scale=1.0, x=0.0, y=0.0):

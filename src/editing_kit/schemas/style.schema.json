@@ -17,7 +17,7 @@
   },
   "oneOf": [
     {
-      "properties": {"strategy": {"enum": ["montage_canvas"]}},
+      "properties": {"strategy": {"enum": ["montage_canvas", "commercial_px"]}},
       "required": ["formats", "body_font", "headline_font", "body_color", "accent_color", "shadow_alpha"]
     },
     {"properties": {"strategy": {"enum": ["editorial_em", "talking_head_measured"]}}}

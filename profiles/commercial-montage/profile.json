@@ -1,5 +1,8 @@
 {
   "profile_id": "commercial-montage",
+  "editorial_rules": {
+    "pacing_mode": "auto"
+  },
   "sector": "商业卡点混剪",
   "client_style": "default-commercial",
   "canvas": {

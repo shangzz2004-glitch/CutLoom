@@ -1,5 +1,8 @@
 {
   "profile_id": "talking-head-vertical",
+  "editorial_rules": {
+    "pacing_mode": "auto"
+  },
   "sector": "课堂知识口播",
   "client_style": "talking-head-clean",
   "canvas": {

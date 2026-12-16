@@ -74,3 +74,9 @@ editing-kit kb-query --kb-dir metadata-kb --kind audio --json
 使用 `make_bg_fade_out_keyframes(6, start_alpha=.92, mid_alpha=.55, end_alpha=0.)` 写背后空镜透明度。省略中点用 `mid_alpha=None`。底层主轨保留原画面，依次叠背后空镜、同步的透明人物，再放托线与可改花字。除专用前景外，普通派生视频继续用静音画面所需的 H.264 8-bit yuv420p 规范。
 
 满 10 秒的成片在半开区间 [0, 10 秒) 至少安排一处花字、空镜、图解或明确镜头变化。将对应手段写入 EditPlan 的 layout，运行 qa-check。
+
+## 审方案时的双 Agent 制衡
+
+1. 发散端把基准 EditPlan 和目标句写入 `context`。每个段落给出成片微秒区间、保留镜头下标、画面描述，以及覆盖候选运镜范围的人物保护框。镜头绑定了 `shot_id` 时附完整 `shot_catalog`。用 `generate_proposals(context)` 起草，或填写至少两个包装、字框位置或运镜确有差异的提案。全片比案用 `scope: film` 覆盖所有句子。
+2. 将 `context` 与 `proposals` 存入同一份 JSON，运行 `editing-kit council-review proposals.json --profile 帐号ID --platform douyin --out record.json --json`。平台缺省时读取 Profile 的 `platform_targets`；Profile 未配置目标平台时，交付平台须显式传入。引擎越界需提案声明 `allow_native_fallback` 且账号允许 native 才能走原生替代。越过画布、压平台按钮或碰保护框会退回。
+3. 从 `final_decision.adjusted_params` 取出完整的 `packaging` 与 `decisions`，替换本次记录中基准计划的同名字段。检查 `rulings` 对照词锚、阅读时长和剪口原因。全部退回时参数为 null，CLI 仍保存记录，退出码为 1。离线调用 `replay_record(record)` 可用记录内的 Profile 快照逐案复算。保留 record 与编辑后的计划供导演审片。[可运行输入](../../tests/fixtures/council-review.json) · [定案样例](../../docs/examples/council-record.json)

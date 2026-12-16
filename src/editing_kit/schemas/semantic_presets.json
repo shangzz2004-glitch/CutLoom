@@ -1,0 +1,297 @@
+[
+  {
+    "preset_id": "cause",
+    "relation": "因果",
+    "intent": "在结果词起音时连起原因与结果。",
+    "primary_action": {
+      "action": "template",
+      "template_id": "causal_flow",
+      "engine_preference": "remotion",
+      "camera_cue": "push_in",
+      "native_animation": null
+    },
+    "anchor_rule": {
+      "strategy": "trigger_word",
+      "trigger_words": [
+        "所以",
+        "因此",
+        "导致"
+      ],
+      "on_miss": "sentence_start"
+    },
+    "breathing_rule": {
+      "shorter_than_us": 1200000,
+      "after_heavy": true,
+      "emotional_low": true
+    },
+    "min_duration_us": 2000000,
+    "fallback_action": {
+      "action": "native_emphasis",
+      "template_id": null,
+      "engine_preference": "native",
+      "camera_cue": "none",
+      "native_animation": "fade_in"
+    },
+    "forbidden": [
+      "禁止把原因和结果的箭头倒置。"
+    ]
+  },
+  {
+    "preset_id": "turn",
+    "relation": "转折",
+    "intent": "在改口或预期落空处切近人物，强调新判断。",
+    "primary_action": {
+      "action": "native_emphasis",
+      "template_id": null,
+      "engine_preference": "native",
+      "camera_cue": "cut_in",
+      "native_animation": "zoom_in"
+    },
+    "anchor_rule": {
+      "strategy": "split_on_contrast_word",
+      "trigger_words": [
+        "但是",
+        "但",
+        "然而",
+        "却"
+      ],
+      "on_miss": "sentence_start"
+    },
+    "breathing_rule": {
+      "shorter_than_us": 1200000,
+      "after_heavy": true,
+      "emotional_low": true
+    },
+    "min_duration_us": 1200000,
+    "fallback_action": {
+      "action": "leave_blank",
+      "template_id": null,
+      "engine_preference": null,
+      "camera_cue": "none",
+      "native_animation": null
+    },
+    "forbidden": [
+      "禁止在转折词之前抢切。"
+    ]
+  },
+  {
+    "preset_id": "escalation",
+    "relation": "递进",
+    "intent": "新一层结论比前句更强，在加重词上开始缓推。",
+    "primary_action": {
+      "action": "native_emphasis",
+      "template_id": null,
+      "engine_preference": "native",
+      "camera_cue": "push_in",
+      "native_animation": "fade_in"
+    },
+    "anchor_rule": {
+      "strategy": "trigger_word",
+      "trigger_words": [
+        "更重要的是",
+        "甚至",
+        "更"
+      ],
+      "on_miss": "sentence_start"
+    },
+    "breathing_rule": {
+      "shorter_than_us": 1200000,
+      "after_heavy": true,
+      "emotional_low": true
+    },
+    "min_duration_us": 1200000,
+    "fallback_action": {
+      "action": "leave_blank",
+      "template_id": null,
+      "engine_preference": null,
+      "camera_cue": "none",
+      "native_animation": null
+    },
+    "forbidden": [
+      "禁止每个修饰词都重复推近。"
+    ]
+  },
+  {
+    "preset_id": "contrast",
+    "relation": "对比",
+    "intent": "两种判断同屏对照，在第二项起音时揭示差异。",
+    "primary_action": {
+      "action": "template",
+      "template_id": "dual_compare",
+      "engine_preference": "remotion",
+      "camera_cue": "cut_in",
+      "native_animation": null
+    },
+    "anchor_rule": {
+      "strategy": "split_on_contrast_word",
+      "trigger_words": [
+        "而是",
+        "相比",
+        "反而",
+        "而"
+      ],
+      "on_miss": "sentence_start"
+    },
+    "breathing_rule": {
+      "shorter_than_us": 1200000,
+      "after_heavy": true,
+      "emotional_low": true
+    },
+    "min_duration_us": 2200000,
+    "fallback_action": {
+      "action": "native_emphasis",
+      "template_id": null,
+      "engine_preference": "native",
+      "camera_cue": "none",
+      "native_animation": "fade_in"
+    },
+    "forbidden": [
+      "禁止用不同单位或刻度制造差异。"
+    ]
+  },
+  {
+    "preset_id": "parallel",
+    "relation": "并列",
+    "intent": "同层级的独立要点依次出现，维持相同视觉权重。",
+    "primary_action": {
+      "action": "template",
+      "template_id": "parallel_stack",
+      "engine_preference": "remotion",
+      "camera_cue": "none",
+      "native_animation": null
+    },
+    "anchor_rule": {
+      "strategy": "trigger_word",
+      "trigger_words": [
+        "其次",
+        "另外",
+        "同时"
+      ],
+      "on_miss": "sentence_start"
+    },
+    "breathing_rule": {
+      "shorter_than_us": 1200000,
+      "after_heavy": true,
+      "emotional_low": true
+    },
+    "min_duration_us": 2000000,
+    "fallback_action": {
+      "action": "native_emphasis",
+      "template_id": null,
+      "engine_preference": "native",
+      "camera_cue": "none",
+      "native_animation": "fade_in"
+    },
+    "forbidden": [
+      "禁止用箭头暗示并列项存在因果。"
+    ]
+  },
+  {
+    "preset_id": "overview",
+    "relation": "总分",
+    "intent": "由总论展开分项，缓拉为分项标注让位。",
+    "primary_action": {
+      "action": "template",
+      "template_id": "vector_callout",
+      "engine_preference": "remotion",
+      "camera_cue": "pull_out",
+      "native_animation": null
+    },
+    "anchor_rule": {
+      "strategy": "trigger_word",
+      "trigger_words": [
+        "首先",
+        "第一",
+        "分别"
+      ],
+      "on_miss": "sentence_start"
+    },
+    "breathing_rule": {
+      "shorter_than_us": 1200000,
+      "after_heavy": true,
+      "emotional_low": true
+    },
+    "min_duration_us": 2400000,
+    "fallback_action": {
+      "action": "native_emphasis",
+      "template_id": null,
+      "engine_preference": "native",
+      "camera_cue": "none",
+      "native_animation": "fade_in"
+    },
+    "forbidden": [
+      "禁止在总论讲完前同时铺满所有分项。"
+    ]
+  },
+  {
+    "preset_id": "continuity",
+    "relation": "承接",
+    "intent": "句意自然延续，保持上句构图并留出气口。",
+    "primary_action": {
+      "action": "leave_blank",
+      "template_id": null,
+      "engine_preference": null,
+      "camera_cue": "none",
+      "native_animation": null
+    },
+    "anchor_rule": {
+      "strategy": "sentence_start",
+      "trigger_words": [],
+      "on_miss": "sentence_start"
+    },
+    "breathing_rule": {
+      "shorter_than_us": 1200000,
+      "after_heavy": true,
+      "emotional_low": true
+    },
+    "min_duration_us": 1200000,
+    "fallback_action": {
+      "action": "leave_blank",
+      "template_id": null,
+      "engine_preference": null,
+      "camera_cue": "none",
+      "native_animation": null
+    },
+    "forbidden": [
+      "禁止突然全屏硬切或强转场。"
+    ]
+  },
+  {
+    "preset_id": "evidence",
+    "relation": "举证",
+    "intent": "在引述原文、数据或实例时露出相应证据。",
+    "primary_action": {
+      "action": "template",
+      "template_id": "evidence_cutaway",
+      "engine_preference": "remotion",
+      "camera_cue": "none",
+      "native_animation": null
+    },
+    "anchor_rule": {
+      "strategy": "trigger_word",
+      "trigger_words": [
+        "例如",
+        "比如",
+        "数据显示",
+        "原文"
+      ],
+      "on_miss": "sentence_start"
+    },
+    "breathing_rule": {
+      "shorter_than_us": 1200000,
+      "after_heavy": true,
+      "emotional_low": true
+    },
+    "min_duration_us": 2400000,
+    "fallback_action": {
+      "action": "native_emphasis",
+      "template_id": null,
+      "engine_preference": "native",
+      "camera_cue": "none",
+      "native_animation": "fade_in"
+    },
+    "forbidden": [
+      "禁止编造证据、来源或引文。"
+    ]
+  }
+]

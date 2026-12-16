@@ -41,24 +41,32 @@ class LocalAdapter:
         )
         return match[1] if match else None
 
+    def version_commands(self):
+        return (self.version_args,)
+
+    def version_detail(self, path, version, args, output):
+        return output[:400]
+
     def probe(self) -> ProbeResult:
         path = executable(self.name)
         version = None
         detail = "在 PATH、项目和本地 npm 缓存中未找到 CLI"
         if path:
-            try:
-                run = subprocess.run(
-                    [path, *self.version_args],
-                    capture_output=True,
-                    text=True,
-                    timeout=10,
-                )
+            for args in self.version_commands():
+                try:
+                    run = subprocess.run(
+                        [path, *args], capture_output=True, text=True, timeout=10,
+                    )
+                except (OSError, subprocess.TimeoutExpired) as exc:
+                    detail = str(exc)
+                    continue
                 output = (run.stdout + "\n" + run.stderr).strip()
+                detail = output[:400] or f"版本探测退出码 {run.returncode}"
                 if run.returncode == 0:
                     version = self.parse_version(output)
-                detail = output[:400] or f"版本探测退出码 {run.returncode}"
-            except (OSError, subprocess.TimeoutExpired) as exc:
-                detail = str(exc)
+                    if version:
+                        detail = self.version_detail(path, version, args, output)
+                        break
         return ProbeResult(
             engine=self.name,
             available=version is not None,

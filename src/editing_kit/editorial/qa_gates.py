@@ -3,6 +3,10 @@
 import math
 import struct
 import wave
+from . import hard_cuts, safe_zones
+from .profiles import profile_rules
+from .validation import load_json
+from ..paths import local_path
 from ..media.visual_timeline import opening_density
 from fractions import Fraction
 from itertools import groupby
@@ -17,18 +21,28 @@ OPENING_LAYOUTS = ("花字", "空镜", "底片", "硬切景别", "景别硬切",
                    "破题横幅", "分栏", "overlay_visual", "push_in", "camera_drift", "kinetic_subtitle", "图解")
 
 
-def check_plan_pacing_qa(plan, *, max_static_sec=6.0, max_consecutive_plain_sentences=None):
+def check_plan_pacing_qa(plan, *, max_static_sec=None, max_consecutive_plain_sentences=None, platform=None, assets_path=None, rules=None):
     """With no declared pace, enforce the sentence cap only if explicitly requested."""
+    if rules is None:
+        rules = profile_rules(plan.get("profile"))
+    targets = safe_zones.platform_targets(platform, rules)
+    if max_static_sec is None:
+        max_static_sec = rules.get("max_static_sec", 6.0)
+    if max_consecutive_plain_sentences is None:
+        max_consecutive_plain_sentences = rules.get("max_plain_sentences")
     explicit_limit = max_consecutive_plain_sentences is not None
     limit = max_consecutive_plain_sentences if explicit_limit else 4
     if not math.isfinite(max_static_sec) or max_static_sec < 0 or limit < 0:
         raise ValueError("静止时长与连续句数阈值须为非负有限值")
-    pace = plan.get("editorial_tone", {}).get("pacing")
+    tone = plan.get("editorial_tone", {})
+    pace = hard_cuts.pacing(tone, rules)
     duration = plan["output_duration_us"]
     intervals, covered, issues = [], set(), []
     opening_hook = False
     packaging_spans = []
     for index, pack in enumerate(plan["packaging"]):
+        if not pack.get("visible", True):
+            continue
         start, end = pack["start_us"], pack["end_us"]
         if end <= start or end - start < pack.get("reading_us", 0):
             issues.append(dict(code="reading_duration", severity="error", index=index,
@@ -48,7 +62,7 @@ def check_plan_pacing_qa(plan, *, max_static_sec=6.0, max_consecutive_plain_sent
     if duration >= 10_000_000 and not opening_hook and not issues:
         issues.append(dict(code="opening_hook", severity="error", start_us=0, end_us=10_000_000,
                            reason="请在前 10 秒安排花字、空镜、图解底片或明确的主轨景别变化"))
-    if plan.get("profile") == "editorial-landscape" and not any(i["code"] == "reading_duration" for i in issues):
+    if rules.get("opening_density_gate") and not any(i["code"] == "reading_duration" for i in issues):
         for code, start, end, reason in opening_density(duration, packaging_spans):
             issues.append(dict(code=code, severity="error", start_us=start, end_us=end, reason=reason))
     if pace == "tight" or (pace is None and explicit_limit):
@@ -66,6 +80,14 @@ def check_plan_pacing_qa(plan, *, max_static_sec=6.0, max_consecutive_plain_sent
                 issues.append(dict(code="static_gap", severity="error", start_us=cursor,
                                    end_us=start, reason=f"无有效包装区间超过 {max_static_sec:g} 秒"))
             cursor = max(cursor, end)
+    check_cuts = hard_cuts.enabled(tone, rules)
+    assets = {}
+    if (targets or check_cuts) and assets_path is not None and assets_path.is_file():
+        assets = load_json(assets_path)
+    issues.extend(safe_zones.plan_safe_zone_issues(plan, targets, assets.get("motion")))
+    if check_cuts:
+        base = local_path(assets.get("base_dir", "."), assets_path.parent) if assets else None
+        issues.extend(hard_cuts.plan_cut_issues(plan, assets.get("sources"), base_dir=base))
     return dict(ok=not issues, issues=issues)
 
 

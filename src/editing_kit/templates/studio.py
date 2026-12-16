@@ -6,6 +6,7 @@ import os
 import tempfile
 from pathlib import Path
 
+from ..editorial.safe_zones import PLATFORMS, platform_targets
 from ..editorial.profiles import load_profile
 from ..editorial.validation import load_json, load_schema, schema_errors
 from ..motion.cue_driver import bind_cues, frame_schedule, reading_frames
@@ -81,7 +82,7 @@ def remotion_props(template_id, props, profile, cues=None, *, theme=DEFAULT_THEM
     }
 
 
-def studio_html(template_id, props, profile, cues=None, *, theme=DEFAULT_THEME):
+def studio_html(template_id, props, profile, cues=None, *, theme=DEFAULT_THEME, platform=None):
     initial = remotion_props(template_id, props, profile, cues, theme=theme)
     variants = {}
     for name in CASES:
@@ -98,12 +99,19 @@ def studio_html(template_id, props, profile, cues=None, *, theme=DEFAULT_THEME):
         separators=(",", ":"),
     ).replace("<", "\\u003c")
     page = (HERE / "studio.html").read_text(encoding="utf-8")
+    targets = platform_targets(platform, profile.get("editorial_rules", {}))
+    default = targets[0] if targets else ""
+    options = "".join(
+        f'<option value="{key}"{" selected" if key == default else ""}>{config["label"]}</option>'
+        for key, config in PLATFORMS.items()
+    )
     spatial_script = (HERE / "spatial.js").read_text() if template_id in SPATIAL else ""
     script = (
-        spring_javascript() + "\n" + spatial_script + "\n" + (HERE / "studio.js").read_text(encoding="utf-8")
+        f"const platformGuides = {json.dumps(PLATFORMS)};\n" + spring_javascript() + "\n" + spatial_script + "\n" + (HERE / "studio.js").read_text(encoding="utf-8")
     )
     return (
         page.replace("{{TITLE}}", html.escape(template_id))
+        .replace("{{PLATFORM_OPTIONS}}", options)
         .replace("{{THEMES}}", "".join(
             f'<option value="{key}">{label} · {key}</option>' for key, label in THEMES.items()
         ))
@@ -132,12 +140,12 @@ def publish_files(directory, files):
             raise
 
 
-def write_studio(template_id, identifier, out, props_file=None, cues_file=None, *, theme=DEFAULT_THEME):
+def write_studio(template_id, identifier, out, props_file=None, cues_file=None, *, theme=DEFAULT_THEME, platform=None):
     props = (
         load_json(props_file) if props_file is not None else EXAMPLES.get(template_id)
     )
     cues = load_json(cues_file) if cues_file is not None else None
-    page = studio_html(template_id, props, read_profile(identifier), cues, theme=theme)
+    page = studio_html(template_id, props, read_profile(identifier), cues, theme=theme, platform=platform)
     out = Path(out)
     publish_files(out.parent, {out.name: page})
     return {"ok": True, "template_id": template_id, "output": str(out.resolve())}

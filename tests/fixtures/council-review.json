@@ -1,0 +1,177 @@
+{
+  "context": {
+    "scope": "paragraph",
+    "plan": {
+      "mode": "director",
+      "profile": "commercial-montage",
+      "canvas": {
+        "width": 1080,
+        "height": 1920
+      },
+      "fps": 25,
+      "output_duration_us": 5200000,
+      "words": [
+        {
+          "word_id": "w1",
+          "text": "示例甲。",
+          "source_id": "interview",
+          "start_us": 0,
+          "end_us": 1120000
+        },
+        {
+          "word_id": "w2",
+          "text": "而现在，示例乙。",
+          "source_id": "interview",
+          "start_us": 1360000,
+          "end_us": 5080000
+        }
+      ],
+      "sentences": [
+        {
+          "sentence_id": "setup",
+          "group_id": "answer",
+          "word_ids": [
+            "w1"
+          ],
+          "relation_to_prev": null,
+          "level": "narrative",
+          "protected_spans": []
+        },
+        {
+          "sentence_id": "turn",
+          "group_id": "answer",
+          "word_ids": [
+            "w2"
+          ],
+          "relation_to_prev": "对比",
+          "level": "point",
+          "protected_spans": [
+            [
+              "w2"
+            ]
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "source_id": "interview",
+          "start_us": 0,
+          "end_us": 1200000,
+          "action": "keep",
+          "reason": "保留受访者完整回答",
+          "evidence": {
+            "word_ids": [
+              "w1"
+            ]
+          }
+        },
+        {
+          "source_id": "interview",
+          "start_us": 1200000,
+          "end_us": 5200000,
+          "action": "keep",
+          "reason": "保留受访者完整回答",
+          "evidence": {
+            "word_ids": [
+              "w2"
+            ]
+          }
+        }
+      ],
+      "packaging": []
+    },
+    "segments": [
+      {
+        "sentence_id": "turn",
+        "decision_index": 1,
+        "start_us": 1200000,
+        "end_us": 5200000,
+        "visual_context": "受访者居中，回答转向学习过程，肩线下方有空位。",
+        "person_protection": [
+          {
+            "x": 0.26,
+            "y": 0.12,
+            "width": 0.5,
+            "height": 0.45
+          }
+        ]
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "proposal_id": "edge-card",
+      "strategy": "visual_metaphor",
+      "rationale": "在“而现在”的起音处呈现今昔差异。",
+      "creative_intent": "让观众记住评价方式的改变。",
+      "packaging": [
+        {
+          "sentence_id": "turn",
+          "layout": "dual_compare",
+          "engine": "openfilm",
+          "allow_native_fallback": false
+        }
+      ],
+      "camera": [],
+      "text_box": {
+        "x": 0.86,
+        "y": 0.65,
+        "width": 0.12,
+        "height": 0.08
+      },
+      "estimated_reading_us": 1200000
+    },
+    {
+      "proposal_id": "two-columns",
+      "strategy": "conservative_preset",
+      "rationale": "在“而现在”的起音处呈现今昔差异。",
+      "creative_intent": "让观众记住评价方式的改变。",
+      "packaging": [
+        {
+          "sentence_id": "turn",
+          "layout": "dual_compare",
+          "engine": "remotion",
+          "allow_native_fallback": true
+        }
+      ],
+      "camera": [],
+      "text_box": {
+        "x": 0.12,
+        "y": 0.65,
+        "width": 0.62,
+        "height": 0.08
+      },
+      "estimated_reading_us": 1200000
+    },
+    {
+      "proposal_id": "face-and-line",
+      "strategy": "camera_and_rhythm",
+      "rationale": "在“而现在”的起音处呈现今昔差异。",
+      "creative_intent": "让观众记住评价方式的改变。",
+      "packaging": [
+        {
+          "sentence_id": "turn",
+          "layout": "kinetic_subtitle",
+          "engine": "native",
+          "allow_native_fallback": false
+        }
+      ],
+      "camera": [
+        {
+          "decision_index": 1,
+          "params": {
+            "mode": "push_in",
+            "curve": "ease_in_out"
+          }
+        }
+      ],
+      "text_box": {
+        "x": 0.12,
+        "y": 0.65,
+        "width": 0.62,
+        "height": 0.08
+      },
+      "estimated_reading_us": 1200000
+    }
+  ]
+}

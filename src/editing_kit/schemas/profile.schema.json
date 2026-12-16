@@ -242,6 +242,45 @@
     },
     "motion_tokens": {
       "$ref": "motion_tokens.schema.json"
+    },
+    "editorial_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "opening_density_gate": {
+          "type": "boolean"
+        },
+        "pacing_mode": {
+          "enum": [
+            "tight",
+            "breathing",
+            "auto"
+          ]
+        },
+        "forbid_same_frame_hard_cut": {
+          "type": "boolean"
+        },
+        "max_static_sec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_plain_sentences": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "platform_targets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "douyin",
+              "xiaohongshu",
+              "channels",
+              "landscape_standard"
+            ]
+          }
+        }
+      }
     }
   }
 }

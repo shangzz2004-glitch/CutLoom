@@ -7,6 +7,8 @@ import re
 import unicodedata
 from pathlib import Path
 
+from ..media.timing import frame_time, shot_stop, source_endpoints, source_range
+
 SCHEMAS = Path(__file__).resolve().parents[1] / "schemas"
 
 
@@ -49,7 +51,8 @@ def schema_errors(value, schema, path="$", root=None):
         ref = schema["$ref"]
         filename, _, fragment = ref.partition("#")
         if filename:
-            if filename not in {"motion_tokens.schema.json", "diagram_template.schema.json"}:
+            if filename not in {"motion_tokens.schema.json", "diagram_template.schema.json",
+                                "edit_plan.schema.json", "shot_catalog.schema.json", "profile.schema.json"}:
                 raise ValueError("仅支持内置 Schema 的离线引用。")
             root = target = load_schema(filename.removesuffix(".schema.json"))
         if fragment and not fragment.startswith("/"):
@@ -65,8 +68,9 @@ def schema_errors(value, schema, path="$", root=None):
         return [f"{path} 请使用 {' / '.join(types)} 类型。"]
     if "enum" in schema and value not in schema["enum"]:
         errors.append(f"{path} 请选择 {schema['enum']} 中的一个值。")
-    if "if" in schema and not schema_errors(value, schema["if"], path, root):
-        errors.extend(schema_errors(value, schema.get("then", True), path, root))
+    if "if" in schema:
+        branch = "else" if schema_errors(value, schema["if"], path, root) else "then"
+        errors.extend(schema_errors(value, schema.get(branch, True), path, root))
     for branch in schema.get("allOf", []):
         errors.extend(schema_errors(value, branch, path, root))
     for key in ("oneOf", "anyOf"):
@@ -131,6 +135,61 @@ def _spoken_text(text):
     )
 
 
+def word_timeline(plan, errors):
+    """Project source words to the same output clock used by EditPlan anchors."""
+    fps = plan["fps"]
+    tolerance = math.ceil(500_000 / fps)
+    multisource = len({w["source_id"] for w in plan["words"]}) > 1
+    keeps = {}
+    elapsed = 0.0
+    for d in plan["decisions"]:
+        if d["action"] == "keep":
+            target = frame_time(elapsed, fps)
+            elapsed = shot_stop(elapsed, d["start_us"], d["end_us"], 1)
+            high = None
+            if d.get("reverse"):
+                duration = frame_time(elapsed, fps) - target
+                high, _ = source_endpoints(source_range(d["start_us"], duration), True)
+            keeps.setdefault(d["source_id"], []).append((d["start_us"], d["end_us"], target, high))
+    word_times = {}
+    speech_intervals = []
+    source_words = {}
+    for i, w in enumerate(plan["words"]):
+        wid = w["word_id"]
+        source_words.setdefault(w["source_id"], []).append(w["text"])
+        evidence = w.get("output_range")
+        # Map even partially kept words to output time. Anchor evidence for a
+        # multi-source plan still requires its explicit output_range below.
+        mapped = None
+        for a, b, t, reverse_origin in keeps.get(w["source_id"], []):
+            left, right = max(a, w["start_us"]), min(b, w["end_us"])
+            if left < right:
+                output = ((t + left - a, t + right - a) if reverse_origin is None else
+                          (t + reverse_origin - right, t + reverse_origin - left))
+                speech_intervals.append(output)
+                if left == w["start_us"] and right == w["end_us"]:
+                    mapped = output
+        if evidence is not None:
+            interval_us = (evidence["start_us"], evidence["end_us"])
+            if not 0 <= interval_us[0] < interval_us[1] <= plan["output_duration_us"]:
+                errors.append(f"$.words[{i}].output_range {wid} 的成片证据区间越界。")
+            if mapped and any(
+                abs(x - y) > tolerance for x, y in zip(interval_us, mapped)
+            ):
+                errors.append(
+                    f"$.words[{i}].output_range {wid} 与保留镜头映射 {mapped} 不符。"
+                )
+            if mapped is None and w["source_id"] in keeps:
+                errors.append(f"$.words[{i}].output_range {wid} 未落在保留镜头内。")
+            word_times[wid] = mapped or interval_us
+            if mapped is None:
+                speech_intervals.append(interval_us)
+        elif not multisource and mapped:
+            word_times[wid] = mapped
+
+    return word_times, speech_intervals, source_words, keeps
+
+
 def plan_errors(plan):
     errors = schema_errors(plan, load_schema("edit_plan"))
     if errors:
@@ -155,9 +214,31 @@ def plan_errors(plan):
             errors.append(f"{path}.word_id 请使用唯一词 ID。")
         words[w["word_id"]] = w
 
+    from ..jianying.keyframes import shot_camera_parameters
+    from .transitions import transition_material
+
+    last_keep = next((d for d in reversed(plan["decisions"]) if d["action"] == "keep"), None)
     for i, d in enumerate(plan["decisions"]):
         path = f"$.decisions[{i}]"
         interval(d, path, ("decisions", d["source_id"]))
+        if "native_transition" in d and (d["action"] != "keep" or d is last_keep
+                                        or transition_material(d["native_transition"]) is None):
+            errors.append(f"{path}.native_transition 须将目录中的原生转场绑定至有后续镜头的保留段末尾。")
+        if "shot_id" in d and d["action"] != "keep":
+            errors.append(f"{path}.shot_id 仅用于保留镜头。")
+        if "camera" in d:
+            if d["action"] != "keep":
+                errors.append(f"{path}.camera 仅用于保留镜头。")
+            try:
+                shot_camera_parameters(d["camera"])
+            except ValueError as exc:
+                errors.append(f"{path}.camera {exc}")
+            wid = d["camera"].get("trigger_word_id")
+            if wid is not None:
+                word = words.get(wid)
+                if (not word or word["source_id"] != d["source_id"]
+                        or not d["start_us"] <= word["start_us"] < d["end_us"]):
+                    errors.append(f"{path}.camera.trigger_word_id 须引用在该保留段内起音的同源词。")
         evidence = d["evidence"]
         if "word_ids" in evidence:
             for wid in evidence["word_ids"]:
@@ -212,53 +293,8 @@ def plan_errors(plan):
                     errors.append(
                         f"{path}.protected_spans 请收窄触及必保词 {wid} 的删口。"
                     )
-    fps = plan["fps"]
-    tolerance = math.ceil(500_000 / fps)
-    multisource = len({w["source_id"] for w in words.values()}) > 1
-    keeps = {}
-    elapsed = 0
-    for d in plan["decisions"]:
-        if d["action"] == "keep":
-            frame = math.floor(elapsed * fps / 1e6 + 0.5)
-            target = math.floor(frame * 1e6 / fps + 0.5)
-            keeps.setdefault(d["source_id"], []).append(
-                (d["start_us"], d["end_us"], target)
-            )
-            elapsed += d["end_us"] - d["start_us"]
-    word_times = {}
-    speech_intervals = []
-    source_words = {}
-    for i, w in enumerate(plan["words"]):
-        wid = w["word_id"]
-        source_words.setdefault(w["source_id"], []).append(w["text"])
-        evidence = w.get("output_range")
-        # Map even partially kept words to output time. Anchor evidence for a
-        # multi-source plan still requires its explicit output_range below.
-        mapped = None
-        for a, b, t in keeps.get(w["source_id"], []):
-            left, right = max(a, w["start_us"]), min(b, w["end_us"])
-            if left < right:
-                output = (t + left - a, t + right - a)
-                speech_intervals.append(output)
-                if left == w["start_us"] and right == w["end_us"]:
-                    mapped = output
-        if evidence is not None:
-            interval_us = (evidence["start_us"], evidence["end_us"])
-            if not 0 <= interval_us[0] < interval_us[1] <= plan["output_duration_us"]:
-                errors.append(f"$.words[{i}].output_range {wid} 的成片证据区间越界。")
-            if mapped and any(
-                abs(x - y) > tolerance for x, y in zip(interval_us, mapped)
-            ):
-                errors.append(
-                    f"$.words[{i}].output_range {wid} 与保留镜头映射 {mapped} 不符。"
-                )
-            if mapped is None and w["source_id"] in keeps:
-                errors.append(f"$.words[{i}].output_range {wid} 未落在保留镜头内。")
-            word_times[wid] = mapped or interval_us
-            if mapped is None:
-                speech_intervals.append(interval_us)
-        elif not multisource and mapped:
-            word_times[wid] = mapped
+    word_times, speech_intervals, source_words, keeps = word_timeline(plan, errors)
+    tolerance = math.ceil(500_000 / plan["fps"])
 
     catalog = {}
     for i, item in enumerate(plan.get("evidence_catalog", [])):

@@ -6,6 +6,7 @@ import uuid
 from pathlib import Path
 
 from ..media.safety import file_sha256
+from ..media.timing import frame_time as us
 
 
 def uid():
@@ -17,14 +18,6 @@ def _finite(x, name="value"):
     if not math.isfinite(x):
         raise ValueError(f"{name} must be finite")
     return x
-
-
-def us(sec, fps=25.0):
-    """Nearest video frame, half-up (not banker's rounding), then integer µs."""
-    sec, fps = _finite(sec, "sec"), _finite(fps, "fps")
-    if sec < 0 or fps <= 0:
-        raise ValueError("sec >= 0 and fps > 0 required")
-    return math.floor(math.floor(sec * fps + 0.5) * 1_000_000 / fps + 0.5)
 
 
 def _roots(stage_dir, final_draft_dir):

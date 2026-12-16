@@ -213,23 +213,25 @@ function drawCell(group, e, body, accent) {
     }
   });
 }
-function mountPlatformOverlay() {
-  const {width, height} = plan;
-  const overlay = svg(stage,"g",{id:"platform-overlay","pointer-events":"none",visibility:"hidden"});
-  function region(x, y, w, h, attrs) {
-    svg(overlay,"rect",{x:x*width,y:y*height,width:w*width,height:h*height,...attrs});
-  }
-  const yellow = {fill:"#ffd45a","fill-opacity":.22};
-  const safe = {fill:"none",stroke:"#64df91","stroke-dasharray":"12 9","stroke-width":3};
-  if (height > width) {
-    region(0,0,1,.08,{fill:"#ff80aa","fill-opacity":.22});
-    region(.84,.42,.16,.40,yellow);
-    region(0,.82,1,.18,yellow);
-    region(.06,.57,.74,.21,safe);
-  } else {
-    region(0,0,1,.05,yellow);
-    region(0,.95,1,.05,yellow);
-    region(.04,.06,.92,.88,safe);
+const platformSelect = byId("platform-target");
+const platformToggle = byId("platform-ui");
+platformToggle.checked = Boolean(platformSelect.value);
+function defaultPlatform() {
+  return plan.height > plan.width ? "douyin" : "landscape_standard";
+}
+function drawPlatformOverlay(overlay) {
+  overlay.replaceChildren();
+  const target = platformSelect.value || defaultPlatform();
+  const {aspect:[aw, ah], regions} = platformGuides[target];
+  byId("platform-aspect").textContent = platformToggle.checked && plan.width*ah !== plan.height*aw
+    ? `当前画布与该平台的 ${aw}:${ah} 画幅不符` : "";
+  for (const [name, [x, y, w, h]] of Object.entries(regions)) {
+    if (!w || !h) continue;
+    const attrs = name === "subtitle_band"
+      ? {fill:"none",stroke:"#64df91","stroke-dasharray":"12 9","stroke-width":3}
+      : {fill:name === "top_avoid" ? "#ff80aa" : "#ffd45a","fill-opacity":.22};
+    svg(overlay, "rect", {"data-region":name, x:x*plan.width, y:y*plan.height,
+      width:w*plan.width, height:h*plan.height, ...attrs});
   }
 }
 function mount() {
@@ -283,7 +285,7 @@ function mount() {
   const {x,y,w,h} = plan.safe_area;
   svg(stage,"rect",{id:"safe",x,y,width:w,height:h,fill:"none",stroke:"#ff504e",
     "stroke-dasharray":"12 9","stroke-width":3});
-  mountPlatformOverlay();
+  drawPlatformOverlay(svg(stage,"g",{id:"platform-overlay","pointer-events":"none",visibility:"hidden"}));
   byId("timeline").max = plan.frame_count-1;
 }
 function draw(frame) {
@@ -414,7 +416,15 @@ byId("next").onclick = ()=>{pause();draw(Math.floor(current)+1);};
 byId("timeline").oninput = event=>{pause();draw(Number(event.target.value));};
 byId("camera-rig").onchange = ()=>draw(current);
 byId("bounds").onchange = ()=>draw(current);
-byId("platform-ui").onchange = ()=>draw(current);
+platformSelect.onchange = ()=>{
+  platformToggle.checked = Boolean(platformSelect.value);
+  drawPlatformOverlay(byId("platform-overlay"));
+  draw(current);
+};
+platformToggle.onchange = ()=>{
+  platformSelect.value = platformToggle.checked ? (platformSelect.value || defaultPlatform()) : "";
+  platformSelect.onchange();
+};
 byId("checker").onchange = event=>document.body.classList.toggle("checker",event.target.checked);
 byId("copy").onclick = async()=>{
   const json = JSON.stringify({template_id:plan.template_id,props:plan.template_props,motion_tokens:tokens,theme},null,2);

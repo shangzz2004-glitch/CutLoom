@@ -194,6 +194,70 @@
                 }
               }
             ]
+          },
+          "shot_id": {"type": "string", "minLength": 1, "description": "绑定资产清单 shot_catalog 中的实拍主轨区间。"},
+          "camera": {
+            "description": "保留段的绝对剪映构图，优先于 framing 及素材运镜。固定镜头可用 scale，运动段的时间以成片方向为准。",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mode"],
+            "properties": {
+              "mode": {"enum": ["static", "cut_in", "push_in", "pull_out", "side_shift"]},
+              "scale": {"type": "number", "minimum": 1},
+              "start_scale": {"type": "number", "minimum": 1},
+              "end_scale": {"type": "number", "minimum": 1},
+              "start_x": {"type": "number"},
+              "end_x": {"type": "number"},
+              "start_y": {"type": "number"},
+              "end_y": {"type": "number"},
+              "curve": {"enum": ["linear", "ease_in", "ease_out", "ease_in_out"]},
+              "trigger_word_id": {"type": "string", "minLength": 1}
+            }
+          },
+          "framing": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "scale",
+              "x",
+              "y"
+            ],
+            "description": "该保留段的固定剪映构图，位置以中心为原点。",
+            "properties": {
+              "scale": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            }
+          },
+          "reverse": {
+            "type": "boolean",
+            "description": "倒放该保留镜头，源区间仍按从小到大填写。"
+          },
+          "native_transition": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "resource_id",
+              "duration_us"
+            ],
+            "description": "绑定至本保留段末尾、与下一段衔接的原生转场。资源 ID 取自内置转场目录。",
+            "properties": {
+              "resource_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "duration_us": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
           }
         }
       },
@@ -230,7 +294,8 @@
               "对比",
               "并列",
               "总分",
-              "承接"
+              "承接",
+              "举证"
             ]
           },
           "level": {
@@ -407,6 +472,17 @@
           "over_person": {
             "type": "boolean",
             "description": "片段叠于人像之上，需要真实透明贴层或原生对象。"
+          },
+          "text_box": {
+            "$ref": "#/properties/packaging/items/properties/person_protection/items",
+            "description": "可见文字的预排边界，左上原点，归一化 x/y/width/height。"
+          },
+          "visible": {
+            "type": "boolean"
+          },
+          "full_screen": {
+            "type": "boolean",
+            "description": "切点处该视觉包装是否完全不透明且铺满画布。"
           }
         },
         "oneOf": [

@@ -5,15 +5,19 @@ import json
 import math
 import re
 import struct
-from bisect import bisect_right
 from dataclasses import replace
 from decimal import Decimal
+from functools import lru_cache
 from itertools import groupby
 from statistics import median
 from pathlib import Path
 
-from ..editorial.profiles import load_profile
+from ..editorial import hard_cuts, safe_zones
+from ..editorial.profiles import load_profile, profile_rules
 from ..editorial.validation import load_json, load_schema, schema_errors
+from ..media.shot_handles import check_shot_bindings
+from ..media.opacity import fully_opaque
+from ..media.timing import last_frame_offset, source_endpoints
 from ..media.safety import (
     LEGACY,
     STRICT,
@@ -31,11 +35,10 @@ from ..media.person_matting import (BG_TRACK, FG_TRACK, verify_foreground_segmen
 from subprocess import SubprocessError
 from ..motion.contracts import physical_frame_count_ok
 from .keyframes import CAMERA_PROPERTIES, check_camera_coverage
+from .calibration import render_bounds, render_font_px, segment_state as _state
 from .native import REGISTRY
 from .typography import (
-    JY_EM_PX_PER_UNIT,
     default_px_per_unit,
-    font_glyph_ratio,
     rich_runs,
     native_text_extent,
     verify_font_glyphs,
@@ -152,45 +155,76 @@ def _role(t):
     return "flower" if t.get("type") == "text" else "other"
 
 
-def _value(ch, t, default):
-    ks = ch.get("keyframe_list", [])
-    if not ks:
-        return default
-    if t <= ks[0]["time_offset"]:
-        return ks[0]["values"][0]
-    right = bisect_right(ks, t, key=lambda row: row["time_offset"])
-    if right == len(ks):
-        return ks[-1]["values"][0]
-    a, b = ks[right - 1 : right + 1]
-    q = (t - a["time_offset"]) / (b["time_offset"] - a["time_offset"])
-    return a["values"][0] + q * (b["values"][0] - a["values"][0])
+def read_segment_bounds(segment, material, canvas, time_us, *, strategy=None, px_per_unit=None,
+                        resolve_font=Path):
+    """Read the unrotated text safety box or contained video rectangle at local time_us."""
+    width, height = canvas["width"], canvas["height"]
+    if "content" in material:
+        extent = native_text_extent(json.loads(material["content"]), strategy, width, height,
+                                    px_per_unit, resolve_font)
+    else:
+        fit = min(width / material["width"], height / material["height"])
+        extent = material["width"] * fit, material["height"] * fit
+    return render_bounds(_state(segment, time_us), width, height, extent)
 
 
-def _state(s, t):
-    c = s.get("clip") or {}
-    sc = c.get("scale", {})
-    tr = c.get("transform", {})
-    state = {
-        "KFTypePositionX": tr.get("x", 0),
-        "KFTypePositionY": tr.get("y", 0),
-        "KFTypeScaleX": sc.get("x", 1),
-        "KFTypeScaleY": sc.get("y", 1),
-        "KFTypeGlobalAlpha": c.get("alpha", 1),
-    }
-    for ch in s.get("common_keyframes", []):
-        prop = ch.get("property_type")
-        if prop in state:
-            state[prop] = _value(ch, t, state[prop])
-    return [
-        state[k]
-        for k in (
-            "KFTypePositionX",
-            "KFTypePositionY",
-            "KFTypeScaleX",
-            "KFTypeScaleY",
-            "KFTypeGlobalAlpha",
-        )
-    ]
+def _draft_cut_issues(draft, main, resolve):
+    """Inspect the two displayed shots and the compositing state at their shared cut."""
+    mats = draft["materials"]
+    videos = {m["id"]: m for m in mats["videos"]}
+    shots = visual.active(main)
+    paths = {mid: resolve(videos[mid]["path"]) for mid in {s["material_id"] for s in shots}}
+    transitions = {m["id"] for m in mats.get("transitions", []) if m.get("duration", 0) > 0}
+    masks = {m["id"] for m in mats.get("masks", [])}
+    canvas = draft["canvas_config"]
+    width, height = canvas["width"], canvas["height"]
+    overlays = []
+    free_order = draft.get("free_render_index_mode_on", False)
+    tracks = draft["tracks"] if free_order else draft["tracks"][draft["tracks"].index(main)+1:]
+    opaque = lru_cache(maxsize=None)(fully_opaque)
+    for track in tracks:
+        if track is main:
+            continue
+        name = track.get("name", "")
+        if track["type"] != "video" or name in (visual.ATM, visual.PIP, visual.RIM, FG_TRACK, BG_TRACK, "古金托线"):
+            continue
+        for seg in visual.active(track):
+            material = videos[seg["material_id"]]
+            if (masks.intersection(seg.get("extra_material_refs", []))
+                    or (seg.get("clip") or {}).get("rotation", 0)):
+                continue
+            sw, sh = material.get("width", 0), material.get("height", 0)
+            if sw <= 0 or sh <= 0:
+                continue
+            fit = min(width / sw, height / sh)
+            overlays.append((*_interval(seg), seg, fit*sw/width, fit*sh/height))
+
+    def covered(cut, incoming):
+        for start, stop, seg, w, h in overlays:
+            if free_order and seg.get("render_index", 0) <= incoming.get("render_index", 0):
+                continue
+            if start <= cut < stop:
+                x, y, sx, sy, alpha = _state(seg, cut-start)
+                if (alpha >= 1 and w*sx >= 1+abs(x)-1e-9 and h*sy >= 1+abs(y)-1e-9
+                        and opaque(resolve(videos[seg["material_id"]]["path"]))):
+                    return True
+        return False
+
+    for prev, nxt in zip(shots, shots[1:]):
+        cut = _interval(nxt)[0]
+        if cut != _interval(prev)[1] or paths[prev["material_id"]] != paths[nxt["material_id"]]:
+            continue
+        # A native transition attached to the outgoing segment covers its end only.
+        if transitions.intersection(prev.get("extra_material_refs", [])):
+            continue
+        _, exit_ = source_endpoints(prev["source_timerange"], prev.get("reverse", False))
+        entry, _ = source_endpoints(nxt["source_timerange"], nxt.get("reverse", False))
+        jump = entry - exit_
+        before = _state(prev, last_frame_offset(prev["target_timerange"]["duration"], draft.get("fps", 25)))
+        after = _state(nxt, 0)
+        issue = hard_cuts.cut_issue(cut, jump, before[:4], after[:4])
+        if issue and not covered(cut, nxt):
+            yield issue
 
 
 def _has_opening_hook(tracks, main, fps):
@@ -432,6 +466,7 @@ def _verify_motion(tracks, bindings, materials, fps, actual):
             or seg.get("speed") != 1
             or actual(row["artifact_path"]) != actual(mat["path"])
             or mat.get("type") != "video"
+            or mat.get("editable_boundary", "derived_fixed") != "derived_fixed"
             or mat.get("motion_alpha") != row["alpha_check"]["required"]
         ):
             errors.append(f"{sid}: 动效素材、全局帧或源区间与回贴记录不一致")
@@ -508,15 +543,8 @@ def _flower_sizes(
             scale = min(_state(seg, t)[3] for t in times)
             sizes = []
             for st in styles:
-                if strategy == "editorial_em":
-                    factor = JY_EM_PX_PER_UNIT * font_glyph_ratio(
-                        str(actual(st["font"]["path"]))
-                    )
-                elif strategy == "montage_canvas":
-                    factor = px_per_unit
-                else:
-                    factor = min(width, height) / 144
-                sizes.append(st["size"] * factor * scale)
+                sizes.append(render_font_px(strategy, st["size"], width, height,
+                                            font=actual(st["font"]["path"]), px_per_unit=px_per_unit) * scale)
             main = max(
                 range(len(styles)),
                 key=lambda i: styles[i]["range"][1] - styles[i]["range"][0],
@@ -537,7 +565,7 @@ def _flower_sizes(
     return errors
 
 
-def _verify(root, data, final_draft_dir, policy, use_profile):
+def _verify(root, data, final_draft_dir, policy, use_profile, platform=None):
     if (root / "Timelines").exists() or (root / ".locked").exists():
         raise ValueError("草稿含运行锁或嵌套时间线，请选择独立明文草稿")
     d = data
@@ -553,6 +581,8 @@ def _verify(root, data, final_draft_dir, policy, use_profile):
     ):
         profile = load_profile(audit["profile"])
         policy = replace(policy, **profile.get("verification", {}))
+    rules = profile.get("editorial_rules", {}) if profile else profile_rules(audit.get("profile"))
+    targets = safe_zones.platform_targets(platform, rules)
     strategy = audit.get("strategy", "montage_canvas")
     margin = audit.get("margin_px", 36.0)
     final = Path(final_draft_dir).resolve() if final_draft_dir else root
@@ -661,7 +691,7 @@ def _verify(root, data, final_draft_dir, policy, use_profile):
             "Explicit canvas width/height required for calibrated geometry"
         )
     px_per_unit = audit.get("px_per_unit", default_px_per_unit(width, height))
-    if strategy == "montage_canvas" and width < height and px_per_unit >= 9:
+    if strategy in ("commercial_px", "montage_canvas") and width < height and px_per_unit >= 9:
         raise ValueError("竖屏字号标定须小于 9.0")
     if not (0 <= margin < min(width, height) / 2 and px_per_unit > 0):
         raise ValueError("invalid geometry calibration")
@@ -675,10 +705,14 @@ def _verify(root, data, final_draft_dir, policy, use_profile):
     in_count = 0
     out_count = 0
     used_native = set()
+    track_order = d["tracks"]
+    if d.get("free_render_index_mode_on"):
+        # In free-layer mode a named main track can follow an insert in the track list.
+        track_order = sorted(track_order, key=lambda t: t.get("name") not in ("主画面", "混剪镜头"))
     first_video = next(
         (
             t
-            for t in d["tracks"]
+            for t in track_order
             if t.get("type") == "video"
             and t.get("attribute", 0) == 0
             and not t.get("name", "").startswith("motion|")
@@ -1084,6 +1118,14 @@ def _verify(root, data, final_draft_dir, policy, use_profile):
                 for k in ch["keyframe_list"]
             )
     mid_ids = {s["id"] for t in d["tracks"] if t.get("name", "").startswith(visual.MID) for s in t["segments"]}
+    platform_seen = set()
+    if targets:
+        errs["platform_safe_zone"] = []
+        for target in targets:
+            message = safe_zones.aspect_issue(target, d["canvas_config"])
+            if message:
+                errs["platform_safe_zone"].append(message)
+        targets = [t for t in targets if not safe_zones.aspect_issue(t, d["canvas_config"])]
     safe_seen = set()
     overlap_seen = set()
     frames = 0
@@ -1112,12 +1154,16 @@ def _verify(root, data, final_draft_dir, policy, use_profile):
                     raise ValueError("nonfinite clip state")
                 if alpha <= 0.05:
                     continue
-                w, h = metrics[mid]
-                w *= sx
-                h *= sy
-                cx = (x + 1) * width / 2
-                cy = (1 - y) * height / 2
-                box = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+                box = render_bounds((x, y, sx, sy, alpha), width, height, metrics[mid])
+                if targets and role != "restored_backup":
+                    bounds = (box[0]/width, box[1]/height, box[2]/width, box[3]/height)
+                    for target in targets:
+                        for region in safe_zones.collisions(target, bounds):
+                            key = sid, target, region
+                            if key not in platform_seen:
+                                platform_seen.add(key)
+                                errs["platform_safe_zone"].append(
+                                    f"{sid} @ {tm}µs {safe_zones.collision_message(target, region)}")
                 if (
                     box[0] < mx
                     or box[1] < my
@@ -1216,11 +1262,15 @@ def _verify(root, data, final_draft_dir, policy, use_profile):
     for relative, expected in audit.get("sha256", {}).items():
         if file_sha256(actual(relative)) != expected:
             err(9, f"资源哈希不符 {relative}")
+    cut_issues = []
+    if first_video and hard_cuts.enabled(audit.get("editorial_tone", d.get("editorial_tone", {})), rules):
+        cut_issues = list(_draft_cut_issues(d, first_video, actual))
+        errs[hard_cuts.CODE] = [issue["reason"] for issue in cut_issues]
     if strict_opening and first_video is not None:
         layers = visual.coverage_tracks(d["tracks"], first_video)
         errs["no_staircase_tracks"] = visual.no_staircase_tracks(layers)
         errs["no_handoff_flash_gap"] = visual.no_handoff_flash_gap(d, layers, first_video, _state)
-        if duration >= 30_000_000 and (not use_profile or audit.get("profile") == "editorial-landscape"):
+        if duration >= 30_000_000 and (not use_profile or rules.get("opening_density_gate")):
             spans = visual.visible_packaging(d, layers, first_video, _state)
             errs["opening_15s_beats"] = []
             if duration >= 60_000_000:
@@ -1241,6 +1291,7 @@ def _verify(root, data, final_draft_dir, policy, use_profile):
         "total_checks": len(checks),
         "draft": str(root),
         "checks": checks,
+        **({"issues": cut_issues} if cut_issues else {}),
         "core_11_passed_count": sum(c["passed"] for c in checks[:11]),
         "native_animation_coverage": {
             "eligible_segments": eligible,
@@ -1318,7 +1369,7 @@ def _native_export_report(root, data, final, policy):
     return checks
 
 
-def verify_draft(stage, policy=STRICT, final_draft_dir=None):
+def verify_draft(stage, policy=STRICT, final_draft_dir=None, *, platform=None, require_shot_handles=False):
     """Return independent protocol and export checks, including on malformed input."""
     checks = []
     report = {}
@@ -1335,7 +1386,7 @@ def verify_draft(stage, policy=STRICT, final_draft_dir=None):
         checks.append({"name": "draft_input", "passed": False, "errors": [str(exc)]})
     else:
         try:
-            report = _verify(root.resolve(), data, final_draft_dir, policy, use_profile)
+            report = _verify(root.resolve(), data, final_draft_dir, policy, use_profile, platform)
             checks.extend(report["checks"])
         except INPUT_ERRORS as exc:
             checks.append(
@@ -1349,8 +1400,21 @@ def verify_draft(stage, policy=STRICT, final_draft_dir=None):
             checks.append(
                 {"name": "export_safety", "passed": False, "errors": [str(exc)]}
             )
+        try:
+            meta = load_json(root / "draft_meta_info.json")
+            audit = meta.get("editing_kit", {})
+            if require_shot_handles and not audit.get("shot_bindings"):
+                raise ValueError("草稿缺少实拍镜头余量绑定")
+            if ("shot_catalog" in audit or "shot_bindings" in audit or any(
+                m.get("editable_boundary") == "full_source" for m in data["materials"]["videos"]
+            )):
+                final = Path(final_draft_dir or root).resolve()
+                check_shot_bindings(data, meta, lambda path: _resource_path(root, path, final))
+                checks.append({"name": "shot_handles", "passed": True, "errors": []})
+        except INPUT_ERRORS as exc:
+            checks.append({"name": "shot_handles", "passed": False, "errors": [str(exc)]})
     # Preserve the numbering of every pre-existing protocol/export assertion.
-    optional = {"backup_track_recoverable", "flower_size_distribution", "opening_hook",
+    optional = {"shot_handles", hard_cuts.CODE, "platform_safe_zone", "backup_track_recoverable", "flower_size_distribution", "opening_hook",
                 "no_staircase_tracks", "no_handoff_flash_gap", "opening_15s_beats", "opening_45s_gap"}
     checks.sort(key=lambda c: c["name"] in optional)
     for i, check in enumerate(checks, 1):

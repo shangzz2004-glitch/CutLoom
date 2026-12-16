@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import platform
 import shutil
 import subprocess
@@ -9,6 +10,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+from .editorial.safe_zones import PLATFORMS
 from .editorial.validation import load_json, plan_errors
 from .jianying.writer import (
     DirectorApprovalRequired,
@@ -200,6 +202,7 @@ def main(argv=None):
     verify = commands.add_parser("verify", help="验收本地明文草稿")
     verify.add_argument("draft_dir", type=Path)
     verify.add_argument("--final-dir", type=Path)
+    verify.add_argument("--require-shot-handles", action="store_true", help="要求草稿带有实拍镜头及可验证的双向余量")
     verify.add_argument(
         "--policy", choices=("legacy", "strict", "profile"), default="strict"
     )
@@ -237,10 +240,23 @@ def main(argv=None):
     qa.add_argument("--plan", type=Path)
     qa.add_argument("--voice", type=Path)
     qa.add_argument("--bg", type=Path)
-    qa.add_argument("--max-static-sec", type=float, default=6.0)
+    qa.add_argument("--max-static-sec", type=float)
     qa.add_argument("--max-plain-sentences", type=int)
     qa.add_argument("--max-bg-rel-db", type=float, default=-6.0)
+    council = commands.add_parser("council-review", help="逐项裁决创意提案并保存可回放记录")
+    council.add_argument("proposals", type=Path, help="含 context 与 proposals 的 JSON")
+    council.add_argument("--profile", required=True, help="Profile 标识、目录或 profile.json")
+    council.add_argument("--platform", choices=[*PLATFORMS, "bilibili"])
+    council.add_argument("--out", type=Path, help="排他写入新的裁决记录 JSON")
+    council.add_argument("--json", action="store_true", help="在标准输出显示完整记录")
     catalog = commands.add_parser("template-list", help="查看图解母版与必填参数")
+    presets = commands.add_parser("preset-list", help="查看八类句间关系的执行预设")
+    resolve = commands.add_parser("resolve-preset", help="按时长和 Profile 解析语义预设")
+    resolve.add_argument("relation")
+    resolve.add_argument("--profile")
+    resolve.add_argument("--duration-us", type=int)
+    resolve.add_argument("--prev-heavy-packaging", action="store_true")
+    resolve.add_argument("--content", type=Path, help="句子上下文 JSON，可含 words、fps、emotional_low")
     studio = commands.add_parser("template-studio", help="生成离线图解调试页")
     studio.add_argument("template_id")
     studio.add_argument("--profile", required=True)
@@ -252,8 +268,10 @@ def main(argv=None):
     regress.add_argument("--profile", default="all")
     regress.add_argument("--template", default="all")
     regress.add_argument("--out", type=Path)
-    for cmd in (diag, plan, build, verify, align, preview, init, check, qa, catalog, studio, regress):
+    for cmd in (diag, plan, build, verify, align, preview, init, check, qa, catalog, presets, resolve, studio, regress):
         cmd.add_argument("--json", action="store_true")
+    for cmd in (qa, verify, studio):
+        cmd.add_argument("--platform", choices=[*PLATFORMS, "bilibili"])
     _framework_command(commands)
     args = parser.parse_args(argv)
     if args.command in ("harvest", "kb-query"):
@@ -272,6 +290,28 @@ def main(argv=None):
         return 0 if result["ok"] else 1
     if args.command == "select-framework":
         return _select_framework(args, parser)
+    if args.command == "council-review":
+        from .editorial.creative_council import review_proposals
+
+        try:
+            bundle = load_json(args.proposals)
+            if not isinstance(bundle, dict) or set(bundle) != {"context", "proposals"}:
+                raise ValueError("输入须包含 context 和 proposals 两个字段")
+            record = review_proposals(bundle["context"], bundle["proposals"], args.profile, args.platform)
+            payload = json.dumps(record, ensure_ascii=False, indent=2, allow_nan=False)
+            if args.out:
+                with tempfile.TemporaryDirectory(dir=args.out.parent) as temp:
+                    staged = Path(temp) / "record.json"
+                    staged.write_text(payload + "\n", encoding="utf-8")
+                    os.link(staged, args.out)
+            if args.json or not args.out:
+                print(payload)
+            else:
+                print(args.out.resolve(), record["final_decision"]["reason"])
+            return 0 if record["final_decision"]["proposal_id"] is not None else 1
+        except (ValueError, OSError, TypeError, KeyError) as exc:
+            print(json.dumps({"error": str(exc)}, ensure_ascii=False) if args.json else str(exc), file=sys.stderr)
+            return 1
     exit_code = 1
     if args.command == "qa-check":
         import wave
@@ -282,8 +322,11 @@ def main(argv=None):
             if not (args.plan or args.voice or args.bg) or bool(args.voice) != bool(args.bg):
                 raise ValueError("请指定 --plan 或同时提供 --voice 与 --bg")
             if args.plan:
-                result["pacing"] = check_plan_pacing_qa(load_json(args.plan), max_static_sec=args.max_static_sec,
-                                                        max_consecutive_plain_sentences=args.max_plain_sentences)
+                result["pacing"] = check_plan_pacing_qa(
+                    load_json(args.plan), max_static_sec=args.max_static_sec,
+                    max_consecutive_plain_sentences=args.max_plain_sentences, platform=args.platform,
+                    assets_path=args.plan.with_suffix(".assets.json"),
+                )
                 result["issues"].extend(result["pacing"]["issues"])
             if args.voice:
                 result["audio_masking"] = check_audio_masking(args.voice, args.bg, max_bg_rel_db=args.max_bg_rel_db)
@@ -291,6 +334,19 @@ def main(argv=None):
         except (OSError, EOFError, wave.Error, KeyError, ValueError, TypeError, AttributeError) as exc:
             result["issues"].append(dict(code="invalid_input", severity="error", reason=f"请检查质检输入 {exc}"))
         result["ok"] = not result["issues"]
+    elif args.command in ("preset-list", "resolve-preset"):
+        from .editorial.semantic_presets import list_semantic_presets, resolve_semantic_preset
+
+        try:
+            if args.command == "preset-list":
+                result = dict(ok=True, presets=list_semantic_presets())
+            else:
+                result = dict(ok=True, **resolve_semantic_preset(
+                    args.relation, profile=args.profile, duration_us=args.duration_us,
+                    prev_heavy_packaging=args.prev_heavy_packaging,
+                    content=load_json(args.content) if args.content else None))
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            result = {"ok": False, "errors": [str(exc)]}
     elif args.command == "template-list":
         from .templates import template_list
 
@@ -302,7 +358,7 @@ def main(argv=None):
         try:
             if args.command == "template-studio":
                 result = write_studio(args.template_id, args.profile, args.out, args.props, args.cues,
-                                      theme=args.theme)
+                                      theme=args.theme, platform=args.platform)
             else:
                 result = run_regression(args.profile, args.template, args.out)
         except (OSError, ValueError) as exc:
@@ -336,7 +392,8 @@ def main(argv=None):
         ) as exc:
             result = {"ok": False, "errors": [str(exc)]}
     elif args.command == "verify":
-        result = verify_draft(args.draft_dir, args.policy, args.final_dir)
+        result = verify_draft(args.draft_dir, args.policy, args.final_dir, platform=args.platform,
+                              require_shot_handles=args.require_shot_handles)
     elif args.command == "align-audio":
         from .roughcut.acoustic_align import Envelope, align_transcript, read_audio
 
@@ -383,6 +440,14 @@ def main(argv=None):
         print(json.dumps(result, ensure_ascii=False, indent=2))
     elif args.command == "qa-check":
         print("\n".join(issue["reason"] for issue in result["issues"]) or "质检通过")
+    elif args.command in ("preset-list", "resolve-preset"):
+        if not result["ok"]:
+            print("\n".join(result["errors"]))
+        elif args.command == "preset-list":
+            for row in result["presets"]:
+                print(row["relation"], row["preset_id"], row["intent"])
+        else:
+            print(result["relation"], result["action"], result["template_id"] or "", result["reason"])
     elif args.command == "template-list":
         for row in result["templates"]:
             print(row["template_id"], row["title"], "必填", ", ".join(row["required"]))

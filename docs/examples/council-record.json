@@ -1,0 +1,462 @@
+{
+  "version": 1,
+  "context": {
+    "scope": "paragraph",
+    "plan": {
+      "mode": "director",
+      "profile": "commercial-montage",
+      "canvas": {
+        "width": 1080,
+        "height": 1920
+      },
+      "fps": 25,
+      "output_duration_us": 5200000,
+      "words": [
+        {
+          "word_id": "w1",
+          "text": "示例甲。",
+          "source_id": "interview",
+          "start_us": 0,
+          "end_us": 1120000
+        },
+        {
+          "word_id": "w2",
+          "text": "而现在，示例乙。",
+          "source_id": "interview",
+          "start_us": 1360000,
+          "end_us": 5080000
+        }
+      ],
+      "sentences": [
+        {
+          "sentence_id": "setup",
+          "group_id": "answer",
+          "word_ids": [
+            "w1"
+          ],
+          "relation_to_prev": null,
+          "level": "narrative",
+          "protected_spans": []
+        },
+        {
+          "sentence_id": "turn",
+          "group_id": "answer",
+          "word_ids": [
+            "w2"
+          ],
+          "relation_to_prev": "对比",
+          "level": "point",
+          "protected_spans": [
+            [
+              "w2"
+            ]
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "source_id": "interview",
+          "start_us": 0,
+          "end_us": 1200000,
+          "action": "keep",
+          "reason": "保留受访者完整回答",
+          "evidence": {
+            "word_ids": [
+              "w1"
+            ]
+          }
+        },
+        {
+          "source_id": "interview",
+          "start_us": 1200000,
+          "end_us": 5200000,
+          "action": "keep",
+          "reason": "保留受访者完整回答",
+          "evidence": {
+            "word_ids": [
+              "w2"
+            ]
+          }
+        }
+      ],
+      "packaging": []
+    },
+    "segments": [
+      {
+        "sentence_id": "turn",
+        "decision_index": 1,
+        "start_us": 1200000,
+        "end_us": 5200000,
+        "visual_context": "受访者居中，回答转向学习过程，肩线下方有空位。",
+        "person_protection": [
+          {
+            "x": 0.26,
+            "y": 0.12,
+            "width": 0.5,
+            "height": 0.45
+          }
+        ]
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "proposal_id": "edge-card",
+      "strategy": "visual_metaphor",
+      "rationale": "在“而现在”的起音处呈现今昔差异。",
+      "creative_intent": "让观众记住评价方式的改变。",
+      "packaging": [
+        {
+          "sentence_id": "turn",
+          "layout": "dual_compare",
+          "engine": "openfilm",
+          "allow_native_fallback": false
+        }
+      ],
+      "camera": [],
+      "text_box": {
+        "x": 0.86,
+        "y": 0.65,
+        "width": 0.12,
+        "height": 0.08
+      },
+      "estimated_reading_us": 1200000
+    },
+    {
+      "proposal_id": "two-columns",
+      "strategy": "conservative_preset",
+      "rationale": "在“而现在”的起音处呈现今昔差异。",
+      "creative_intent": "让观众记住评价方式的改变。",
+      "packaging": [
+        {
+          "sentence_id": "turn",
+          "layout": "dual_compare",
+          "engine": "remotion",
+          "allow_native_fallback": true
+        }
+      ],
+      "camera": [],
+      "text_box": {
+        "x": 0.12,
+        "y": 0.65,
+        "width": 0.62,
+        "height": 0.08
+      },
+      "estimated_reading_us": 1200000
+    },
+    {
+      "proposal_id": "face-and-line",
+      "strategy": "camera_and_rhythm",
+      "rationale": "在“而现在”的起音处呈现今昔差异。",
+      "creative_intent": "让观众记住评价方式的改变。",
+      "packaging": [
+        {
+          "sentence_id": "turn",
+          "layout": "kinetic_subtitle",
+          "engine": "native",
+          "allow_native_fallback": false
+        }
+      ],
+      "camera": [
+        {
+          "decision_index": 1,
+          "params": {
+            "mode": "push_in",
+            "curve": "ease_in_out"
+          }
+        }
+      ],
+      "text_box": {
+        "x": 0.12,
+        "y": 0.65,
+        "width": 0.62,
+        "height": 0.08
+      },
+      "estimated_reading_us": 1200000
+    }
+  ],
+  "platform": "douyin",
+  "policy": {
+    "profile_id": "commercial-montage",
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "allowed_engines": [
+      "native"
+    ],
+    "editorial_rules": {
+      "pacing_mode": "auto"
+    },
+    "motion_tokens": {
+      "token_set_id": "commercial-montage-v1",
+      "spring": {
+        "mass": 0.72,
+        "damping": 26,
+        "stiffness": 510,
+        "overshoot_clamping": true
+      },
+      "easing": {
+        "enter": [
+          0.12,
+          0.82,
+          0.21,
+          1
+        ],
+        "exit": [
+          0.4,
+          0,
+          0.8,
+          0.35
+        ],
+        "emphasis": [
+          0.16,
+          0.7,
+          0.25,
+          1
+        ]
+      },
+      "stagger_frames": 3,
+      "enter_frames": 8,
+      "exit_frames": 4,
+      "dim_transition": {
+        "opacity": 0.44,
+        "scale": 0.96,
+        "shift_y_px": -14,
+        "duration_frames": 5
+      },
+      "min_read_sec": 0.65,
+      "camera_rig": {
+        "enabled": true,
+        "drift_scale": 0.015,
+        "idle_float_px": 2.5,
+        "idle_period_sec": 4.2,
+        "parallax_depth": 0.35
+      }
+    }
+  },
+  "rulings": [
+    {
+      "proposal_id": "edge-card",
+      "status": "rejected",
+      "matched_rules": [
+        "platform_safe_zone",
+        "engine_not_allowed"
+      ],
+      "reasons": [
+        "platform_safe_zone · turn · 抖音（douyin）文字压入 right_avoid，请将文字框移出遮挡区，可移入推荐字幕带。",
+        "engine_not_allowed · turn · Profile 未允许 openfilm。无授权的替代路线。",
+        "platform_safe_zone · 抖音（douyin）文字压入 right_avoid，请将文字框移出遮挡区，可移入推荐字幕带。"
+      ],
+      "adjusted_params": null
+    },
+    {
+      "proposal_id": "two-columns",
+      "status": "degraded",
+      "matched_rules": [
+        "engine_not_allowed"
+      ],
+      "reasons": [
+        "engine_not_allowed · turn · Profile 未允许 remotion。改用 native 可改花字。",
+        "commercial-montage（douyin）校验通过：turn · flower/native，词锚 1360000µs，稳定阅读 1200000µs"
+      ],
+      "adjusted_params": {
+        "decisions": [
+          {
+            "source_id": "interview",
+            "start_us": 0,
+            "end_us": 1200000,
+            "action": "keep",
+            "reason": "保留受访者完整回答",
+            "evidence": {
+              "word_ids": [
+                "w1"
+              ]
+            }
+          },
+          {
+            "source_id": "interview",
+            "start_us": 1200000,
+            "end_us": 5200000,
+            "action": "keep",
+            "reason": "保留受访者完整回答",
+            "evidence": {
+              "word_ids": [
+                "w2"
+              ]
+            }
+          }
+        ],
+        "packaging": [
+          {
+            "sentence_id": "turn",
+            "start_us": 1360000,
+            "end_us": 5200000,
+            "anchors": [
+              {
+                "word_id": "w2",
+                "output_us": 1360000
+              }
+            ],
+            "layout": "flower",
+            "engine": "native",
+            "editable": true,
+            "reading_us": 1200000,
+            "person_protection": [
+              {
+                "x": 0.26,
+                "y": 0.12,
+                "width": 0.5,
+                "height": 0.45
+              }
+            ],
+            "text_box": {
+              "x": 0.12,
+              "y": 0.65,
+              "width": 0.62,
+              "height": 0.08
+            }
+          }
+        ]
+      }
+    },
+    {
+      "proposal_id": "face-and-line",
+      "status": "accepted",
+      "matched_rules": [],
+      "reasons": [
+        "commercial-montage（douyin）校验通过：turn · kinetic_subtitle/native，词锚 1360000µs，稳定阅读 1200000µs；镜头 1 · push_in"
+      ],
+      "adjusted_params": {
+        "decisions": [
+          {
+            "source_id": "interview",
+            "start_us": 0,
+            "end_us": 1200000,
+            "action": "keep",
+            "reason": "保留受访者完整回答",
+            "evidence": {
+              "word_ids": [
+                "w1"
+              ]
+            }
+          },
+          {
+            "source_id": "interview",
+            "start_us": 1200000,
+            "end_us": 5200000,
+            "action": "keep",
+            "reason": "保留受访者完整回答",
+            "evidence": {
+              "word_ids": [
+                "w2"
+              ]
+            },
+            "camera": {
+              "mode": "push_in",
+              "curve": "ease_in_out"
+            }
+          }
+        ],
+        "packaging": [
+          {
+            "sentence_id": "turn",
+            "start_us": 1360000,
+            "end_us": 5200000,
+            "anchors": [
+              {
+                "word_id": "w2",
+                "output_us": 1360000
+              }
+            ],
+            "layout": "kinetic_subtitle",
+            "engine": "native",
+            "editable": true,
+            "reading_us": 1200000,
+            "person_protection": [
+              {
+                "x": 0.26,
+                "y": 0.12,
+                "width": 0.5,
+                "height": 0.45
+              }
+            ],
+            "text_box": {
+              "x": 0.12,
+              "y": 0.65,
+              "width": 0.62,
+              "height": 0.08
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "final_decision": {
+    "proposal_id": "face-and-line",
+    "reason": "优先原案通过，其次可执行降级；同级采用提交顺序。",
+    "adjusted_params": {
+      "decisions": [
+        {
+          "source_id": "interview",
+          "start_us": 0,
+          "end_us": 1200000,
+          "action": "keep",
+          "reason": "保留受访者完整回答",
+          "evidence": {
+            "word_ids": [
+              "w1"
+            ]
+          }
+        },
+        {
+          "source_id": "interview",
+          "start_us": 1200000,
+          "end_us": 5200000,
+          "action": "keep",
+          "reason": "保留受访者完整回答",
+          "evidence": {
+            "word_ids": [
+              "w2"
+            ]
+          },
+          "camera": {
+            "mode": "push_in",
+            "curve": "ease_in_out"
+          }
+        }
+      ],
+      "packaging": [
+        {
+          "sentence_id": "turn",
+          "start_us": 1360000,
+          "end_us": 5200000,
+          "anchors": [
+            {
+              "word_id": "w2",
+              "output_us": 1360000
+            }
+          ],
+          "layout": "kinetic_subtitle",
+          "engine": "native",
+          "editable": true,
+          "reading_us": 1200000,
+          "person_protection": [
+            {
+              "x": 0.26,
+              "y": 0.12,
+              "width": 0.5,
+              "height": 0.45
+            }
+          ],
+          "text_box": {
+            "x": 0.12,
+            "y": 0.65,
+            "width": 0.62,
+            "height": 0.08
+          }
+        }
+      ]
+    }
+  }
+}

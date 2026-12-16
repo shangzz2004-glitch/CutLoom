@@ -8,6 +8,9 @@ import struct
 from functools import lru_cache
 from pathlib import Path
 
+from .calibration import (COMMERCIAL_GLYPH_RATIO, JY_EM_PX_PER_UNIT, JY_REF_GLYPH_RATIO,
+                          canvas_px_per_unit, default_px_per_unit, em_pixels, font_glyph_ratio,
+                          native_center, native_size, visible_px_to_em)
 from ._primitives import _digest, _finite, _roots, uid
 
 
@@ -111,26 +114,6 @@ def bundle_font(src_path, stage_dir, final_draft_dir):
     return str(final / rel)
 
 
-def default_px_per_unit(width, height):
-    """Jianying 11.x screenshot calibration: visible px per native font unit."""
-    if width <= 0 or height <= 0:
-        raise ValueError("positive canvas dimensions required")
-    return 5.04 if width < height else 11.5
-
-
-def canvas_px_per_unit(style, width, height):
-    for key, fmt in style["formats"].items():
-        w, h = map(int, key.split("x"))
-        u = _finite(fmt.get("font_px_per_jy_unit", default_px_per_unit(w, h)))
-        if u <= 0 or (w < h and u >= 9.0):
-            raise ValueError("invalid portrait/landscape font calibration: " + key)
-    return float(
-        style["formats"][f"{width}x{height}"].get(
-            "font_px_per_jy_unit", default_px_per_unit(width, height)
-        )
-    )
-
-
 @lru_cache(maxsize=256)
 def _font(path, em):
     from PIL import ImageFont
@@ -149,7 +132,7 @@ def measure_runs_exact(runs):
         px = _finite(r["px"])
         if px <= 0:
             raise ValueError("positive size required")
-        f = _font(str(r["font"]), max(1, math.floor(px / 0.84 + 0.5)))
+        f = _font(str(r["font"]), max(1, math.floor(px / COMMERCIAL_GLYPH_RATIO + 0.5)))
         box = f.getbbox(r["text"])
         advance = f.getlength(r["text"])
         width += max(advance, box[2] - box[0])
@@ -161,28 +144,7 @@ def left_x_to_jy(x_left_px, runs, width=1920):
     if width <= 0:
         raise ValueError("positive canvas width required")
     w, _ = measure_runs_exact(runs)
-    return (float(x_left_px) + w / 2 - width / 2) / (width / 2)
-
-
-JY_REF_GLYPH_RATIO = 0.912
-JY_EM_PX_PER_UNIT = 11.5 / JY_REF_GLYPH_RATIO
-
-
-@lru_cache(maxsize=128)
-def font_glyph_ratio(font_path):
-    from PIL import ImageFont
-
-    p = Path(font_path)
-    f = ImageFont.truetype(str(p), 1000)
-    values = [f.getbbox(c)[3] - f.getbbox(c)[1] for c in "中国人说话分寸道师国永"]
-    return min(1.05, max(0.80, sum(values) / len(values) / 1000))
-
-
-def visible_px_to_em(px, font_path=None):
-    px = _finite(px)
-    if px <= 0:
-        raise ValueError("positive visible size required")
-    return px / (font_glyph_ratio(str(font_path)) if font_path else JY_REF_GLYPH_RATIO)
+    return native_center((float(x_left_px) + w / 2) / width, 0.5)[0]
 
 
 def make_rich_text_material(
@@ -329,41 +291,14 @@ def rich_runs(content):
 
 def native_text_extent(content, strategy, width, height, px_per_unit, resolve_font):
     """Conservative unscaled text box for both row placement and frame verification."""
-    factor = {
-        "editorial_em": JY_EM_PX_PER_UNIT,
-        "montage_canvas": px_per_unit / 0.84,
-        "talking_head_measured": min(width, height) / 144,
-    }[strategy]
     w, h = 0.0, 0.0
     for style, text in rich_runs(content):
-        em = max(1, math.floor(style["size"] * factor + 0.5))
+        em = max(1, math.floor(em_pixels(style["size"], strategy, width, height, px_per_unit) + 0.5))
         font = _font(str(resolve_font(style["font"]["path"])), em)
         left, top, right, bottom = font.getbbox(text)
         w += max(font.getlength(text), right - left) * 1.05
         h = max(h, (bottom - top) * 1.12)
     return w, h
-
-
-def native_size(strategy, px, width, height, *, font=None, px_per_unit=None):
-    px = _finite(px)
-    if min(px, width, height) <= 0:
-        raise ValueError("画幅和字号须为正值")
-    if strategy == "editorial_em":
-        if not font:
-            raise ValueError("可见字高标定需要真实字体")
-        return visible_px_to_em(px, font) / JY_EM_PX_PER_UNIT
-    if strategy == "talking_head_measured":
-        return px / min(width, height) * 144
-    if strategy != "montage_canvas":
-        raise ValueError(f"未知字号策略 {strategy}")
-    unit = (
-        default_px_per_unit(width, height)
-        if px_per_unit is None
-        else _finite(px_per_unit)
-    )
-    if unit <= 0 or (width < height and unit >= 9):
-        raise ValueError("竖屏字号标定必须小于 9.0，所有标定值须为正值")
-    return px / unit
 
 
 def measured_position(geometry, width, height):
@@ -372,4 +307,4 @@ def measured_position(geometry, width, height):
     ascent = max(_finite(r["ascent"]) for r in runs)
     descent = max(_finite(r["descent"]) for r in runs)
     center_y = _finite(geometry["baseline"]) + (descent - ascent) / 2
-    return 2 * _finite(geometry["cx"]) / width - 1, 1 - 2 * center_y / height
+    return native_center(_finite(geometry["cx"]) / width, center_y / height)

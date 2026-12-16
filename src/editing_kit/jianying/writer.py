@@ -12,7 +12,11 @@ import time
 from pathlib import Path
 
 from ..editorial.profiles import load_profile
+from ..editorial.transitions import transition_material
 from ..editorial.validation import load_json, plan_errors
+from ..media.shot_handles import ShotCatalog, load_catalog
+from ..media.visual_timeline import OVERLAY
+from ..media.timing import shot_stop
 from ..media.safety import (
     STRICT,
     audio_duration_us,
@@ -21,17 +25,21 @@ from ..media.safety import (
     rename_exclusive,
     probe_voice_audio,
     stage_stream_copy,
+    video_info,
 )
 from ..motion.contracts import editable_scope
 from ..motion.overlay import stage_artifact
 from ..motion.router import route
 from ..paths import effect_cache, font_bindings, local_path
 from ..roughcut.core import PROTOCOL
-from . import native
+from . import calibration, native
 from ._primitives import _roots, uid, us
 from .keyframes import (
+    apply_camera_framing,
     make_keyframe_channel,
     make_slow_camera_drift_keyframes,
+    shot_camera_parameters,
+    source_camera_parameters,
     slice_volume_channel,
 )
 from .typography import (
@@ -87,6 +95,12 @@ def _fingerprint(plan, assets, profile):
             manifest["sources"][key] = register(source)
         else:
             source["path"] = register(source["path"])
+    if "shot_catalog" in manifest:
+        catalog = manifest["shot_catalog"]
+        if isinstance(catalog, str):
+            register(catalog)
+        for source in ShotCatalog(load_catalog(catalog, base)).sources.values():
+            register(source["source_path"])
     for motion in manifest.get("motion", {}).values():
         for key in ("spec", "result"):
             motion[key]["source_path"] = register(motion[key]["source_path"])
@@ -101,6 +115,8 @@ def _fingerprint(plan, assets, profile):
         manifest["effect_cache"] = str(cache)
     presets = set()
     for i, pack in enumerate(plan["packaging"]):
+        if not pack.get("visible", True):
+            continue
         config = manifest.get("text", {}).get(str(i), {})
         motion = manifest.get("motion", {}).get(str(i))
         configs = (
@@ -291,6 +307,8 @@ class _Assembly:
             "profile": profile["profile_id"],
             "text_segments": {},
         }
+        if "editorial_tone" in plan:
+            self.audit["editorial_tone"] = plan["editorial_tone"]
         if self.profile_checks:
             self.audit["verification_policy"] = "profile"
         self.audit.update(
@@ -300,6 +318,12 @@ class _Assembly:
         if "font_px_per_jy_unit" in self.format:
             self.audit["px_per_unit"] = self.format["font_px_per_jy_unit"]
         self.cache = {}
+        self.catalog_durations = {}
+        self.catalog = None
+        if "shot_catalog" in assets:
+            catalog = load_catalog(assets["shot_catalog"], self.base)
+            self.catalog = ShotCatalog(catalog)
+            self.audit["shot_catalog"] = catalog
         self.source_hashes = {}
         self.local_ids = {}
         self.bundled_fonts = {}
@@ -350,6 +374,76 @@ class _Assembly:
         self.cache[key] = result
         return result
 
+    def video_material(self, source, silent):
+        path, info = self.media(source, silent)
+        mat = native.make_photo_material(
+            path, round(info["duration"] * 1e6), info["width"], info["height"]
+        )
+        if source.get("type", "video") != "photo":
+            mat.update(
+                type="video", has_audio=info["has_audio"], require_silent=silent
+            )
+        mat["local_material_id"] = self.local_ids.setdefault(
+            path, mat["local_material_id"]
+        )
+        self.m["videos"].append(mat)
+        return mat, info
+
+    def shot_source(self, key):
+        if self.catalog is None or key not in self.catalog.shots:
+            raise ValueError(f"缺少 shot_catalog 镜头 {key}")
+        return self.catalog.shots[key]
+
+    def bind_shot(self, seg, mat, primary, selected, silent):
+        refs = {}
+        for key in self.catalog.choices(primary, selected):
+            source, shot = self.catalog.shots[key]
+            if key == selected:
+                material = mat
+                expected = {"start": shot["source_start_us"],
+                            "duration": shot["source_end_us"] - shot["source_start_us"]}
+                if seg["source_timerange"] != expected:
+                    raise ValueError(f"{key}: 帧对齐后的实际源区间与镜头清单不符")
+            else:
+                material, _ = self.video_material({"path": source["source_path"]}, silent)
+            path = self.path(source["source_path"])
+            if path not in self.catalog_durations:
+                self.catalog_durations[path] = round(video_info(path)["duration"] * 1e6)
+            if (material["type"] != "video" or not
+                    material["duration"] == self.catalog_durations[path] == source["source_duration_us"]):
+                raise ValueError(f"{key}: 必须绑定与清单时长相符的完整源片")
+            material.update(editable_boundary="full_source", source_path=source["source_path"],
+                            material_name=Path(source["source_path"]).name)
+            refs[key] = material["id"]
+        self.audit.setdefault("shot_bindings", {})[seg["id"]] = {
+            "shot_id": primary, "selected_shot_id": selected, "materials": refs,
+        }
+
+    def broll(self):
+        segments = []
+        stop = 0
+        for row in sorted(self.assets.get("broll", []), key=lambda r: r["start_us"]):
+            key = row["shot_id"]
+            selected = row.get("candidate_id", key)
+            source, shot = self.shot_source(selected)
+            start, end = row["start_us"], row["end_us"]
+            if not (type(start) is int and type(end) is int and stop <= start < end <= self.d["duration"]):
+                raise ValueError("B-roll 成片区间越界或重叠")
+            mat, info = self.video_material({"path": source["source_path"]}, silent=True)
+            seg = native.make_media_segment(
+                mat["id"], start / 1e6, end / 1e6,
+                shot["source_start_us"] / 1e6, shot["source_end_us"] / 1e6,
+                geometry=native.cover_geometry(info["width"], info["height"], self.width, self.height),
+                render_index=1, fps=self.fps,
+            )
+            if seg["target_timerange"] != {"start": start, "duration": end - start}:
+                raise ValueError("B-roll 成片边界须对齐帧")
+            self.bind_shot(seg, mat, key, selected, True)
+            segments.append(seg)
+            stop = end
+        if segments:
+            self.d["tracks"].append(_track("video", OVERLAY, segments))
+
     def visuals(self):
         segments = []
         cursor = 0.0
@@ -360,6 +454,20 @@ class _Assembly:
                 continue
             sid = decision["source_id"]
             source = self.assets.get("sources", {}).get(sid)
+            if "shot_id" in decision:
+                catalog_source, shot = self.shot_source(decision["shot_id"])
+                if sid != catalog_source["source_id"] or (decision["start_us"], decision["end_us"]) != (
+                    shot["source_start_us"], shot["source_end_us"]
+                ):
+                    raise ValueError(f"{sid}: 主轨剪口与镜头清单不匹配")
+                if source is None:
+                    source = catalog_source["source_path"]
+                path = source if isinstance(source, str) else source["path"]
+                if isinstance(source, dict) and (source.get("editable_boundary") == "derived_fixed"
+                                                 or "tail_hold_sec" in source):
+                    raise ValueError(f"{sid}: 派生贴层不能绑定为实拍完整源片")
+                if self.path(path) != self.path(catalog_source["source_path"]):
+                    raise ValueError(f"{sid}: 主轨路径与完整源片不匹配")
             if not source:
                 raise ValueError(f"资产不足，sources 缺少 {sid}")
             if isinstance(source, str):
@@ -375,20 +483,9 @@ class _Assembly:
                 or (speed != 1 and not silent)
             ):
                 raise ValueError("仅无声画面支持 mode=0 定速")
-            path, info = self.media(source, silent)
-            mat = native.make_photo_material(
-                path, round(info["duration"] * 1e6), info["width"], info["height"]
-            )
-            if source.get("type", "video") != "photo":
-                mat.update(
-                    type="video", has_audio=info["has_audio"], require_silent=silent
-                )
-            mat["local_material_id"] = self.local_ids.setdefault(
-                path, mat["local_material_id"]
-            )
-            self.m["videos"].append(mat)
+            mat, info = self.video_material(source, silent)
             start, end = decision["start_us"] / 1e6, decision["end_us"] / 1e6
-            stop = cursor + (end - start) / speed
+            stop = shot_stop(cursor, decision["start_us"], decision["end_us"], speed)
             geom = native.cover_geometry(
                 info["width"],
                 info["height"],
@@ -407,19 +504,40 @@ class _Assembly:
                 geometry=geom,
                 fps=self.fps,
             )
+            if "shot_id" in decision:
+                self.bind_shot(seg, mat, decision["shot_id"], decision["shot_id"], silent)
+            seg["reverse"] = decision.get("reverse", False)
+            if "native_transition" in decision:
+                transition = transition_material(decision["native_transition"])
+                if transition is None:
+                    raise ValueError("原生转场须绑定有效资源及正时长。")
+                transition["id"] = uid()
+                self.m["transitions"].append(transition)
+                seg["extra_material_refs"].append(transition["id"])
             self.edits.setdefault(sid, []).append((decision, seg))
             seg["volume"] = 0.0 if silent else 1.0
             if speed != 1:
                 rate = native.make_speed_material(speed)
                 self.m["speeds"].append(rate)
                 seg["extra_material_refs"].append(rate["id"])
-            if "camera" in source:
-                drift = dict(source["camera"])
-                drift.setdefault("start_scale", geom["scale"])
-                drift.setdefault("end_scale", 1.1 * geom["scale"])
-                for axis in ("x", "y"):
-                    drift.setdefault("start_" + axis, geom[axis])
-                    drift.setdefault("end_" + axis, geom[axis])
+            drift = None
+            if "camera" in decision:
+                camera = decision["camera"]
+                # Absolute native scale is relative to a contained image. On a mixed-aspect
+                # timeline, a centred 1.0 shot can already expose the canvas.
+                fit = min(self.width / info["width"], self.height / info["height"])
+                params = shot_camera_parameters(camera, fit_x=fit * info["width"] / self.width,
+                                                fit_y=fit * info["height"] / self.height)
+                apply_camera_framing(seg, scale=params["start_scale"], x=params["start_x"], y=params["start_y"])
+                if camera["mode"] not in ("static", "cut_in"):
+                    drift = params
+                if "trigger_word_id" in camera:
+                    self.audit.setdefault("camera_word_anchors", {})[seg["id"]] = camera["trigger_word_id"]
+            elif "framing" in decision:
+                apply_camera_framing(seg, **decision["framing"])
+            elif "camera" in source:
+                drift = source_camera_parameters(source["camera"], geom)
+            if drift is not None:
                 seg["common_keyframes"] = make_slow_camera_drift_keyframes(
                     duration_us=seg["target_timerange"]["duration"], fps=self.fps, **drift
                 )
@@ -717,6 +835,9 @@ class _Assembly:
                 ):
                     raise ValueError("浏览器度量与当前文字、字号或字体加载状态不符")
             return measured_position(config["geometry"], self.width, self.height)
+        if "render_center" in config:
+            u, v = config["render_center"]
+            return calibration.native_center(u, v)
         x = config.get("x", 0.0)
         if "x_left_px" in config:
             x = left_x_to_jy(
@@ -736,9 +857,8 @@ class _Assembly:
                 )
                 box = font.getbbox(r["text"])
                 heights.append(box[3] - box[1])
-            return x, 1 - 2 * (
-                self.format["glyph_bottom_px"] - max(heights) / 2
-            ) / self.height
+            center_y = (self.format["glyph_bottom_px"] - max(heights) / 2) / self.height
+            return x, calibration.native_center(0.5, center_y)[1]
         field = "body_y" if role == "ordinary" else "headline_y"
         if field not in self.format:
             raise ValueError(f"请提供已定稿的 {role} 文字 y 位置")
@@ -778,6 +898,7 @@ class _Assembly:
             type="video",
             has_audio=False,
             require_silent=True,
+            editable_boundary="derived_fixed",
             motion_alpha=spec.get("requires_alpha", True),
         )
         mat["local_material_id"] = self.local_ids.setdefault(
@@ -818,6 +939,11 @@ class _Assembly:
         seg = native.make_text_segment(
             mat["id"], start, end, x=x, y=y, animations=anim, fps=self.fps
         )
+        if "render_scale" in config or "uniform_scale" in config:
+            uniform = config.get("uniform_scale", seg["uniform_scale"])
+            sx, sy = calibration.native_scale(*config.get("render_scale", (1., 1.)), uniform)
+            seg["clip"]["scale"] = {"x": sx, "y": sy}
+            seg["uniform_scale"] = uniform
         direction = config.get("alignment", "center")
         mat["alignment"] = {"left": 0, "center": 1, "right": 2}[direction]
         for channel in config.get("keyframes", []):
@@ -844,6 +970,8 @@ class _Assembly:
             raise ValueError("motion 引用了不存在的包装节点")
         sentence_configs = {}
         for i, pack in enumerate(self.plan["packaging"]):
+            if not pack.get("visible", True):
+                continue
             config = configs.get(str(i), {})
             motion = motions.get(str(i))
             decision = route(
@@ -932,7 +1060,7 @@ class _Assembly:
         ]
         backup_tracks = native.pack_non_overlapping_tracks(hidden, 16)
         base_y = self.format.get("body_y", -0.72)
-        center = (1 - base_y) * self.height / 2
+        center = calibration.render_center(0., base_y)[1] * self.height
         previous_height = 0
         for index, track in enumerate(backup_tracks):
             row_height = max(heights[s["material_id"]] for s in track["segments"])
@@ -941,7 +1069,7 @@ class _Assembly:
                 if center - row_height / 2 < self.audit["margin_y_px"]:
                     raise ValueError("备用字幕并发排版超出安全区，请调整句段时码或布局")
                 for seg in track["segments"]:
-                    seg["clip"]["transform"]["y"] = 1 - 2 * center / self.height
+                    seg["clip"]["transform"]["y"] = calibration.native_center(0.5, center / self.height)[1]
             previous_height = row_height
             track.update(name="backup|隐藏备用全字幕", attribute=1)
             self.d["tracks"].append(track)
@@ -958,6 +1086,10 @@ class _Assembly:
         for decision, seg in self.edits.get(source, []):
             if decision["start_us"] <= a < b <= decision["end_us"]:
                 offset = seg["target_timerange"]["start"]
+                if seg["reverse"]:
+                    source = seg["source_timerange"]
+                    high = source["start"] + source["duration"]
+                    return [offset + round((high-t) / seg["speed"]) for t in (b, a)]
                 return [
                     offset + round((t - decision["start_us"]) / seg["speed"])
                     for t in (a, b)
@@ -975,6 +1107,7 @@ class _Assembly:
 
     def save(self):
         self.visuals()
+        self.broll()
         self.audio()
         self.typography()
         self.audit["sha256"] = {
@@ -991,7 +1124,7 @@ class _Assembly:
                 "file_Path": m["path"],
                 "duration": m["duration"],
                 "metetype": m["type"],
-                "extra_info": Path(m["path"]).name,
+                "extra_info": Path(m.get("source_path", m["path"])).name,
                 "type": 0,
                 "width": m.get("width", 0),
                 "height": m.get("height", 0),

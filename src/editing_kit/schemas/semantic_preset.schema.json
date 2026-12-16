@@ -1,0 +1,154 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "action": {
+      "type": "object",
+      "required": [
+        "action",
+        "template_id",
+        "engine_preference",
+        "camera_cue",
+        "native_animation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "template",
+            "native_emphasis",
+            "leave_blank"
+          ]
+        },
+        "template_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "engine_preference": {
+          "enum": [
+            "remotion",
+            "hyperframes",
+            "openfilm",
+            "native",
+            null
+          ]
+        },
+        "camera_cue": {
+          "enum": [
+            "cut_in",
+            "push_in",
+            "pull_out",
+            "side_shift",
+            "none"
+          ]
+        },
+        "native_animation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "preset_id",
+      "relation",
+      "intent",
+      "primary_action",
+      "anchor_rule",
+      "breathing_rule",
+      "min_duration_us",
+      "fallback_action",
+      "forbidden"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "preset_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "relation": {
+        "type": "string",
+        "minLength": 1
+      },
+      "intent": {
+        "type": "string",
+        "minLength": 1
+      },
+      "primary_action": {
+        "$ref": "#/definitions/action"
+      },
+      "anchor_rule": {
+        "type": "object",
+        "required": [
+          "strategy",
+          "trigger_words",
+          "on_miss"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "strategy": {
+            "enum": [
+              "trigger_word",
+              "split_on_contrast_word",
+              "sentence_start"
+            ]
+          },
+          "trigger_words": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "on_miss": {
+            "enum": [
+              "sentence_start"
+            ]
+          }
+        }
+      },
+      "breathing_rule": {
+        "type": "object",
+        "required": [
+          "shorter_than_us",
+          "after_heavy",
+          "emotional_low"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "shorter_than_us": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "after_heavy": {
+            "type": "boolean"
+          },
+          "emotional_low": {
+            "type": "boolean"
+          }
+        }
+      },
+      "min_duration_us": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "fallback_action": {
+        "$ref": "#/definitions/action"
+      },
+      "forbidden": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1
+      }
+    }
+  }
+}

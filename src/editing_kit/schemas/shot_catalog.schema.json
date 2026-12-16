@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Gemini shot catalog",
+  "description": "完整源片的画面时钟，整数微秒半开区间。余量为该镜头可安全延展的时长，候选引用清单内唯一 shot_id。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sources"
+  ],
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "source_path",
+          "source_duration_us",
+          "shots"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^/"
+          },
+          "source_duration_us": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "shots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "shot_id",
+                "source_start_us",
+                "source_end_us",
+                "lead_handle_us",
+                "tail_handle_us",
+                "tags",
+                "mood",
+                "camera_motion",
+                "candidates"
+              ],
+              "properties": {
+                "shot_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source_start_us": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "source_end_us": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "lead_handle_us": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "tail_handle_us": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "mood": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "camera_motion": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "candidates": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                }
+              }
+            },
+            "minItems": 1
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

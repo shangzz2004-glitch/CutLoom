@@ -91,3 +91,11 @@ MotionSpec 的 `frame_count` 是切点内帧数。`tail_hold_sec` 默认 0，此
 `flower_mid|中景背后主标` 用单行等大的宋体字框，可左右分框；文字完全落在抠像时段，轨序和 `render_index` 均为背后空镜 < 中景主标 < 前景人物，允许人物挡字，字框仍须在画布安全边内（`verify_sandwich_tracks`）。
 
 同级全屏素材平铺一轨（`no_staircase_tracks`）；覆盖段之间、与主轨构图或衬底材质切点以及连续轨内部须帧精确贴齐，拦截大于 0 且小于 800 毫秒的微缝或错位（`no_handoff_flash_gap`）。
+
+## 实拍镜头清单与跨端标定
+
+在方案的资产清单中，`shot_catalog` 接受 Gemini 按 `shot_catalog.schema.json` 返回的对象，或相对资产目录的 JSON 文件名。清单中的 `source_path` 是完整原片绝对路径，`source_duration_us` 是视频流时长。所有时间均为整数微秒，出点为开区间。`lead_handle_us`、`tail_handle_us` 表示从所选入出点还可向两侧使用的时长，可以小于原片的物理余量。发布后的草稿携带纳入剪辑的完整画面及候选素材，验收直接读取工程内媒体。
+
+主轨在 `keep` 决策上填入 `shot_id`，同项的来源和入出点须匹配清单。插镜写在资产清单的 `broll` 中，例如 `[{"start_us":0,"end_us":1000000,"shot_id":"street-wide","candidate_id":"street-close"}]`。省略 `candidate_id` 即使用主选。候选 ID 可以跨原片，所有入选镜头和备选均须有正的双向余量。插镜成片区间须贴帧，源入点保留微秒精度。等长候选可直接切换，使用不等长镜头时同步调整插镜出点。剪映素材库包含候选完整媒体，精确选段及标签保存在草稿元信息的 `editing_kit.shot_catalog` 和 `shot_bindings`。带清单的草稿自动验收这些绑定；使用 `verify --require-shot-handles` 可要求交付物必须包含绑定。派生动效贴层写入 `editable_boundary="derived_fixed"`，如有额外尾帧，继续用 `tail_hold_sec` 和真实帧数验收。
+
+外部渲染的中心点使用左上原点归一化坐标。资产文字项可用 `render_center=[u,v]`；竖屏口播策略继续使用实测基线与升降部。标定模块的 `native_center`、`render_center` 互为逆换算。`native_size`、`render_font_px` 保留各策略的 px 口径，商业策略也接受已有的 `montage_canvas` 名称。文字项的 `render_scale=[sx,sy]` 为最终轴向比例。工具包生成的统一缩放默认值为 1；启用非单位 `uniform_scale.value` 时，用 `native_scale` 将渲染比例换为轴值。缩放关键帧覆盖对应轴的静态值，统一系数只计一次。`read_segment_bounds` 按段内微秒回读未旋转文字安全框或包含完整源画面的矩形，坐标单位为画布像素。

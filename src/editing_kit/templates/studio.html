@@ -20,5 +20,5 @@ body.render{background:transparent}body.render main{inset:0;background:none}body
 <button id="copy">复制参数 JSON</button></div>
 <div class="row"><label>质量 <input id="mass" type="number" min=".01" step="any"></label><label>阻尼 <input id="damping" type="number" min="0" step="any"></label>
 <label>刚度 <input id="stiffness" type="number" min=".01" step="any"></label><label>错峰帧 <input id="stagger" type="number" min="0" step="1"></label>
-<label><input id="camera-rig" type="checkbox" checked>呼吸相机</label><label><input id="bounds" type="checkbox">安全区</label><label><input id="platform-ui" type="checkbox">平台 UI</label><label><input id="checker" type="checkbox">棋盘底</label><output id="message" aria-live="polite"></output></div>
+<label><input id="camera-rig" type="checkbox" checked>呼吸相机</label><label><input id="bounds" type="checkbox">安全区</label><label><input id="platform-ui" type="checkbox">平台 UI</label><select id="platform-target" aria-label="平台安全区"><option value="">关闭</option>{{PLATFORM_OPTIONS}}</select><output id="platform-aspect" aria-live="polite"></output><label><input id="checker" type="checkbox">棋盘底</label><output id="message" aria-live="polite"></output></div>
 </aside><script type="application/json" id="plans">{{PLANS}}</script><script>{{SCRIPT}}</script></body></html>

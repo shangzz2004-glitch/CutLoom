@@ -15,13 +15,26 @@ def _identifier(value):
     return value
 
 
+def _profile_root():
+    root = Path(__file__).resolve().parents[3] / "profiles"
+    return root if root.is_dir() else Path(sysconfig.get_path("data"))
+
+
+def profile_rules(identifier):
+    """Old plans may omit the identifier or refer to a profile no longer installed."""
+    if not identifier:
+        return {}
+    path = Path(identifier)
+    if path.is_dir() and (path / "profile.json").is_file():
+        return load_profile(path.resolve().name, root=path.resolve().parent).get("editorial_rules", {})
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", identifier) or not (_profile_root() / identifier).is_dir():
+        return {}
+    return load_profile(identifier).get("editorial_rules", {})
+
+
 def load_profile(profile_id, style=None, overrides=None, *, root=None):
     profile_id = _identifier(profile_id)
-    if root is None:
-        root = Path(__file__).resolve().parents[3] / "profiles"
-        if not root.is_dir():
-            root = Path(sysconfig.get_path("data"))
-    directory = Path(root) / profile_id
+    directory = (_profile_root() if root is None else Path(root)) / profile_id
     profile = load_json(directory / "profile.json")
     schema = load_schema("profile")
     errors = schema_errors(profile, schema)
@@ -39,7 +52,7 @@ def load_profile(profile_id, style=None, overrides=None, *, root=None):
     errors = schema_errors(settings, load_schema("style"))
     if errors or settings.get("id") != style_id:
         raise ValueError(f"Style {style_id}: {errors or '标识与文件名不一致'}")
-    if settings["strategy"] == "montage_canvas":
+    if settings["strategy"] in ("commercial_px", "montage_canvas"):
         from ..jianying.typography import canvas_px_per_unit
 
         for key in settings["formats"]:

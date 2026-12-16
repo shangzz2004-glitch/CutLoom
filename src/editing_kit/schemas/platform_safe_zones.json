@@ -1,0 +1,30 @@
+{
+  "douyin": {
+    "label": "抖音", "aspect": [9, 16],
+    "regions": {
+      "top_avoid": [0, 0, 1, 0.08], "right_avoid": [0.84, 0.42, 0.16, 0.40],
+      "bottom_avoid": [0, 0.82, 1, 0.18], "subtitle_band": [0.06, 0.57, 0.74, 0.21]
+    }
+  },
+  "xiaohongshu": {
+    "label": "小红书", "aspect": [9, 16],
+    "regions": {
+      "top_avoid": [0, 0, 1, 0.10], "right_avoid": [0.86, 0.48, 0.14, 0.35],
+      "bottom_avoid": [0, 0.83, 1, 0.17], "subtitle_band": [0.07, 0.58, 0.75, 0.21]
+    }
+  },
+  "channels": {
+    "label": "视频号", "aspect": [9, 16],
+    "regions": {
+      "top_avoid": [0, 0, 1, 0.09], "right_avoid": [0.85, 0.52, 0.15, 0.28],
+      "bottom_avoid": [0, 0.80, 1, 0.20], "subtitle_band": [0.06, 0.55, 0.75, 0.21]
+    }
+  },
+  "landscape_standard": {
+    "label": "横屏标准", "aspect": [16, 9],
+    "regions": {
+      "top_avoid": [0, 0, 1, 0.05], "right_avoid": [1, 0, 0, 1],
+      "bottom_avoid": [0, 0.95, 1, 0.05], "subtitle_band": [0.05, 0.72, 0.90, 0.19]
+    }
+  }
+}

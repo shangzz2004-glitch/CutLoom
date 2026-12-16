@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CouncilRecord v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "context", "policy", "platform", "proposals", "rulings", "final_decision"],
+  "properties": {
+    "version": {"enum": [1]},
+    "context": {"$ref": "#/definitions/context"},
+    "policy": {"$ref": "#/definitions/policy"},
+    "platform": {"enum": [null, "douyin", "xiaohongshu", "channels", "landscape_standard", "bilibili"]},
+    "proposals": {"$ref": "#/definitions/proposals"},
+    "rulings": {"type": "array", "minItems": 2, "items": {"$ref": "#/definitions/ruling"}},
+    "final_decision": {
+      "type": "object", "additionalProperties": false,
+      "required": ["proposal_id", "reason", "adjusted_params"],
+      "properties": {
+        "proposal_id": {"anyOf": [{"$ref": "#/definitions/text"}, {"type": "null"}]},
+        "reason": {"$ref": "#/definitions/text"},
+        "adjusted_params": {"anyOf": [{"$ref": "#/definitions/params"}, {"type": "null"}]}
+      },
+      "if": {"properties": {"proposal_id": {"type": "null"}}},
+      "then": {"properties": {"adjusted_params": {"type": "null"}}},
+      "else": {"properties": {"adjusted_params": {"$ref": "#/definitions/params"}}}
+    }
+  },
+  "definitions": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "box": {"$ref": "edit_plan.schema.json#/properties/packaging/items/properties/person_protection/items"},
+    "proposed_box": {
+      "description": "原始提案的预排坐标。裁决器逐案检查边界，定案参数须满足 EditPlan。",
+      "type": "object", "additionalProperties": false, "required": ["x", "y", "width", "height"],
+      "properties": {"x": {"type": "number"}, "y": {"type": "number"},
+                     "width": {"type": "number"}, "height": {"type": "number"}}
+    },
+    "camera": {"$ref": "edit_plan.schema.json#/properties/decisions/items/properties/camera"},
+    "context": {
+      "type": "object", "additionalProperties": false,
+      "required": ["scope", "plan", "segments"],
+      "properties": {
+        "scope": {"enum": ["paragraph", "film"]},
+        "plan": {"$ref": "edit_plan.schema.json"},
+        "segments": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/segment"}},
+        "shot_catalog": {"$ref": "shot_catalog.schema.json"}
+      }
+    },
+    "segment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sentence_id", "decision_index", "start_us", "end_us", "visual_context", "person_protection"],
+      "properties": {
+        "sentence_id": {"$ref": "#/definitions/text"},
+        "decision_index": {"type": "integer", "minimum": 0},
+        "start_us": {"type": "integer", "minimum": 0}, "end_us": {"type": "integer", "minimum": 1},
+        "visual_context": {"$ref": "#/definitions/text"},
+        "person_protection": {"type": "array", "items": {"$ref": "#/definitions/box"}},
+        "prev_heavy_packaging": {"type": "boolean"}, "emotional_low": {"type": "boolean"}
+      }
+    },
+    "policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["profile_id", "allowed_engines", "canvas", "editorial_rules", "motion_tokens"],
+      "properties": {
+        "profile_id": {"$ref": "#/definitions/text"},
+        "allowed_engines": {"$ref": "profile.schema.json#/properties/allowed_engines"},
+        "canvas": {"$ref": "edit_plan.schema.json#/properties/canvas"},
+        "editorial_rules": {"$ref": "profile.schema.json#/properties/editorial_rules"},
+        "motion_tokens": {"$ref": "motion_tokens.schema.json"}
+      }
+    },
+    "proposals": {"type": "array", "minItems": 2, "items": {"$ref": "#/definitions/proposal"}},
+    "proposal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["proposal_id", "strategy", "rationale", "packaging", "camera", "text_box", "estimated_reading_us", "creative_intent"],
+      "properties": {
+        "proposal_id": {"$ref": "#/definitions/text"},
+        "strategy": {"enum": ["conservative_preset", "visual_metaphor", "camera_and_rhythm", "leave_blank"]},
+        "rationale": {"$ref": "#/definitions/text"}, "creative_intent": {"$ref": "#/definitions/text"},
+        "packaging": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["sentence_id", "engine", "layout"],
+          "properties": {
+            "sentence_id": {"$ref": "#/definitions/text"},
+            "engine": {"enum": ["native", "remotion", "hyperframes", "openfilm"]},
+            "layout": {"$ref": "#/definitions/text"}, "allow_native_fallback": {"type": "boolean"},
+            "text_box": {"$ref": "#/definitions/proposed_box"}
+          }
+        }},
+        "camera": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["decision_index", "params"],
+          "properties": {"decision_index": {"type": "integer", "minimum": 0}, "params": {"$ref": "#/definitions/camera"}}
+        }},
+        "text_box": {"anyOf": [{"$ref": "#/definitions/proposed_box"}, {"type": "null"}]},
+        "estimated_reading_us": {"type": "integer", "minimum": 0}
+      }
+    },
+    "params": {
+      "type": "object", "additionalProperties": false, "required": ["decisions", "packaging"],
+      "properties": {
+        "decisions": {"$ref": "edit_plan.schema.json#/properties/decisions"},
+        "packaging": {"$ref": "edit_plan.schema.json#/properties/packaging"}
+      }
+    },
+    "ruling": {
+      "type": "object", "additionalProperties": false,
+      "required": ["proposal_id", "status", "matched_rules", "reasons", "adjusted_params"],
+      "properties": {
+        "proposal_id": {"$ref": "#/definitions/text"},
+        "status": {"enum": ["accepted", "degraded", "rejected"]},
+        "matched_rules": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/definitions/text"}},
+        "reasons": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/text"}},
+        "adjusted_params": {"anyOf": [{"$ref": "#/definitions/params"}, {"type": "null"}]}
+      },
+      "if": {"properties": {"status": {"enum": ["rejected"]}}},
+      "then": {"properties": {"adjusted_params": {"type": "null"}}},
+      "else": {"properties": {"adjusted_params": {"$ref": "#/definitions/params"}}}
+    }
+  }
+}
